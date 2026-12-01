@@ -277,6 +277,7 @@ body{background:var(--hexu-cream);color:#233633;-webkit-font-smoothing:antialias
 <a class="module-card" href="splitmanagement.html"><div class="module-top"><div class="module-icon">💰</div><div class="module-arrow">›</div></div><div class="module-name">分账管理</div><div class="module-desc">按城市查看订单分账参与方、待分账记录和执行结果。</div></a>
 <a class="module-card platform-only" href="referral_management.html"><div class="module-top"><div class="module-icon">🔗</div><div class="module-arrow">›</div></div><div class="module-name">裂变管理</div><div class="module-desc">全民推荐、二维码、授权分成、客户绑定、180天续期及退款分账管理。</div></a>
 <a class="module-card platform-only" href="points.html"><div class="module-top"><div class="module-icon">⭐</div><div class="module-arrow">›</div></div><div class="module-name">积分管理</div><div class="module-desc">管理客户积分规则、积分变动、积分消费及兑换记录。</div></a>
+<a class="module-card platform-only" href="#homeBannerManager" onclick="openHomeBannerManager(event)"><div class="module-top"><div class="module-icon">🖼️</div><div class="module-arrow">›</div></div><div class="module-name">首页宣传图管理</div><div class="module-desc">预览和更换小程序首页的 5 张轮播宣传图。</div></a>
 </section>
 </div>
 </main>
@@ -521,5 +522,61 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(document
 document.addEventListener("DOMContentLoaded",initializePage);
 </script>
 
+<dialog id="homeBannerManager" aria-labelledby="homeBannerHeading" style="margin:auto;width:min(760px,94vw);max-height:88vh;padding:20px;border:1px solid #d3ddd7;background:#fffcf7;color:#103537">
+<form method="dialog" style="float:right"><button>关闭</button></form>
+<h2 id="homeBannerHeading">首页宣传图管理</h2>
+<p>按 1–5 号顺序显示。支持 JPG、PNG、WebP，单张最多 2 MB。</p>
+<p id="homeBannerStatus" role="status"></p>
+<div id="homeBannerSlots"></div>
+</dialog>
+<script>
+async function openHomeBannerManager(event) {
+  event.preventDefault();
+  const modal = document.getElementById("homeBannerManager");
+  const status = document.getElementById("homeBannerStatus");
+  const slots = document.getElementById("homeBannerSlots");
+  if (modal.open) return;
+  slots.replaceChildren();
+  status.textContent = "正在读取…";
+  modal.showModal();
+  try {
+    const result = await api("/api/home-banners");
+    if (!Array.isArray(result.banners)) throw new Error("接口未返回宣传图列表。");
+    status.textContent = "";
+    for (let slot = 1; slot <= 5; slot++) {
+      const section = document.createElement("section");
+      section.style.cssText = "padding:14px 0;border-bottom:1px solid #d3ddd7";
+      section.innerHTML = '<h3>宣传位 ' + slot + '</h3><p>尚未上传</p><img hidden alt="已发布宣传图" style="width:min(100%,340px);display:block"><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="选择宣传图"><button type="button">发布这一张</button><div role="status"></div>';
+      const [empty, image, picker, button, message] = [...section.children].slice(1);
+      const show = url => { if (url) { image.src = url; image.hidden = false; empty.hidden = true; } };
+      show(result.banners.find(item => item.id === slot)?.imageUrl);
+      button.onclick = async () => {
+        const file = picker.files[0];
+        if (!file || !["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 2097152) {
+          message.textContent = "请选择 2 MB 以内的 JPG、PNG 或 WebP。";
+          return;
+        }
+        button.disabled = true;
+        message.textContent = "正在发布…";
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(",")[1]);
+            reader.onerror = () => reject(new Error("读图失败。"));
+            reader.readAsDataURL(file);
+          });
+          const published = await api("/api/admin/home-banners", {method:"POST",body:{slot,base64}});
+          if (!published.imageUrl) throw new Error("未收到发布结果。");
+          show(published.imageUrl);
+          picker.value = "";
+          message.textContent = "已发布。";
+        } catch (error) { message.textContent = error.message; }
+        finally { button.disabled = false; }
+      };
+      slots.append(section);
+    }
+  } catch (error) { status.textContent = error.message; }
+}
+</script>
 </body>
 </html>
