@@ -59,6 +59,17 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:2px}
 </div>
 <div id="mobileList" class="mobile-list"></div>
 </section>
+<section id="wechatCustomers" hidden class="panel">
+  <h2>全部微信客户</h2>
+  <p id="wechatCustomerStatus" aria-live="polite"></p>
+  <div style="overflow:auto"><table>
+    <thead><tr><th>客户昵称</th><th>登记城市</th><th>第二身份</th><th>建档时间</th></tr></thead>
+    <tbody id="wechatCustomerRows"></tbody>
+  </table></div>
+  <button type="button" id="wechatPrevious" disabled>上一页</button>
+  <button type="button" id="wechatNext" disabled>下一页</button>
+  <button type="button" id="wechatRefresh">刷新列表</button>
+</section>
 </main>
 <div id="detailModal" class="modal-mask">
 <div class="modal">
@@ -113,7 +124,7 @@ async function api(path,{method="GET",body}={}){const t=accessToken();if(!t)thro
 function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{clearSession();alert("由于10分钟未操作，系统已自动退出。");location.href=LOGIN_PAGE},IDLE_LIMIT)}
 ["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(x=>document.addEventListener(x,resetIdle,{passive:true}));
 function goBack(){location.href=HOME_PAGE}async function logout(){clearSession();location.href=LOGIN_PAGE}
-async function initialize(){resetIdle();try{if(!accessToken()){location.replace(LOGIN_PAGE);return}const identity=await api("/api/auth/business-identity");if(!identity?.user)throw new Error("无法读取当前管理账号资料。");profile=identity.profile||{id:identity.user.id,full_name:identity.user.user_metadata?.full_name||"",role:identity.role,status:identity.status};if(profile.status!=="active")throw new Error("当前管理账号已停用。");if(!ROLES.includes(profile.role)){alert("您没有客户管理页面访问权限。");location.replace(HOME_PAGE);return}$("roleText").textContent=roleName(profile.role);await loadDashboard(true)}catch(e){console.error(e);hideLoading();alert(e.message||"页面初始化失败。");if(String(e.message||"").includes("登录"))location.replace(LOGIN_PAGE)}}
+async function initialize(){resetIdle();try{if(!accessToken()){location.replace(LOGIN_PAGE);return}const identity=await api("/api/auth/business-identity");if(!identity?.user)throw new Error("无法读取当前管理账号资料。");profile=identity.profile||{id:identity.user.id,full_name:identity.user.user_metadata?.full_name||"",role:identity.role,status:identity.status};if(profile.status!=="active")throw new Error("当前管理账号已停用。");if(!ROLES.includes(profile.role)){alert("您没有客户管理页面访问权限。");location.replace(HOME_PAGE);return}$("roleText").textContent=roleName(profile.role);await loadDashboard(true);if(["founder","platform_admin"].includes(profile.role))loadWechatCustomers(0)}catch(e){console.error(e);hideLoading();alert(e.message||"页面初始化失败。");if(String(e.message||"").includes("登录"))location.replace(LOGIN_PAGE)}}
 function params(){return{p_city_id:$("citySelect").value?Number($("citySelect").value):null,p_keyword:$("keyword").value.trim()||null}}
 async function loadDashboard(initial=false){
 const n=++requestNo,btn=$("searchBtn");if(initial)showLoading();else busy(btn,true,"正在查询...");
@@ -164,7 +175,35 @@ $("orderBody").innerHTML=orders.map(o=>`<tr><td><b>${esc(o.order_no||"—")}</b>
 $("orderMobile").innerHTML=orders.length?orders.map(o=>`<div class="mobile-card"><div class="mobile-top"><div><div class="main-name">${esc(o.order_no||"—")}</div><div class="small">${esc(o.merchant_name||"—")}</div></div>${badge(orderStatus(o.order_status),o.order_status==="completed"?"green":"blue")}</div><div class="mobile-grid"><div class="mobile-cell">订单金额<b>${money(o.payment_amount??o.payable_amount??o.total_amount)}</b></div><div class="mobile-cell">支付状态<b>${esc(paymentStatus(o.payment_status))}</b></div><div class="mobile-cell">消费次数<b>${integer(o.used_uses)} / ${integer(o.total_uses)}</b></div><div class="mobile-cell">剩余次数<b>${integer(o.remaining_uses)}</b></div><div class="mobile-cell">预约时间<b>${esc(time(o.appointment_at))}</b></div><div class="mobile-cell">支付时间<b>${esc(time(o.paid_at))}</b></div></div></div>`).join(""):'<div class="empty"><div class="empty-icon">♡</div>该客户在当前城市暂无订单</div>';
 }
 function closeModal(){$("detailModal").classList.remove("show")}
-$("citySelect").addEventListener("change",loadDashboard);$("keyword").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadDashboard,450)});$("keyword").addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(searchTimer);loadDashboard()}});document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openDetail(b.dataset.open)});$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});initialize();
+$("citySelect").addEventListener("change",loadDashboard);$("keyword").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadDashboard,450)});$("keyword").addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(searchTimer);loadDashboard()}});document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openDetail(b.dataset.open)});$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+let wechatPage = 0, wechatBusy = false;
+async function loadWechatCustomers(page) {
+  if (wechatBusy) return;
+  wechatBusy = true;
+  const section = $("wechatCustomers"), status = $("wechatCustomerStatus");
+  section.hidden = false;
+  status.textContent = "正在读取微信客户…";
+  try {
+    const data = await api("/api/admin/customers/wechat?page=" + page);
+    const labels = { customer:"客户", merchant:"商户", service_technician:"疗愈师", partner:"合伙人", citypartner:"城市合伙人", health_consultant:"健康顾问" };
+    $("wechatCustomerRows").innerHTML = data.customers.map(row =>
+      "<tr><td>"+esc(row.nickname || "微信客户")+"</td><td>"+esc(row.city_name || "未登记")+
+      "</td><td>"+esc(labels[row.secondary_identity] || "—")+"</td><td>"+esc(time(row.created_at))+"</td></tr>"
+    ).join("");
+    wechatPage = page;
+    status.textContent = "共 " + data.total + " 位微信客户 · 第 " + (page + 1) + " 页";
+    $("wechatPrevious").disabled = page === 0;
+    $("wechatNext").disabled = (page + 1) * 50 >= data.total;
+  } catch (error) {
+    status.textContent = error.message || "读取失败";
+  } finally {
+    wechatBusy = false;
+  }
+}
+$("wechatPrevious").addEventListener("click", () => loadWechatCustomers(wechatPage - 1));
+$("wechatNext").addEventListener("click", () => loadWechatCustomers(wechatPage + 1));
+$("wechatRefresh").addEventListener("click", () => loadWechatCustomers(0));
+initialize();
 </script>
 </body>
 </html>
