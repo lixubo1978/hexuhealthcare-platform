@@ -1824,6 +1824,11 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:3px}
 <style>
 .directory-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
 .directory-label .toolbar-label{margin-bottom:0}
+.directory-actions{display:flex;gap:4px;flex:none}
+.directory-edit{border:1px solid #a3c9bd;background:#f3faf6;color:#0b5051;border-radius:4px;padding:3px 8px;font-size:12px;line-height:1.4;cursor:pointer;white-space:nowrap}
+.directory-edit:hover{background:#e3f2eb}
+.mobile-actions:not(.one){grid-template-columns:repeat(3,minmax(0,1fr))}
+.mobile-actions .action{padding-left:4px;padding-right:4px}
 .directory-delete{border:1px solid #dca5a5;background:#fff7f6;color:#a83d3d;border-radius:4px;padding:3px 10px;font-size:12px;line-height:1.4;cursor:pointer;white-space:nowrap}
 .directory-delete:hover{background:#fbe6e4}.directory-delete:disabled{opacity:.55;cursor:wait}
 </style>
@@ -2033,7 +2038,7 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:3px}
     </div>
 
     <div class="toolbar-field">
-        <div class="directory-label"><label class="toolbar-label" for="topCategoryFilter">选择一级目录</label><button type="button" class="directory-delete" onclick="deleteSelectedCategory(1)" id="deleteTopCategoryButton">删除</button></div>
+        <div class="directory-label"><label class="toolbar-label" for="topCategoryFilter">选择一级目录</label><span class="directory-actions"><button type="button" class="directory-edit" onclick="editSelectedCategory(1)">编辑</button><button type="button" class="directory-delete" onclick="deleteSelectedCategory(1)" id="deleteTopCategoryButton">删除</button></span></div>
         <select id="topCategoryFilter" class="select" onchange="topCategoryFilterChanged()">
             <option value="">全部一级大类</option>
         </select>
@@ -2041,7 +2046,7 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:3px}
 
 
     <div class="toolbar-field">
-    <div class="directory-label"><label class="toolbar-label" for="categoryFilter">选择二级目录</label><button type="button" class="directory-delete" onclick="deleteSelectedCategory(2)" id="deleteSubCategoryButton">删除</button></div>
+    <div class="directory-label"><label class="toolbar-label" for="categoryFilter">选择二级目录</label><span class="directory-actions"><button type="button" class="directory-edit" onclick="editSelectedCategory(2)">编辑</button><button type="button" class="directory-delete" onclick="deleteSelectedCategory(2)" id="deleteSubCategoryButton">删除</button></span></div>
     <select
         id="categoryFilter"
         class="select"
@@ -3256,6 +3261,8 @@ function serviceActionButtons(
                 编辑
             </button>
 
+            <button class="action edit-action" onclick="renameProduct(${Number(item.id)})">改名</button>
+
             <button
                 class="action danger-action"
                 onclick="invalidateService(${Number(item.id)})"
@@ -3302,6 +3309,8 @@ function mobileServiceButtons(
             >
                 编辑
             </button>
+
+            <button class="action edit-action" onclick="renameProduct(${Number(item.id)})">改名</button>
 
             <button
                 class="action danger-action"
@@ -4924,6 +4933,56 @@ document.addEventListener(
 let topCategoryId="";
 function topCategories(){return categories.filter(x=>!x.parent_category_id)}
 function showHistoricalCategories(){return document.getElementById("statusFilter")?.value!=="active"}
+let renameTarget=null;
+function editSelectedCategory(level){
+ const id=document.getElementById(level===1?"topCategoryFilter":"categoryFilter").value;
+ const item=categories.find(x=>String(x.id)===id);
+ if(!item)return showToast("请先选择要编辑的目录。","error");
+ if(item.status!=="active")return showToast("已失效目录不能编辑。","error");
+ openRenameModal("category",item.id,item.category_name,level===1?"编辑一级目录名称":"编辑二级目录名称");
+}
+function renameProduct(id){
+ const item=products.find(x=>String(x.id)===String(id));
+ if(!item||item.status!=="active")return showToast("服务项目不存在或已失效。","error");
+ openRenameModal("product",item.id,getServiceName(item),"编辑服务项目名称");
+}
+function openRenameModal(kind,id,name,title){
+ const modal=document.getElementById("renameEntryModal");
+ renameTarget={kind,id:Number(id),name:String(name||"")};
+ document.getElementById("renameEntryTitle").textContent=title;
+ const input=document.getElementById("renameEntryName");
+ input.maxLength=kind==="category"?100:200;
+ input.value=renameTarget.name;
+ modal.classList.add("show");
+ input.focus();input.select();
+}
+function closeRenameModal(){
+ if(document.getElementById("saveRenameEntryButton").disabled)return;
+ document.getElementById("renameEntryModal").classList.remove("show");renameTarget=null;
+}
+async function saveRenameEntry(){
+ if(!renameTarget)return;
+ const btn=document.getElementById("saveRenameEntryButton");
+ if(btn.disabled)return;
+ const target=renameTarget;
+ const name=document.getElementById("renameEntryName").value.trim();
+ if(!name)return showToast("名称不能为空。","error");
+ if(name===target.name){closeRenameModal();return}
+ btn.disabled=true;
+ try{
+  const d=await api("/api/admin/products/rename",{method:"POST",body:{kind:target.kind,id:target.id,name}});
+  if(!d?.success)throw new Error(d?.error||"保存名称失败");
+  // 先更新本地显示；刷新失败时不要误报更名失败。
+  const row=(target.kind==="category"?categories:products).find(x=>Number(x.id)===target.id);
+  if(row)row[target.kind==="category"?"category_name":"product_name"]=name;
+  document.getElementById("renameEntryModal").classList.remove("show");renameTarget=null;
+  if(target.kind==="category"){fillTopCategorySelect();fillCategorySelect();fillCategoryFilter();}
+  renderProducts();
+  showToast("名称修改成功。","success");
+  try{await loadCategories();await loadProducts();}catch(e){console.warn("名称已保存，列表刷新失败",e)}
+ }catch(e){showToast(e.message||"保存名称失败。","error")}finally{btn.disabled=false}
+}
+
 async function deleteSelectedCategory(level){
  const selector=document.getElementById(level===1?"topCategoryFilter":"categoryFilter");
  const btn=document.getElementById(level===1?"deleteTopCategoryButton":"deleteSubCategoryButton");
@@ -4979,6 +5038,17 @@ async function saveCategory(){const name=document.getElementById("categoryName")
 const _openCreateModal=openCreateModal;openCreateModal=function(){_openCreateModal();ensureThreeLevelUI();topCategoryId="";fillTopCategorySelect();fillCategorySelect()};
 const _editService=editService;editService=async function(id){const item=products.find(x=>Number(x.id)===Number(id)),child=categories.find(x=>String(x.id)===String(item?.category_id));topCategoryId=String(child?.parent_category_id||"");ensureThreeLevelUI();fillTopCategorySelect(topCategoryId);return _editService(id)};
 </script>
+<div id="renameEntryModal" class="modal-mask">
+ <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="renameEntryTitle">
+  <div class="modal-head"><div class="modal-title" id="renameEntryTitle">编辑名称</div><button type="button" class="modal-close" onclick="closeRenameModal()">×</button></div>
+  <form onsubmit="event.preventDefault();saveRenameEntry()">
+   <div class="modal-body"><div class="form-group"><label class="form-label" for="renameEntryName">名称 <span class="required">*</span></label>
+   <input id="renameEntryName" class="form-control" maxlength="200" required>
+   <div class="form-hint">仅修改名称，不改变现有编号、分类关联、图片及历史订单。</div></div></div>
+   <div class="modal-footer"><button type="button" class="cancel-button" onclick="closeRenameModal()">取消</button><button id="saveRenameEntryButton" type="submit" class="save-button">保存名称</button></div>
+  </form>
+ </div>
+</div>
 </body>
 
 </html>
