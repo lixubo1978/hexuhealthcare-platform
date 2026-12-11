@@ -508,7 +508,7 @@ tbody tr:hover{background:#f2f6ef}
     <h1>人员与商户授权</h1>
     <p>
         公司人员、商户和健康顾问均由平台统一创建，请注意个体户是指当前有经营场所，并且经营场所和技术服务人员是同一自然人。<br>
-        商户经纬度由管理员人工填写，系统统一按 BD09 坐标保存。
+        商户经纬度由管理员人工填写，系统统一按 WGS84 国际标准坐标保存。
     </p>
 </section>
 
@@ -744,8 +744,8 @@ tbody tr:hover{background:#f2f6ef}
 
     <div class="form-group">
         <label class="form-label">坐标系</label>
-        <input id="merchantCoordinateSystem" class="form-control" value="BD09" readonly>
-        <div class="form-hint">请填写百度地图 BD09 经纬度。</div>
+        <input id="merchantCoordinateSystem" class="form-control" value="WGS84" readonly>
+        <div class="form-hint" id="merchantCoordinateHint">请填写 GPS / WGS84 国际标准经纬度（十进制度），不要填写 BD09 或 GCJ02。</div>
     </div>
 
     <div class="form-section-title">结算与税务资料</div>
@@ -1413,7 +1413,8 @@ function openMerchantModal(){
 
     document.getElementById("merchantType").value="organization";
     document.getElementById("merchantServiceArea").value="";
-    document.getElementById("merchantCoordinateSystem").value="BD09";
+    document.getElementById("merchantCoordinateSystem").value="WGS84";
+    document.getElementById("merchantCoordinateHint").textContent="请填写 GPS / WGS84 国际标准经纬度（十进制度），不要填写 BD09 或 GCJ02。";
     document.getElementById("merchantEmailGroup").classList.remove("hidden");
     document.getElementById("saveMerchantButton").textContent="创建并授权";
     document.getElementById("merchantModal").classList.add("show");
@@ -1432,9 +1433,11 @@ function editMerchant(id){
     document.getElementById("merchantPhone").value=row.phone||"";
     document.getElementById("merchantServiceArea").value=row.service_area_id||"";
     document.getElementById("merchantAddress").value=row.address||"";
-    document.getElementById("merchantLongitude").value=row.longitude??"";
-    document.getElementById("merchantLatitude").value=row.latitude??"";
-    document.getElementById("merchantCoordinateSystem").value="BD09";
+    const isWgs84=String(row.coordinate_system||"").toUpperCase().replace(/-/g,"")==="WGS84";
+    document.getElementById("merchantLongitude").value=isWgs84?(row.longitude??""):"";
+    document.getElementById("merchantLatitude").value=isWgs84?(row.latitude??""):"";
+    document.getElementById("merchantCoordinateSystem").value="WGS84";
+    document.getElementById("merchantCoordinateHint").textContent=isWgs84?"请填写 GPS / WGS84 国际标准经纬度（十进制度）。":"旧坐标系："+(row.coordinate_system||"未知")+"；旧经度："+(row.longitude??"未填")+"，旧纬度："+(row.latitude??"未填")+"。请重新填写 WGS84 坐标，不能直接沿用旧数值。";
     document.getElementById("merchantBankName").value=row.bank_name||"";
     document.getElementById("merchantBankAccount").value=row.bank_account||"";
     document.getElementById("merchantTaxNo").value=row.tax_no||"";
@@ -1495,7 +1498,7 @@ async function saveMerchant(){
             address,
             longitude,
             latitude,
-            coordinate_system:"BD09",
+            coordinate_system:"WGS84",
             bank_name:bankName,
             bank_account:bankAccount,
             tax_no:taxNo
@@ -1512,6 +1515,12 @@ async function saveMerchant(){
         }
 
         await callSystemUser(payload);
+        // 核对真实数据库坐标系；不将旧坐标误标为 WGS84。
+        if(editing)await loadAllData();
+        const saved=editing?merchants.find(x=>String(x.id)===String(editingMerchantId)):null;
+        if(editing&&(!saved||String(saved.coordinate_system||"").toUpperCase().replace(/-/g,"")!=="WGS84"||saved.longitude==null||saved.latitude==null||!Number.isFinite(Number(saved.longitude))||!Number.isFinite(Number(saved.latitude))||Math.abs(Number(saved.longitude)-longitude)>0.0000001||Math.abs(Number(saved.latitude)-latitude)>0.0000001)){
+            throw new Error("商户资料已提交，但数据库 WGS84 坐标尚未核对成功，请检查 create-system-user 保存逻辑及数据库坐标限制。");
+        }
 
         showToast(editing?"商户资料更新成功。":"商户创建成功。","success");
         closeModal("merchantModal");
