@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户入驻审核 · 荷序健康</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户入驻记录 · 荷序健康</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#143f3d;background:#f7f5ec;font:15px/1.7 system-ui}header{background:#074d4c;color:white}main,nav{max-width:980px;margin:auto;padding:18px}nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:white}article{margin:16px 0;background:white;border-radius:12px;padding:22px;border:1px solid #dee7df;overflow-wrap:anywhere}h2{margin:0;font-size:19px}span{background:#e4f5ed;color:#10634f;border-radius:14px;padding:3px 12px}small{color:#57706a}button,input{font:inherit;padding:8px 14px;border:1px solid #c9dad5;border-radius:7px;color:#074d4c;background:white;max-width:100%}button{cursor:pointer}button.primary{background:#075c58;color:white}button:disabled{opacity:.45}label{display:inline-grid;margin:8px 10px 12px 0;font-size:13px;max-width:100%}#msg{color:#a44a23}p{white-space:pre-line}</style>
-<header><nav><b>荷序健康　/　商户入驻审核</b><a href="./wholemanagement.html">返回工作台</a></nav></header>
-<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。图片仅显示上传状态。提交前请独立核对主体和经营资质，签约后需另行确认收款及分账权限。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
+<header><nav><b>荷序健康　/　商户入驻记录</b><a href="./merchants.html">返回商户经营统计</a></nav></header>
+<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。仅展示入驻记录，刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let offset=0,busy=false
@@ -19,28 +19,7 @@ function draw(r){
  el(h,'h2',r.store);el(h,'span',r.status)
  el(p,'small',new Date(r.updated).toLocaleString('zh-CN')+'　'+(r.code||''))
  el(p,'p',[f.kind+' · '+f.name+'　'+(f.license||''),f.area+'　'+f.address,'申请项目　'+f.items+'　｜　客服电话 '+f.phone,'商户简称　'+f.short,f.bank&&[f.acct,f.bank,'已传 '+r.photos.length+' 张图片'].join('　'),r.wxid&&"微信申请单编号　"+r.wxid,r.wx,r.note,r.sub&&'特约商户号　'+r.sub,r.merchant&&'已关联　'+r.merchant].filter(Boolean).join('\n'))
- const fields={}
- function input(k,t){const i=el(el(p,'label',t),'input');fields[k]=i;i.value=r[k]||'';i.autocomplete='off'}
- function btn(a,t,q){
- const b=el(p,'button',t);if(a!=='return')b.className='primary'
- b.onclick=async()=>{
- if(busy)return
- const data={action:a,id:r.id,rev:r.rev}
- if(a==='return'){data.note=prompt('填写需要商户补充的内容')?.trim();if(!data.note)return}
- for(const k in fields)data[k]=fields[k].value.trim()
- if(q&&!confirm(r.store+'\n'+q))return
- busy=true;b.disabled=true
- let message=''
- try{const x=await call(data);message=r.store+' · '+x.status}catch(e){message=e.message}
- busy=false;await load(offset,message);window.scrollTo(0,0)
- }}
- if(r.stage==='review'){
- if(r.enabled){input('areaCode','门店区县编码（微信 6 位）');input('settle','微信结算规则 ID');input('qual','微信行业类目完整名称');el(p,'br');btn('approve','通过并提交微信','确认已核实商户授权及资料，并向微信支付正式提交申请？')}
- btn('return','退回补件')
- }
- if(['sending','wechat'].includes(r.stage)&&r.enabled)btn('sync','查询微信进度')
- if(r.stage==='sending'&&r.enabled)btn('retry','原单重试','仅在已查明微信未受理时，使用同一业务单号重试。确认继续？')
- if(r.stage==='signed'){input('merchant','荷序已有商户编号');btn('link','关联门店','确认已核对主体、门店、特约商户号及收款账户归属？此操作不启用支付。')}
+ if(r.approvedAt)el(p,'small','自动通过时间　'+new Date(r.approvedAt).toLocaleString('zh-CN'))
 }
 async function load(n,m=''){
  if(busy)return
