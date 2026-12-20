@@ -527,10 +527,10 @@ document.addEventListener("DOMContentLoaded",initializePage);
 <dialog id="homeBannerManager" aria-labelledby="homeBannerHeading" style="margin:auto;width:min(760px,94vw);max-height:88vh;padding:20px;border:1px solid #d3ddd7;background:#fffcf7;color:#103537">
 <form method="dialog" style="float:right"><button id="homeBannerClose">关闭</button></form>
 <h2 id="homeBannerHeading">首页宣传图管理</h2>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0">
-  <label for="homeBannerCity">城市</label>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0;padding:12px;background:#e7f2ec;border:1px solid #aebfb7;border-radius:8px;clear:both">
+  <label for="homeBannerCity" style="font-weight:700">发布城市（必选）</label>
   <select id="homeBannerCity" style="padding:8px;border:1px solid #aebfb7;border-radius:6px;min-width:180px" disabled><option value="">请选择已开通城市</option></select>
-  <button type="button" id="homeBannerImport" disabled style="padding:7px 10px">导入旧图至本市空位</button>
+  <button type="button" id="homeBannerImport" disabled style="padding:7px 10px">复制原5张宣传图至本市空位</button>
 </div>
 <p>发布后仅在所选城市显示。最多五张，图片自动转换并压缩至 2 MB 以内。</p>
 <p id="homeBannerStatus" role="status"></p>
@@ -614,12 +614,12 @@ async function openHomeBannerManager(event) {
   try{
     const result=await api("/api/admin/home-banners/cities");
     if(!modal.open||run!==homeBannerViewRun)return;
-    if(!Array.isArray(result.cities))throw new Error("接口未返回已开通城市。");
+    if(!Array.isArray(result?.cities))throw new Error("城市接口未返回列表，请确认已部署配套 Worker。");
     for(const city of result.cities)select.add(new Option(city.province+" · "+city.name,city.id));
     homeBannerCityReady=result.cities.length>0;
     status.textContent=homeBannerCityReady?"请选择城市后管理宣传位。":"暂未开通服务城市。";
     homeBannerLock(0);
-    if(result.cities.length===1){select.value=String(result.cities[0].id);await loadHomeBannerCity()}
+
   }catch(e){if(modal.open&&run===homeBannerViewRun)status.textContent=e.message}
 }
 homeBannerEl("homeBannerCity").onchange=()=>loadHomeBannerCity();
