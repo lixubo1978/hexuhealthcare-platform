@@ -35,7 +35,7 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:3px}
 <div id="loading" class="loading-overlay">正在读取已开通城市、商户、服务项目及分账规则...</div>
 <header><div class="brand"><div class="logo">♡</div><div><h1>商户分账规则</h1><small>荷序健康平台管理中心</small></div></div><div class="header-actions"><button class="btn" id="backBtn">返回工作台</button><button class="btn btn-primary" id="logoutBtn">退出</button></div></header>
 <main>
-<section class="hero"><div class="hero-tag">MERCHANT SPLIT RULES</div><h2>商户分账规则</h2><p>系统读取全部有效商户和平台全部有效服务项目。每家门店的每个项目独立设置六项比例。修改后生成新版本，旧版本可在历史记录中查看。</p></section>
+<section class="hero"><div class="hero-tag">MERCHANT SPLIT RULES</div><h2>商户分账规则</h2><p>系统读取全部有效商户和平台全部有效服务项目。每家门店的每个项目独立设置五项比例。修改后生成新版本，旧版本可在历史记录中查看。</p></section>
 <section class="stats"><div class="stat"><div class="stat-label">有效商户</div><div class="stat-value" id="statMerchants">0</div></div><div class="stat"><div class="stat-label">服务项目</div><div class="stat-value" id="statProducts">0</div></div><div class="stat"><div class="stat-label">已生效分账规则</div><div class="stat-value" id="statRules">0</div></div><div class="stat"><div class="stat-label">未定义组合</div><div class="stat-value" id="statUndefined">0</div></div></section>
 <section class="panel"><div class="panel-head"><div><div class="panel-title">商户及服务项目列表</div><div class="panel-sub">先选择已开通服务城市，再选择该城市商户</div></div><label class="history-toggle"><input id="showHistory" type="checkbox"> 显示历史失效记录</label></div><div class="filterbar">
 <div class="filterbar-field"><label class="filterbar-label" for="cityFilter">选择已开通服务城市</label><select id="cityFilter" class="control"><option value="">全部已开通服务城市</option></select></div>
@@ -53,8 +53,7 @@ button:focus-visible{outline:2px solid #478c80;outline-offset:3px}
 <div class="field"><label>商户（%）</label><input id="storeRatio" class="ratio-input" type="number" min="0" max="100" step="0.01" value="0"></div>
 <div class="field"><label>服务人员（%）</label><input id="operatorRatio" class="ratio-input" type="number" min="0" max="100" step="0.01" value="0"></div>
 <div class="field"><label for="sourceRatio">推荐人（%）</label><input id="sourceRatio" class="ratio-input" type="number" min="0" max="100" step="0.01" value="0"></div>
-<div class="field"><label for="softwareRatio">软件服务费（%）</label><input id="softwareRatio" class="ratio-input" type="number" min="0" max="100" step="0.01" value="0.8"></div>
-</div><p style="font-size:12px;color:#52695e">推荐人须有有效绑定及授权。无有效推荐人时，该份额归运营平台。<br><strong id="preview"></strong></p><div id="totalBox" class="total-box"><span>六项分账合计（必须等于100%）</span><strong id="ratioTotal">0.8%</strong></div></div><div class="modal-foot"><button class="btn" id="cancelRuleBtn">取消</button><button class="btn btn-primary" id="saveRuleBtn">保存分账规则</button></div></div></div>
+</div><p style="font-size:12px;color:#52695e">推荐人须有有效绑定及授权。无有效推荐人时，该份额归运营平台。<br><strong id="preview"></strong></p><div id="totalBox" class="total-box"><span>五项分账合计（必须等于100%）</span><strong id="ratioTotal">0.8%</strong></div></div><div class="modal-foot"><button class="btn" id="cancelRuleBtn">取消</button><button class="btn btn-primary" id="saveRuleBtn">保存分账规则</button></div></div></div>
 <script>
 const BUSINESS_SESSION_KEY="sb-qbuqjwpkltbjhlfbyjyb-auth-token",LOGIN_PAGE="./login.html",HOME_PAGE="./wholemanagement.html",IDLE_LIMIT=600000;
 let currentUser=null,currentProfile=null,merchants=[],products=[],categories=[],rules=[],serviceAreas=[],cities=[],provinces=[],cityPrices=[],citypartners=[],citypartnerCities=[],idleTimer=null,editingMerchantId=null,editingProductId=null,saving=false;
@@ -69,7 +68,7 @@ function productCategory(p){const c=categories.find(x=>String(x.id)===String(p?.
 let expected=null;
 function activeRule(mid,pid){return rules.find(r=>String(r.merchant_id)===String(mid)&&String(r.product_id)===String(pid)&&r.status==="active")}function historyRules(mid,pid){return rules.filter(r=>String(r.merchant_id)===String(mid)&&String(r.product_id)===String(pid)&&r.status==="inactive").sort((a,b)=>Number(b.version_no||0)-Number(a.version_no||0)||String(b.invalidated_at||"").localeCompare(String(a.invalidated_at||"")))}function fmt(v){return v?new Date(v).toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}):"—"}function invalidator(r){return r?.invalidated_by_name||"未设置姓名"}
 function cityPriceHtml(m,p){const cityId=merchantCityId(m),undefinedPrice='<span class="badge badge-orange">未定义</span>';if(cityId==null||!serviceAreas.some(a=>a.status==="active"&&String(a.city_id)===String(cityId)))return undefinedPrice;const now=Date.now(),r=cityPrices.find(x=>String(x.city_id)===String(cityId)&&String(x.product_id)===String(p.id)&&x.status==="active"&&x.invalidated_at==null&&Date.parse(x.effective_from)<=now);if(!r||r.price==null||String(r.price).trim()==="")return undefinedPrice;const price=Number(r.price);return Number.isFinite(price)&&price>=0?`<span class="city-price">¥${price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span>`:undefinedPrice}
-function rv(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("zh-CN",{maximumFractionDigits:4}):"0"}function citypartnerName(id){const cp=citypartners.find(x=>String(x.id)===String(id));return cp?(cp.citypartner_name||cp.full_name||("城市合伙人 "+cp.citypartner_no)):"无"}function ratioHtml(r){return r?`<div class="ratio-line"><span class="ratio-item">平台 <b>${rv(r.platform_ratio)}%</b></span><span class="ratio-item">城市合伙人 ${r.citypartner_id?`<b>${esc(citypartnerName(r.citypartner_id))}</b> `:""}<b>${rv(r.city_manager_ratio)}%</b></span><span class="ratio-item">商户 <b>${rv(r.store_ratio)}%</b></span><span class="ratio-item">服务人员 <b>${rv(r.operator_ratio)}%</b></span><span class="ratio-item">推荐人 <b>${r.hexu_six_way?rv(r.order_source_ratio)+"%":"旧版动态"}</b></span><span class="ratio-item">软件服务 <b>${rv(r.software_service_ratio)}%</b></span></div>`:"—"}
+function rv(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("zh-CN",{maximumFractionDigits:4}):"0"}function citypartnerName(id){const cp=citypartners.find(x=>String(x.id)===String(id));return cp?(cp.citypartner_name||cp.full_name||("城市合伙人 "+cp.citypartner_no)):"无"}function ratioHtml(r){return r?`<div class="ratio-line"><span class="ratio-item">平台 <b>${rv(r.platform_ratio)}%</b></span><span class="ratio-item">城市合伙人 ${r.citypartner_id?`<b>${esc(citypartnerName(r.citypartner_id))}</b> `:""}<b>${rv(r.city_manager_ratio)}%</b></span><span class="ratio-item">商户 <b>${rv(r.store_ratio)}%</b></span><span class="ratio-item">服务人员 <b>${rv(r.operator_ratio)}%</b></span><span class="ratio-item">推荐人 <b>${r.hexu_six_way?rv(r.order_source_ratio)+"%":"旧版动态"}</b></span>${Number(r.software_service_ratio)>0?`<span class="ratio-item">旧版软件费 ${rv(r.software_service_ratio)}%${r.status==="active"?" · 待重新分配":""}</span>`:""}</div>`:"—"}
 async function init(){resetIdle();try{if(!accessToken()){location.replace(LOGIN_PAGE);return}const identity=await api("/api/auth/business-identity");if(!identity?.user)throw new Error("无法读取当前账号权限。");currentUser=identity.user;currentProfile=identity.profile||{id:identity.user.id,role:identity.role,status:identity.status};if(currentProfile.status!=="active")throw new Error("当前账号已经停用。");if(!["founder","platform_admin"].includes(currentProfile.role)){alert("您没有商户分账规则管理权限。");location.replace(HOME_PAGE);return}await loadData();loading()}catch(e){console.error(e);loading();alert(e.message||"页面初始化失败。")}}
 async function loadData(){const d=await api("/api/admin/merchant-rules/data");merchants=d.merchants||[];products=d.products||[];categories=d.categories||[];rules=(d.rules||[]).filter(x=>x.rule_type==="standard");serviceAreas=d.service_areas||[];cities=d.cities||[];provinces=d.provinces||[];cityPrices=d.city_prices||[];citypartners=d.citypartners||[];citypartnerCities=d.citypartner_cities||[];renderCity();renderMerchantFilter();renderCategoryFilters();renderAll()}
 function openedCities(){const m=new Map;serviceAreas.forEach(a=>{if(a.city_id&&!m.has(String(a.city_id)))m.set(String(a.city_id),a)});return [...m.values()]}
@@ -105,12 +104,13 @@ const row=activeRule(realMerchantId,p.id);expected=row?Number(row.id):null;docum
 editingMerchantId=realMerchantId;
 editingProductId=String(p.id);
 $("ruleTarget").innerHTML=`商户：<b>${esc(merchantName(m))}</b><br>服务项目类型：<b>${esc(productCategory(p))}</b><br>服务项目：<b>${esc(productName(p))}</b>${productCode(p)?`（${esc(productCode(p))}）`:""}`;
+if(Number(row?.software_service_ratio)>0)$("ruleTarget").innerHTML+="<br>请将原有的 "+rv(row.software_service_ratio)+"% 重新分配到下方五项，保存后生效。";
 renderCitypartnerSelect(m);$("citypartnerSelect").value=row?.citypartner_id??"";
-for(const [key,col] of Object.entries(fields))$(key+"Ratio").value=row?.[col]??(key==="software"?0.8:0);
+for(const [key,col] of Object.entries(fields))$(key+"Ratio").value=row?.[col]??0;
 calcTotal();$("ruleModal").classList.add("show")
 }
 function closeModal(){if(saving)return;$("ruleModal").classList.remove("show");editingMerchantId=null;editingProductId=null}
-const fields={platform:"platform_ratio",cityManager:"city_manager_ratio",store:"store_ratio",operator:"operator_ratio",source:"order_source_ratio",software:"software_service_ratio"};
+const fields={platform:"platform_ratio",cityManager:"city_manager_ratio",store:"store_ratio",operator:"operator_ratio",source:"order_source_ratio"};
 function calcTotal(){
  const r={};let sum=0,valid=true;
  for(const k of Object.keys(fields)){
@@ -138,9 +138,9 @@ const {r,total,valid}=calcTotal();
 const citypartnerId=$("citypartnerSelect").value?Number($("citypartnerSelect").value):null;
 if(!valid)return toast("所有分账比例必须在0%至100%之间。","error");
 if(citypartnerId===null&&Math.abs(r.cityManager)>.000001)return toast("未选择城市合伙人时，城市合伙人分账比例必须为0%。","error");
-if(Math.abs(total-100)>.000001)return toast("六项分账比例合计必须等于100%。","error");
+if(Math.abs(total-100)>.000001)return toast("五项分账比例合计必须等于100%。","error");
 
-if(!confirm(`确认保存这条分账规则？\n\n商户：${merchantName(merchant)}\n服务项目：${productName(product)}\n\n平台 ${r.platform}% · 城市合伙人 ${r.cityManager}% · 商户 ${r.store}% · 服务人员 ${r.operator}% · 推荐人 ${r.source}% · 软件 ${r.software}%\n仅对该门店该项目生成新版本，立即生效。`))return;
+if(!confirm(`确认保存这条分账规则？\n\n商户：${merchantName(merchant)}\n服务项目：${productName(product)}\n\n平台 ${r.platform}% · 城市合伙人 ${r.cityManager}% · 商户 ${r.store}% · 服务人员 ${r.operator}% · 推荐人 ${r.source}%\n仅对该门店该项目生成新版本，立即生效。`))return;
 saving=true;$("saveRuleBtn").disabled=true;
 try{
 const payload={
@@ -151,10 +151,10 @@ p_city_manager_ratio:r.cityManager,
 p_platform_ratio:r.platform,
 p_store_ratio:r.store,
 p_operator_ratio:r.operator,
-p_order_source_ratio:r.source,p_software_service_ratio:r.software,p_expected_id:expected
+p_order_source_ratio:r.source,p_expected_id:expected
 };
 
-const data=await api("/api/admin/merchant-rules/save-six",{method:"POST",body:payload});
+const data=await api("/api/admin/merchant-rules/save-five",{method:"POST",body:payload});
 if(!data?.success)throw new Error(data?.error||"保存失败");
 $("ruleModal").classList.remove("show");editingMerchantId=null;editingProductId=null;
 try{await reloadRules()}catch{return toast("已保存，列表刷新失败，请刷新页面核对。","error")}
