@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户入驻记录 · 荷序健康</title>
-<style>*{box-sizing:border-box}body{margin:0;color:#143f3d;background:#f7f5ec;font:15px/1.7 system-ui}header{background:#074d4c;color:white}main,nav{max-width:980px;margin:auto;padding:18px}nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:white}article{margin:16px 0;background:white;border-radius:12px;padding:22px;border:1px solid #dee7df;overflow-wrap:anywhere}h2{margin:0;font-size:19px}span{background:#e4f5ed;color:#10634f;border-radius:14px;padding:3px 12px}small{color:#57706a}button,input{font:inherit;padding:8px 14px;border:1px solid #c9dad5;border-radius:7px;color:#074d4c;background:white;max-width:100%}button{cursor:pointer}button.primary{background:#075c58;color:white}button:disabled{opacity:.45}label{display:inline-grid;margin:8px 10px 12px 0;font-size:13px;max-width:100%}#msg{color:#a44a23}p{white-space:pre-line}</style>
+<style>*{box-sizing:border-box}body{margin:0;color:#143f3d;background:#f7f5ec;font:15px/1.7 system-ui}header{background:#074d4c;color:white}main,nav{max-width:980px;margin:auto;padding:18px}nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:white}article{margin:16px 0;background:white;border-radius:12px;padding:22px;border:1px solid #dee7df;overflow-wrap:anywhere}h2{margin:0;font-size:19px}span{background:#e4f5ed;color:#10634f;border-radius:14px;padding:3px 12px}small{color:#57706a}button,input{font:inherit;padding:8px 14px;border:1px solid #c9dad5;border-radius:7px;color:#074d4c;background:white;max-width:100%}button{cursor:pointer}button.primary{background:#075c58;color:white}button:disabled{opacity:.45}label{display:inline-grid;margin:8px 10px 12px 0;font-size:13px;max-width:100%}#msg{color:#a44a23}p{white-space:pre-line}h3{font-size:16px;margin:20px 0 6px;border-top:1px solid #dee7df;padding-top:14px}h3+p{margin-top:4px}</style>
 <header><nav><b>荷序健康　/　商户入驻记录</b><a href="./merchants.html">返回商户经营统计</a></nav></header>
-<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。包含已保存草稿及已提交申请，不显示已撤销记录。图片仅展示上传状态，刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
+<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。包含已保存草稿及已提交申请，不显示已撤销记录。图片仅展示上传状态；完整结算账号仅限已授权平台管理员查看，请勿外传。刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let offset=0,busy=false
@@ -21,9 +21,35 @@ function draw(r){
  const count=required.filter(k=>photos.includes(k)).length
  el(h,'h2',r.store||'未填写商户名称');el(h,'span',r.status||r.stage)
  el(p,'p','申请人微信昵称：'+(r.applicantNickname||'未获取')+'\n微信 ID（OpenID）：'+(r.applicantOpenid||'未获取'))
- el(p,'p','必传照片 '+count+'/5'+(photos.includes('cert')?' · 行业资质已上传':''))
+ const closed=['signed','linked'].includes(r.stage)
+ const missing=closed?'未保留／不可用':'未填写'
+ const line=(label,value)=>label+'：'+(value==null||value===''?missing:String(value))
+ el(p,'p',[line('经营者／法定代表人姓名',f.legal),line('经营者／法定代表人电话',f.mobile),line('联系邮箱',f.email)].join('\n'))
+ el(p,'p',closed&&!photos.length?'已签约，原流程已清理进件图片凭证':'必传照片 '+count+'/5'+(photos.includes('cert')?' · 行业资质已上传':''))
  el(p,'small',new Date(r.updated).toLocaleString('zh-CN')+'　'+(r.code||''))
- el(p,'p',[[f.kind,f.name,f.license].filter(Boolean).join(' · '),[f.area,f.address].filter(Boolean).join('　'),f.items&&'申请项目　'+f.items,f.phone&&'客服电话　'+f.phone,f.short&&'商户简称　'+f.short,[f.acct,f.bank].filter(Boolean).join('　'),r.wxid&&'微信申请单编号　'+r.wxid,r.wx,r.note,r.sub&&'特约商户号　'+r.sub,r.merchant&&'已关联　'+r.merchant].filter(Boolean).join('\n'))
+ const info=el(p,'div')
+ function group(title,lines){el(info,'h3',title);el(info,'p',lines.join('\n'))}
+ group('主体及经营信息',[
+  line('主体类型',f.kind),line('营业执照／主体全称（开票抬头参考）',f.name),
+  line('统一社会信用代码（税号参考）',f.license),line('门店所在地区',f.area),line('门店详细地址',f.address),
+  line('门店区县编码',f.areaCode||r.areaCode),line('客服电话',f.phone),line('商户简称',f.short),line('申请经营项目',f.items),
+  line('微信经营行业',f.qual||r.qual),line('微信结算规则 ID',r.settle)
+ ])
+ const holder=f.acct?(f.acct==='经营者个人银行卡'?f.legal:f.name):''
+ group('银行结算信息',[
+  line('结算方式',f.acct),line('开户名称（按进件规则）',holder),
+  line('开户银行',f.bank),line('开户支行',f.branch),line('结算银行账号',f.number)
+ ])
+ el(info,'small','以上为商户申请资料；开票登记地址、登记电话及开票专用账户尚未独立采集，不代表已核验的正式开票资料。')
+ if(closed)el(info,'p','签约完成后，原流程会清理部分敏感资料；未保留字段无法从该记录恢复。')
+ const progress=[r.wxid&&'微信申请单编号：'+r.wxid,r.wx,!r.wxError&&r.note,r.sub&&'特约商户号：'+r.sub,r.merchant&&'已关联：'+r.merchant].filter(Boolean)
+ if(progress.length||r.wxError)group('微信进件反馈',progress)
+ if(r.wxError){
+  const e=r.wxError
+  el(info,'p',[line('微信接口错误码',e.code),e.httpStatus&&'微信 HTTP 状态：'+e.httpStatus,e.field&&'错误字段：'+e.field,e.message&&'微信错误说明（敏感内容已过滤）：'+e.message,e.issue&&'具体问题：'+e.issue,e.at&&'反馈时间：'+new Date(e.at).toLocaleString('zh-CN')].filter(Boolean).join('\n'))
+ }else if(r.stage==='return'&&r.status==='提交失败 · 参数校验'){
+  el(info,'p','历史申请未保存微信原始错误说明。不要仅凭此状态重新上传照片；请核实主体与登记资料后再决定是否重新提交。')
+ }
  if(r.approvedAt)el(p,'small','自动通过时间　'+new Date(r.approvedAt).toLocaleString('zh-CN'))
 }
 async function load(n,m=''){
