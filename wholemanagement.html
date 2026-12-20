@@ -278,7 +278,7 @@ body{background:var(--hexu-cream);color:#233633;-webkit-font-smoothing:antialias
 <a class="module-card" href="splitmanagement.html"><div class="module-top"><div class="module-icon">💰</div><div class="module-arrow">›</div></div><div class="module-name">分账管理</div><div class="module-desc">按城市查看订单分账参与方、待分账记录和执行结果。</div></a>
 <a class="module-card platform-only" href="referral_management.html"><div class="module-top"><div class="module-icon">🔗</div><div class="module-arrow">›</div></div><div class="module-name">裂变管理</div><div class="module-desc">全民推荐、二维码、授权分成、客户绑定、180天续期及退款分账管理。</div></a>
 <a class="module-card platform-only" href="points.html"><div class="module-top"><div class="module-icon">⭐</div><div class="module-arrow">›</div></div><div class="module-name">积分管理</div><div class="module-desc">管理客户积分规则、积分变动、积分消费及兑换记录。</div></a>
-<a class="module-card platform-only" href="#homeBannerManager" onclick="openHomeBannerManager(event)"><div class="module-top"><div class="module-icon">🖼️</div><div class="module-arrow">›</div></div><div class="module-name">首页宣传图管理</div><div class="module-desc">预览和更换小程序首页的 5 张轮播宣传图。</div></a>
+<a class="module-card platform-only" href="#homeBannerManager" onclick="openHomeBannerManager(event)"><div class="module-top"><div class="module-icon">🖼️</div><div class="module-arrow">›</div></div><div class="module-name">首页宣传图管理</div><div class="module-desc">按已开通城市分别预览和发布小程序首页的 5 张轮播宣传图。</div></a>
 <a class="module-card platform-only" href="learning_videos.html"><div class="module-top"><div class="module-icon">🎬</div><div class="module-arrow">›</div></div><div class="module-name">课程视频管理</div><div class="module-desc">按一级目录管理科普解读、居家跟练、专题讲座视频，上传、编辑、发布与删除。</div></a>
 </section>
 </div>
@@ -525,9 +525,14 @@ document.addEventListener("DOMContentLoaded",initializePage);
 </script>
 
 <dialog id="homeBannerManager" aria-labelledby="homeBannerHeading" style="margin:auto;width:min(760px,94vw);max-height:88vh;padding:20px;border:1px solid #d3ddd7;background:#fffcf7;color:#103537">
-<form method="dialog" style="float:right"><button>关闭</button></form>
+<form method="dialog" style="float:right"><button id="homeBannerClose">关闭</button></form>
 <h2 id="homeBannerHeading">首页宣传图管理</h2>
-<p>请选择图片，发布时会自动转换并压缩至 2 MB 以内。</p>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0">
+  <label for="homeBannerCity">城市</label>
+  <select id="homeBannerCity" style="padding:8px;border:1px solid #aebfb7;border-radius:6px;min-width:180px" disabled><option value="">请选择已开通城市</option></select>
+  <button type="button" id="homeBannerImport" disabled style="padding:7px 10px">导入旧图至本市空位</button>
+</div>
+<p>发布后仅在所选城市显示。最多五张，图片自动转换并压缩至 2 MB 以内。</p>
 <p id="homeBannerStatus" role="status"></p>
 <div id="homeBannerSlots"></div>
 </dialog>
@@ -587,56 +592,93 @@ async function prepareHomeBannerImage(file) {
   }
 }
 
+
+let homeBannerViewRun=0,homeBannerUploads=0,homeBannerCityReady=false;
+const homeBannerEl=id=>document.getElementById(id);
+function homeBannerLock(delta){
+  homeBannerUploads+=delta;
+  homeBannerEl("homeBannerCity").disabled=homeBannerUploads>0||!homeBannerCityReady;
+  homeBannerEl("homeBannerImport").disabled=homeBannerUploads>0||!homeBannerCityReady||!homeBannerEl("homeBannerCity").value;
+  homeBannerEl("homeBannerClose").disabled=homeBannerUploads>0;
+  homeBannerEl("homeBannerSlots").querySelectorAll("button,input").forEach(el=>{el.disabled=homeBannerUploads>0});
+}
+homeBannerEl("homeBannerManager").addEventListener("cancel",event=>{if(homeBannerUploads>0)event.preventDefault()});
+homeBannerEl("homeBannerManager").addEventListener("close",()=>{homeBannerViewRun++;homeBannerCityReady=false;homeBannerLock(0)});
 async function openHomeBannerManager(event) {
   event.preventDefault();
-  const modal = document.getElementById("homeBannerManager");
-  const status = document.getElementById("homeBannerStatus");
-  const slots = document.getElementById("homeBannerSlots");
-  if (modal.open) return;
-  slots.replaceChildren();
-  status.textContent = "正在读取…";
-  modal.showModal();
-  try {
-    const result = await api("/api/home-banners");
-    if (!Array.isArray(result.banners)) throw new Error("接口未返回宣传图列表。");
-    status.textContent = "";
-    for (let slot = 1; slot <= 5; slot++) {
-      const section = document.createElement("section");
-      section.style.cssText = "padding:14px 0;border-bottom:1px solid #d3ddd7";
-      section.innerHTML = '<h3>宣传位 ' + slot + '</h3><p>尚未上传</p><img hidden alt="已发布宣传图" style="width:min(100%,340px);display:block"><input type="file" accept="image/*" aria-label="选择宣传图"><button type="button">发布这一张</button><div role="status"></div>';
-      const [empty, image, picker, button, message] = [...section.children].slice(1);
-      const show = url => { if (url) { image.src = url; image.hidden = false; empty.hidden = true; } };
-      show(result.banners.find(item => item.id === slot)?.imageUrl);
-      button.onclick = async () => {
-        const file = picker.files[0];
-        if (!file) {
-          message.textContent = "请先选择图片。";
-          return;
-        }
-        button.disabled = true;
-        picker.disabled = true;
-        message.textContent = "正在转换和压缩图片…";
-        try {
-          const compressed = await prepareHomeBannerImage(file);
-          const base64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result).split(",")[1]);
-            reader.onerror = () => reject(new Error("读取压缩后的图片失败，请重试。"));
-            reader.readAsDataURL(compressed);
+  const modal=homeBannerEl("homeBannerManager"),status=homeBannerEl("homeBannerStatus"),slots=homeBannerEl("homeBannerSlots"),select=homeBannerEl("homeBannerCity");
+  if(modal.open)return;
+  const run=++homeBannerViewRun;
+  slots.replaceChildren(); select.replaceChildren(new Option("请选择已开通城市",""));
+  homeBannerCityReady=false;homeBannerLock(0);status.textContent="正在读取已开通城市…";modal.showModal();
+  try{
+    const result=await api("/api/admin/home-banners/cities");
+    if(!modal.open||run!==homeBannerViewRun)return;
+    if(!Array.isArray(result.cities))throw new Error("接口未返回已开通城市。");
+    for(const city of result.cities)select.add(new Option(city.province+" · "+city.name,city.id));
+    homeBannerCityReady=result.cities.length>0;
+    status.textContent=homeBannerCityReady?"请选择城市后管理宣传位。":"暂未开通服务城市。";
+    homeBannerLock(0);
+    if(result.cities.length===1){select.value=String(result.cities[0].id);await loadHomeBannerCity()}
+  }catch(e){if(modal.open&&run===homeBannerViewRun)status.textContent=e.message}
+}
+homeBannerEl("homeBannerCity").onchange=()=>loadHomeBannerCity();
+async function loadHomeBannerCity(){
+  const modal=homeBannerEl("homeBannerManager"),status=homeBannerEl("homeBannerStatus"),slots=homeBannerEl("homeBannerSlots"),cityId=homeBannerEl("homeBannerCity").value;
+  const run=++homeBannerViewRun;
+  const current=()=>modal.open&&run===homeBannerViewRun&&homeBannerEl("homeBannerCity").value===cityId;
+  slots.replaceChildren();homeBannerLock(0);
+  if(!cityId){status.textContent="请选择城市后管理宣传位。";return}
+  status.textContent="正在读取本市宣传图…";
+  try{
+    const result=await api("/api/home-banners?city_id="+encodeURIComponent(cityId));
+    if(!current())return;
+    if(String(result.cityId)!==cityId||!Array.isArray(result.banners))throw new Error("城市宣传图接口返回异常，请核对 Worker 版本。");
+    status.textContent=result.banners.length?"":"本市暂无宣传图，可上传新图或导入旧图至空位。";
+    for(let slot=1;slot<=5;slot++){
+      const section=document.createElement("section");
+      section.style.cssText="padding:14px 0;border-bottom:1px solid #d3ddd7";
+      section.innerHTML='<h3>宣传位 '+slot+'</h3><p>尚未上传</p><img hidden alt="已发布宣传图" style="width:min(100%,340px)"><input type="file" accept="image/*" aria-label="选择宣传图"><button type="button">发布这一张</button><div role="status"></div>';
+      const [empty,image,picker,button,message]=[...section.children].slice(1);
+      const show=url=>{if(url){image.src=url;image.style.display="block";image.hidden=false;empty.hidden=true}};
+      show(result.banners.find(item=>Number(item.id)===slot)?.imageUrl);
+      button.onclick=async()=>{
+        if(!current()||homeBannerUploads>0)return;
+        const file=picker.files[0];
+        if(!file){message.textContent="请先选择图片。";return}
+        button.disabled=true;picker.disabled=true;homeBannerLock(1);
+        message.textContent="正在转换和压缩图片…";
+        try{
+          const compressed=await prepareHomeBannerImage(file);
+          const base64=await new Promise((resolve,reject)=>{
+            const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);
+            reader.onerror=()=>reject(new Error("读取压缩后的图片失败，请重试。"));reader.readAsDataURL(compressed);
           });
-          message.textContent = "正在上传并发布…";
-          const published = await api("/api/admin/home-banners", {method:"POST",body:{slot,base64}});
-          if (!published.imageUrl) throw new Error("未收到发布结果。");
-          show(published.imageUrl);
-          picker.value = "";
-          message.textContent = "已发布。";
-        } catch (error) { message.textContent = error.message; }
-        finally { button.disabled = false; picker.disabled = false; }
+          message.textContent="正在上传并发布…";
+          const published=await api("/api/admin/home-banners",{method:"POST",body:{cityId,slot,base64}});
+          if(String(published.cityId)!==cityId||!published.imageUrl)throw new Error("未收到本市发布结果。");
+          if(current()){show(published.imageUrl);picker.value="";message.textContent="本市宣传位已发布。"}
+        }catch(e){if(current())message.textContent=e.message}
+        finally{button.disabled=false;picker.disabled=false;homeBannerLock(-1)}
       };
       slots.append(section);
     }
-  } catch (error) { status.textContent = error.message; }
+    homeBannerLock(0);return true;
+  }catch(e){if(current())status.textContent=e.message;return false}
 }
+homeBannerEl("homeBannerImport").onclick=async()=>{
+  if(homeBannerUploads>0)return;
+  const select=homeBannerEl("homeBannerCity"),cityId=select.value,status=homeBannerEl("homeBannerStatus");
+  if(!cityId)return;
+  if(!confirm("将原全局宣传图导入「"+select.selectedOptions[0].text+"」的空宣传位？已有本市图片不会覆盖。"))return;
+  homeBannerLock(1);status.textContent="正在导入本市空宣传位…";
+  try{
+    const result=await api("/api/admin/home-banners/import",{method:"POST",body:{cityId}});
+    if(String(result.cityId)!==cityId)throw new Error("未收到本市导入结果。");
+    if(await loadHomeBannerCity())status.textContent="已导入 "+Number(result.imported||0)+" 张旧图；原有本市宣传位未覆盖。";
+  }catch(e){status.textContent=e.message}
+  finally{homeBannerLock(-1)}
+};
 </script>
 </body>
 </html>
