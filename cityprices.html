@@ -74,11 +74,23 @@ tbody tr:hover{background:#f2f6ef}
  .modal-mask{padding:12px}.modal-body{padding:18px}.modal-head{padding:16px 18px}.modal-head strong{font-size:21px}
  .toast{left:12px;right:12px;bottom:12px;max-width:none}
 }
+@media(min-width:950px){.citybar{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.storeLine{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding:16px 4px;font-size:13px;color:var(--muted)}
+.storeLine b,.storeLine small{display:block;overflow-wrap:anywhere}.storeLine b{color:var(--text);font-size:15px;margin:4px 0}
+#storeList{padding:12px 18px}#storeEditor{border:none;color:var(--text);background:#fffdf9;padding:24px;width:min(430px,92vw);margin:auto}
+#storeEditor::backdrop{background:#123c3b88}#storeEditor p{margin:14px 0;font-size:14px}#storeError{color:#b53946}
+#storeEditor .actions{flex-wrap:wrap}#storeEditor .control{width:100%;margin-top:8px}
+@media(max-width:949px){.citybar,.storeLine{grid-template-columns:repeat(2,minmax(0,1fr))}.storeLine>div:first-child{grid-column:1/-1}}
 </style></head><body>
 <div id="loading" class="loading">正在读取城市销售价格...</div><header><div class="brand"><img class="logo" src="./logo.jpeg" alt="荷序健康"><div><h1>城市销售价格</h1><small>荷序健康平台管理中心</small></div></div><div class="header-actions"><button class="btn" onclick="location.href='./wholemanagement.html'">返回工作台</button><button class="btn btn-primary" onclick="logout()">退出</button></div></header><main>
 <section class="hero"><div class="hero-tag">CITY SALES PRICE</div><h2>城市销售价格</h2><p>城市正式开通时，系统会按全国统一服务项目目录自动生成全部“未定义”价格。管理人员为项目同时设置统一参考价和实际销售价格后，项目才成为本城市可开展的有效服务；关闭城市服务区域时，所有价格会自动失效。</p></section>
 <section class="stats"><div class="stat"><div class="stat-label">已开展业务城市</div><div id="statCities" class="stat-value">0</div></div><div class="stat"><div class="stat-label">当前有效服务项目</div><div id="statActive" class="stat-value">0</div></div><div class="stat"><div class="stat-label">待定义价格</div><div id="statUndefined" class="stat-value">0</div></div><div class="stat"><div class="stat-label">系统服务项目名录</div><div id="statProducts" class="stat-value">0</div></div></section>
-<section class="panel"><div class="panel-head"><div><div class="panel-title">选择已开通城市</div><div class="panel-sub">仅显示目前正式开通的城市级服务区域</div></div></div><div class="citybar"><div class="citybar-field"><label class="citybar-label" for="citySelect">选择已开通城市</label><select id="citySelect" class="control"><option value="">正在加载城市...</option></select></div><div class="citybar-field"><label class="citybar-label" for="topCategoryFilter">选择第一大类</label><select id="topCategoryFilter" class="control"><option value="">全部第一大类</option></select></div><div class="citybar-field"><label class="citybar-label" for="categoryFilter">选择第二大类</label><select id="categoryFilter" class="control"><option value="">全部第二大类</option></select></div><div class="citybar-field"><label class="citybar-label" for="searchInput">搜索服务项目</label><input id="searchInput" class="control" type="search" placeholder="搜索服务项目名称、类别或编号"></div></div></section>
+<section class="panel"><div class="panel-head"><div><div class="panel-title">选择已开通城市</div><div class="panel-sub">门店售价最低为统一参考价的 70%，按分向上取整。</div></div></div><div class="citybar"><div class="citybar-field"><label class="citybar-label" for="citySelect">选择已开通城市</label><select id="citySelect" class="control"><option value="">正在加载城市...</option></select></div><div class="citybar-field"><label class="citybar-label" for="storeSelect">选择具体商铺</label><select class="control" id="storeSelect"></select></div><div class="citybar-field"><label class="citybar-label" for="topCategoryFilter">选择第一大类</label><select id="topCategoryFilter" class="control"><option value="">全部第一大类</option></select></div><div class="citybar-field"><label class="citybar-label" for="categoryFilter">选择第二大类</label><select id="categoryFilter" class="control"><option value="">全部第二大类</option></select></div><div class="citybar-field"><label class="citybar-label" for="searchInput">搜索服务项目</label><input id="searchInput" class="control" type="search" placeholder="搜索服务项目名称、类别或编号"></div></div></section>
+<section class="panel" id="storePanel" hidden><div class="panel-head"><div><div class="panel-title" id="storeTitle"></div><div class="panel-sub">未单独定价时沿用合规城市价。设置价格后仍需开通经营项目才可销售。</div></div><button class="btn btn-small" onclick="selectStore()">刷新店价</button></div><div id="storeList"></div></section>
+<dialog id="storeEditor"><h3 id="storeItem"></h3><p id="storeHint"></p>
+<label>本店售价（元）<input class="control" id="storeAmount" type="number" step="0.01" inputmode="decimal"></label>
+<p id="storeError" role="status"></p><div class="actions"><button class="btn" onclick="document.getElementById('storeEditor').close()">取消</button>
+<button class="btn" id="useCity" onclick="saveStore(true)">恢复城市价</button><button class="btn btn-primary" id="saveShop" onclick="saveStore(false)">保存店价</button></div></dialog>
 <section class="panel"><div class="city-current"><div><span>当前城市</span><br><strong id="currentCityName">请选择城市</strong></div><div class="history-toggle"><label><input id="showHistory" type="checkbox"> 显示历史失效价格</label></div></div><div class="desktop-table table-wrap"><table><thead><tr><th>服务项目</th><th>城市</th><th>版本</th><th>统一参考价</th><th>实际销售价格</th><th>创建时间</th><th>失效操作人</th><th>失效时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="priceTableBody"></tbody></table><div id="desktopEmpty" class="empty" style="display:none"><div class="empty-icon">♡</div>当前筛选条件下没有可显示的服务项目</div></div><div id="mobileList" class="mobile-list"></div></section></main>
 <div id="priceModal" class="modal-mask"><div class="modal"><div class="modal-head"><strong id="priceModalTitle">设置城市销售价格</strong><button class="close" onclick="closeModal()">×</button></div><div class="modal-body"><div class="modal-product"><strong id="modalProductName"></strong><span id="modalProductInfo"></span></div><div class="field"><label id="modalPriceLabel">统一参考价</label><div class="price-input-wrap"><span>¥</span><input id="priceInput" class="control" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div><div class="field" style="margin-top:14px"><label>实际销售价格</label><div class="price-input-wrap"><span>¥</span><input id="actualSalePriceInput" class="control" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div><div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button id="priceConfirmBtn" class="btn btn-primary" onclick="submitPrice()">确认保存</button></div></div></div></div>
 <div id="stopModal" class="modal-mask"><div class="modal"><div class="modal-head"><strong>停止开展服务</strong><button class="close" onclick="closeStopModal()">×</button></div><div class="modal-body"><div class="modal-product"><strong id="stopProductName"></strong><span id="stopProductInfo"></span></div><div style="font-size:12px;line-height:1.8;color:#64716a">停止后，本项目当前有效价格将失效。以后如需重新开展，请重新设置价格。</div><div class="modal-foot"><button class="btn" onclick="closeStopModal()">取消</button><button id="stopConfirmBtn" class="btn btn-danger" onclick="confirmStop()">确认停止</button></div></div></div></div>
@@ -93,23 +105,137 @@ function city(id){return cities.find(x=>String(x.id)===String(id))}function prov
 function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{clearSession();alert("由于10分钟未操作，系统已自动退出。");location.href=LOGIN_PAGE},IDLE_LIMIT)}["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(n=>document.addEventListener(n,resetIdle,{passive:true}));async function logout(){clearSession();location.href=LOGIN_PAGE}
 function openedCityAreas(){const seen=new Map();serviceAreas.forEach(a=>{if(a.status==="active"&&a.district_id==null&&a.city_id!=null&&!seen.has(String(a.city_id)))seen.set(String(a.city_id),a)});return [...seen.values()]}
 function currentRows(history=false){const map=new Map(),opened=new Set(openedCityAreas().map(a=>String(a.city_id))),list=prices.filter(r=>opened.has(String(r.city_id))&&(selectedCityId==="all"||String(r.city_id)===String(selectedCityId)));if(history)return list;list.filter(r=>r.status!=="inactive").forEach(r=>{const key=String(r.city_id)+":"+String(r.product_id),old=map.get(key),rank={active:2,undefined:1};if(!old||rank[r.status]>rank[old.status]||(rank[r.status]===rank[old.status]&&Number(r.version_no||0)>Number(old.version_no||0)))map.set(key,r)});return [...map.values()]}
-async function init(){resetIdle();try{if(!token()){location.replace(LOGIN_PAGE);return}await load();$("loading").style.display="none"}catch(e){console.error(e);$("loading").style.display="none";alert(e.message||"页面初始化失败。")}}
+async function init(){resetIdle();try{if(!token()){location.replace(LOGIN_PAGE);return}await priceStart();$("loading").style.display="none"}catch(e){console.error(e);$("loading").style.display="none";alert(e.message||"页面初始化失败。")}}
 async function load(){const data=await api("/api/admin/city-prices-data");serviceAreas=data.service_areas||[];cities=data.cities||[];provinces=data.provinces||[];categories=data.categories||[];products=data.products||[];prices=data.prices||[];renderCities();renderCategoryFilters();render()}
 function renderCategoryFilters(){const s=$("topCategoryFilter"),old=s.value,list=categories.filter(c=>c.parent_category_id==null);s.innerHTML='<option value="">全部第一大类</option>'+list.map(c=>`<option value="${esc(c.id)}">${esc(c.category_name)}</option>`).join("");s.value=old&&list.some(c=>String(c.id)===old)?old:"";renderSecondCategoryFilter()}
 function renderSecondCategoryFilter(){const s=$("categoryFilter"),old=s.value,parentId=$("topCategoryFilter").value,list=categories.filter(c=>c.parent_category_id!=null&&(!parentId||String(c.parent_category_id)===parentId));s.innerHTML=`<option value="">${parentId&&!list.length?"暂无第二大类":"全部第二大类"}</option>`+list.map(c=>`<option value="${esc(c.id)}">${esc(c.category_name)}</option>`).join("");s.value=old&&list.some(c=>String(c.id)===old)?old:"";s.disabled=!list.length}
 function matchesCategory(p){const parentId=$("topCategoryFilter").value,childId=$("categoryFilter").value,c=category(p?.category_id);return (!parentId||(c&&String(c.parent_category_id??"")===parentId))&&(!childId||String(p?.category_id??"")===childId)}
 function renderCities(){const s=$("citySelect"),old=s.value,list=openedCityAreas();s.innerHTML='<option value="all">全部城市</option>'+list.map(sa=>{const c=city(sa.city_id),p=province(sa.province_id),no=sa.area_no?String(sa.area_no).padStart(3,"0")+" | ":"",name=(p?.province_name||"")+(p?".":"")+(c?.city_name||"未知城市");return `<option value="${esc(sa.city_id)}">${esc(no+name)}</option>`}).join("");selectedCityId=old&&list.some(x=>String(x.city_id)===String(old))?old:"all";s.value=selectedCityId}
-function render(){const history=$("showHistory").checked,rows=currentRows(history),active=prices.filter(x=>x.status==="active"),undefinedRows=prices.filter(x=>x.status==="undefined");$("statCities").textContent=openedCityAreas().length;$("statActive").textContent=active.length;$("statUndefined").textContent=undefinedRows.length;$("statProducts").textContent=products.length;const c=city(selectedCityId),sa=serviceAreas.find(x=>String(x.city_id)===String(selectedCityId)),p=province(sa?.province_id);$("currentCityName").textContent=selectedCityId==="all"?"全部城市（"+openedCityAreas().length+"个）":(p?.province_name?p.province_name+" · ":"")+(c?.city_name||"请选择城市");const key=$("searchInput").value.trim().toLowerCase(),visible=rows.filter(r=>{const q=product(r.product_id),text=[pname(q),pcode(q),pcategory(q)].join(" ").toLowerCase();return matchesCategory(q)&&(!key||text.includes(key))}).sort((a,b)=>pname(product(a.product_id)).localeCompare(pname(product(b.product_id)),"zh-CN")||Number(b.version_no||0)-Number(a.version_no||0));renderRows(visible)}
+function render(){if(storeId()||!isAdmin)return renderStore();const history=$("showHistory").checked,rows=currentRows(history),active=prices.filter(x=>x.status==="active"),undefinedRows=prices.filter(x=>x.status==="undefined");$("statCities").textContent=openedCityAreas().length;$("statActive").textContent=active.length;$("statUndefined").textContent=undefinedRows.length;$("statProducts").textContent=products.length;const c=city(selectedCityId),sa=serviceAreas.find(x=>String(x.city_id)===String(selectedCityId)),p=province(sa?.province_id);$("currentCityName").textContent=selectedCityId==="all"?"全部城市（"+openedCityAreas().length+"个）":(p?.province_name?p.province_name+" · ":"")+(c?.city_name||"请选择城市");const key=$("searchInput").value.trim().toLowerCase(),visible=rows.filter(r=>{const q=product(r.product_id),text=[pname(q),pcode(q),pcategory(q)].join(" ").toLowerCase();return matchesCategory(q)&&(!key||text.includes(key))}).sort((a,b)=>pname(product(a.product_id)).localeCompare(pname(product(b.product_id)),"zh-CN")||Number(b.version_no||0)-Number(a.version_no||0));renderRows(visible)}
 function statusInfo(s){return s==="active"?["当前有效","badge-green"]:s==="undefined"?["未定义","badge-orange"]:["历史失效","badge-gray"]}
 function renderRows(rows){const body=$("priceTableBody"),empty=$("desktopEmpty"),mobile=$("mobileList");if(!rows.length){body.innerHTML="";empty.style.display="block";mobile.innerHTML='<div class="empty"><div class="empty-icon">♡</div>当前筛选条件下没有可显示的服务项目</div>';return}empty.style.display="none";const actions=r=>r.status==="undefined"?`<button class="btn btn-small btn-primary" onclick="openPrice(${Number(r.id)})">设置价格</button>`:r.status==="active"?`<button class="btn btn-small" onclick="openAdjust(${Number(r.id)})">调整价格</button><button class="btn btn-small btn-danger" onclick="openStop(${Number(r.id)})">停止开展</button>`:"—";body.innerHTML=rows.map(r=>{const p=product(r.product_id),[t,cl]=statusInfo(r.status);return `<tr><td><div class="product-name">${esc(pname(p))}</div><div class="product-code">${esc(pcode(p)||"—")} · ${esc(pcategory(p))}</div></td><td>${esc(city(r.city_id)?.city_name||"—")}</td><td><span class="version">V${esc(r.version_no||1)}</span></td><td><span class="price">${money(r.price)}</span></td><td><span class="price">${money(r.actual_sale_price)}</span></td><td>${esc(fmt(r.created_at))}</td><td>${esc(operator(r))}</td><td>${esc(fmt(r.invalidated_at))}</td><td><span class="badge ${cl}">${t}</span></td><td><div class="actions">${actions(r)}</div></td></tr>`}).join("");mobile.innerHTML=rows.map(r=>{const p=product(r.product_id),[t,cl]=statusInfo(r.status),audit=r.status==="inactive"?`<div>失效操作人<b>${esc(operator(r))}</b></div><div>失效时间<b>${esc(fmt(r.invalidated_at))}</b></div>`:"";return `<div class="mobile-card"><div class="mobile-card-top"><div><div class="product-name">${esc(pname(p))}</div><div class="product-code">${esc(pcode(p)||"—")} · ${esc(pcategory(p))}</div></div><span class="badge ${cl}">${t}</span></div><div class="mobile-meta"><div>城市<b>${esc(city(r.city_id)?.city_name||"—")}</b></div><div>版本<b>V${esc(r.version_no||1)}</b></div><div>统一参考价<b>${money(r.price)}</b></div><div>实际销售价格<b>${money(r.actual_sale_price)}</b></div><div>创建时间<b>${esc(fmt(r.created_at))}</b></div>${audit}</div><div class="actions">${actions(r)}</div></div>`}).join("")}
 function closeModal(){$("priceModal").classList.remove("show");editing=null}function closeStopModal(){$("stopModal").classList.remove("show");stopping=null}function closeAdjustModal(){$("adjustModal").classList.remove("show");adjusting=null}
 function openPrice(id){const r=prices.find(x=>Number(x.id)===Number(id));if(!r||r.status!=="undefined")return;editing=r;const p=product(r.product_id),c=city(r.city_id);$("priceModalTitle").textContent="设置城市销售价格";$("modalPriceLabel").textContent="统一参考价";$("modalProductName").textContent=pname(p);$("modalProductInfo").textContent=`${c?.city_name||""} · V${r.version_no||1} · 当前未定义`;$("priceInput").value="";$("actualSalePriceInput").value="";$("priceModal").classList.add("show");setTimeout(()=>$("priceInput").focus(),100)}
-async function submitPrice(){if(!editing)return;const price=Number($("priceInput").value),actualSalePrice=Number($("actualSalePriceInput").value);if(!Number.isFinite(price)||price<=0){toast("请输入正确的统一参考价","error");return}if(!Number.isFinite(actualSalePrice)||actualSalePrice<=0){toast("请输入正确的实际销售价格","error");return}const btn=$("priceConfirmBtn");busy(btn,true,"正在保存...");try{const data=await api("/api/admin/city-prices/action",{method:"POST",body:{action:"create",city_id:Number(editing.city_id),product_id:Number(editing.product_id),price,actual_sale_price:actualSalePrice}});if(!data?.success)throw new Error(data?.error||"价格保存失败");closeModal();toast("统一参考价和实际销售价格已保存","success");await reloadPrices()}catch(e){console.error(e);toast(e.message||"保存失败","error")}finally{busy(btn,false)}}
+async function submitPrice(){if(!editing)return;const price=Number($("priceInput").value),actualSalePrice=Number($("actualSalePriceInput").value);if(!Number.isFinite(price)||price<=0){toast("请输入正确的统一参考价","error");return}if(!Number.isFinite(actualSalePrice)||actualSalePrice<=0){toast("请输入正确的实际销售价格","error");return}if(![$("priceInput"),$("actualSalePriceInput")].every(x=>/^\d{1,12}([.]\d{1,2})?$/.test(x.value))||Math.round(actualSalePrice*100)*10<Math.round(price*100)*7){toast("售价不能低于建议价的70%，金额最多两位小数","error");return}const btn=$("priceConfirmBtn");busy(btn,true,"正在保存...");try{const data=await api("/api/admin/city-prices/action",{method:"POST",body:{action:"create",city_id:Number(editing.city_id),product_id:Number(editing.product_id),price,actual_sale_price:actualSalePrice}});if(!data?.success)throw new Error(data?.error||"价格保存失败");closeModal();toast("统一参考价和实际销售价格已保存","success");await reloadPrices()}catch(e){console.error(e);toast(e.message||"保存失败","error")}finally{busy(btn,false)}}
 function openAdjust(id){const r=prices.find(x=>Number(x.id)===Number(id));if(!r||r.status!=="active")return;adjusting=r;const p=product(r.product_id),c=city(r.city_id);$("adjustProductName").textContent=pname(p);$("adjustProductInfo").textContent=`${c?.city_name||""} · V${r.version_no||1} · ${money(r.price)}`;$("adjustModal").classList.add("show")}
 async function confirmAdjust(){if(!adjusting)return;const btn=$("adjustConfirmBtn");busy(btn,true,"正在处理...");try{const data=await api("/api/admin/city-prices/action",{method:"POST",body:{action:"invalidate",price_id:Number(adjusting.id)}});if(!data?.success)throw new Error(data?.error||"价格调整失败");closeAdjustModal();toast("原价格已失效，已生成未定义价格","success");await reloadPrices()}catch(e){console.error(e);toast(e.message||"操作失败","error")}finally{busy(btn,false)}}
 function openStop(id){const r=prices.find(x=>Number(x.id)===Number(id));if(!r||r.status!=="active"){toast("该项目当前不是有效服务","error");return}stopping=r;const p=product(r.product_id),c=city(r.city_id);$("stopProductName").textContent=pname(p);$("stopProductInfo").textContent=`${c?.city_name||""} · V${r.version_no||1} · ${money(r.price)}`;$("stopModal").classList.add("show")}
 async function confirmStop(){if(!stopping)return;const btn=$("stopConfirmBtn");busy(btn,true,"正在停止...");try{const data=await api("/api/admin/city-prices/action",{method:"POST",body:{action:"stop",price_id:Number(stopping.id)}});if(!data?.success)throw new Error(data?.error||"停止服务失败");closeStopModal();toast("该服务项目已经停止开展","success");await reloadPrices()}catch(e){console.error(e);toast(e.message||"操作失败","error")}finally{busy(btn,false)}}
 async function reloadPrices(){const data=await api("/api/admin/city-prices-data");prices=data.prices||[];render()}
 $("topCategoryFilter").addEventListener("change",()=>{$("categoryFilter").value="";renderSecondCategoryFilter();render()});$("categoryFilter").addEventListener("change",render);
-$("citySelect").addEventListener("change",()=>{selectedCityId=$("citySelect").value||null;render()});$("searchInput").addEventListener("input",render);$("showHistory").addEventListener("change",render);$("priceInput").addEventListener("keydown",e=>e.key==="Enter"&&submitPrice());$("actualSalePriceInput").addEventListener("keydown",e=>e.key==="Enter"&&submitPrice());document.querySelectorAll(".modal-mask").forEach(m=>m.addEventListener("click",e=>e.target===m&&m.classList.remove("show")));init();
+let directory=[], storeRows=[], loadedStore='', serial=0, isAdmin=false;
+const storeApi=body=>api('/api/store-prices',{method:'POST',body});
+const storeId=()=>$('storeSelect').value;
+async function priceStart(){
+  const context=await storeApi({action:'stores'});
+  directory=context.stores;
+  isAdmin=context.admin;
+  if(isAdmin){
+    await load();
+    listStores();
+  }else{
+    if(!directory.length)throw Error('当前账号没有可管理的有效门店');
+    document.querySelector('.header-actions button').onclick=()=>location.href='./merchantplatform.html';
+    document.querySelector('.hero').hidden=true;
+    $('statCities').parentElement.parentElement.style.display='none';
+    for(const id of ['topCategoryFilter','categoryFilter'])$(id).parentElement.hidden=true;
+    const citiesForUser=new Map(directory.map(s=>[String(s.city),s.cityName]));
+    $('citySelect').replaceChildren(...Array.from(citiesForUser,([id,name])=>new Option(name,id)));
+    selectedCityId=$('citySelect').value;
+    listStores();
+    await selectStore();
+  }
+}
+function listStores(){
+  const select=$('storeSelect');
+  select.replaceChildren();
+  if(isAdmin)select.add(new Option(selectedCityId==='all'?'请先选择城市':'城市默认价格',''));
+  for(const s of directory.filter(x=>String(x.city)===selectedCityId)){
+    select.add(new Option([s.name,s.code].filter(Boolean).join(' · '),s.id));
+  }
+  select.disabled=selectedCityId==='all'||select.options.length<2;
+}
+async function selectStore(){
+  const request=++serial, merchant=storeId();
+  const scoped=!!merchant||!isAdmin;
+  $('showHistory').closest('.history-toggle').hidden=scoped;
+  $('priceTableBody').closest('section').style.display=scoped?'none':'';
+  $('storePanel').hidden=!scoped;
+  loadedStore='';storeRows=[];
+  if(!scoped){render();return}
+  $('storeTitle').textContent=$('storeSelect').selectedOptions[0]?.text||'请选择商铺';
+  $('storeList').textContent='正在读取门店价格…';
+  try{
+    const data=await storeApi({action:'list',merchant});
+    if(request!==serial)return;
+    if(String(data.city)!==selectedCityId)throw Error('门店所属城市已变化，请刷新');
+    loadedStore=merchant;storeRows=data.rows;
+    renderStore();
+  }catch(e){if(request===serial)$('storeList').textContent=e.message+'，请刷新后重试'}
+}
+function renderStore(){
+  if(!loadedStore||loadedStore!==storeId())return;
+  const query=$('searchInput').value.trim().toLowerCase();
+  const list=$('storeList');
+  list.replaceChildren();
+  for(const row of storeRows){
+    if(isAdmin&&!matchesCategory(row))continue;
+    if(![row.product_name,row.product_code,row.product_id,pcategory(row)].join(' ').toLowerCase().includes(query))continue;
+    const box=document.createElement('div');
+    box.className='storeLine';
+    const ready=row.version&&Number(row.reference)>0;
+    const source=!ready?'待平台设置建议价':row.sale==null?'需重新定价':row.custom==null?'沿用城市价':'本店定价';
+    box.innerHTML=`<div><b>${esc(row.product_name)}</b><small>${esc(row.product_code||'')} · ${source}</small></div>
+      <div>建议价<b>${money(row.reference)}</b></div>
+      <div>保护底价<b>${money(row.minimum)}</b></div>
+      <div>城市售价<b>${money(row.standard)}</b></div>
+      <div>本店售价<b>${money(row.sale)}</b></div>`;
+    if(ready){
+      const edit=document.createElement('button');
+      edit.className='btn btn-primary btn-small';edit.textContent=row.custom==null?'设置店价':'修改店价';
+      edit.onclick=()=>editStore(row);
+      box.append(edit);
+    }
+    list.append(box);
+  }
+  if(!list.children.length)list.textContent='暂无匹配商品';
+}
+let draft, saving=false;
+function editStore(row){
+  draft={row,merchant:loadedStore};
+  $('storeItem').textContent=$('storeTitle').textContent+' · '+row.product_name;
+  $('storeHint').textContent='建议价 '+money(row.reference)+'，最低售价 '+money(row.minimum);
+  $('storeAmount').value=row.custom??row.sale??'';
+  $('storeAmount').min=row.minimum;
+  $('storeError').textContent='';
+  $('useCity').hidden=row.custom==null||Number(row.standard)<Number(row.minimum);
+  $('storeEditor').showModal();
+}
+async function saveStore(reset){
+  if(saving)return;
+  const {row,merchant}=draft, price=$('storeAmount').value.trim();
+  if(!reset&&(!/^\d{1,12}([.]\d{1,2})?$/.test(price)||Number(price)<Number(row.minimum))){
+    $('storeError').textContent='最低售价 '+money(row.minimum)+'，最多保留两位小数';return;
+  }
+  saving=true;
+  $('storeEditor').querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('storeError').textContent='正在保存…';
+  try{
+    const data=await storeApi({action:reset?'reset':'save',merchant,product:row.product_id,
+      version:row.version,updated:row.updated,reference:row.reference,price});
+    const saved=data.rows.find(x=>x.product_id===row.product_id);
+    if(!saved||(reset?saved.custom!=null:Number(saved.custom)!==Number(price)))throw Error('未确认保存结果，请刷新核对');
+    if(merchant===loadedStore){storeRows=data.rows;renderStore()}
+    $('storeEditor').close();
+    toast('已保存，本店售价 '+money(saved.sale),'success');
+  }catch(error){$('storeError').textContent=error.message}
+  finally{saving=false;$('storeEditor').querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+$('storeEditor').oncancel=e=>{if(saving)e.preventDefault()};
+$('storeSelect').onchange=selectStore;
+$('citySelect').onchange=()=>{
+  selectedCityId=$('citySelect').value;
+  listStores();selectStore();
+};
+$("searchInput").addEventListener("input",render);$("showHistory").addEventListener("change",render);$("priceInput").addEventListener("keydown",e=>e.key==="Enter"&&submitPrice());$("actualSalePriceInput").addEventListener("keydown",e=>e.key==="Enter"&&submitPrice());document.querySelectorAll(".modal-mask").forEach(m=>m.addEventListener("click",e=>e.target===m&&m.classList.remove("show")));init();
 </script></body></html>
