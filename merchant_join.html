@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户入驻记录 · 荷序健康</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#143f3d;background:#f7f5ec;font:15px/1.7 system-ui}header{background:#074d4c;color:white}main,nav{max-width:980px;margin:auto;padding:18px}nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:white}article{margin:16px 0;background:white;border-radius:12px;padding:22px;border:1px solid #dee7df;overflow-wrap:anywhere}h2{margin:0;font-size:19px}span{background:#e4f5ed;color:#10634f;border-radius:14px;padding:3px 12px}small{color:#57706a}button,input{font:inherit;padding:8px 14px;border:1px solid #c9dad5;border-radius:7px;color:#074d4c;background:white;max-width:100%}button{cursor:pointer}button.primary{background:#075c58;color:white}button:disabled{opacity:.45}label{display:inline-grid;margin:8px 10px 12px 0;font-size:13px;max-width:100%}#msg{color:#a44a23}p{white-space:pre-line}</style>
 <header><nav><b>荷序健康　/　商户入驻记录</b><a href="./merchants.html">返回商户经营统计</a></nav></header>
-<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。仅展示入驻记录，刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
+<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。包含已保存草稿及已提交申请，不显示已撤销记录。图片仅展示上传状态，刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let offset=0,busy=false
@@ -15,10 +15,14 @@ async function call(body){
 }
 function el(p,k,t){const v=document.createElement(k);v.textContent=t||'';p.append(v);return v}
 function draw(r){
- const p=el($('rows'),'article'),h=el(p,'section'),f=r.form
- el(h,'h2',r.store);el(h,'span',r.status)
+ const p=el($('rows'),'article'),h=el(p,'section'),f=r.form||{}
+ const photos=Array.isArray(r.photos)?r.photos:[]
+ const required=['lic','front','back','gate','inside']
+ const count=required.filter(k=>photos.includes(k)).length
+ el(h,'h2',r.store||'未填写商户名称');el(h,'span',r.status||r.stage)
+ el(p,'p','必传照片 '+count+'/5'+(photos.includes('cert')?' · 行业资质已上传':''))
  el(p,'small',new Date(r.updated).toLocaleString('zh-CN')+'　'+(r.code||''))
- el(p,'p',[f.kind+' · '+f.name+'　'+(f.license||''),f.area+'　'+f.address,'申请项目　'+f.items+'　｜　客服电话 '+f.phone,'商户简称　'+f.short,f.bank&&[f.acct,f.bank,'已传 '+r.photos.length+' 张图片'].join('　'),r.wxid&&"微信申请单编号　"+r.wxid,r.wx,r.note,r.sub&&'特约商户号　'+r.sub,r.merchant&&'已关联　'+r.merchant].filter(Boolean).join('\n'))
+ el(p,'p',[[f.kind,f.name,f.license].filter(Boolean).join(' · '),[f.area,f.address].filter(Boolean).join('　'),f.items&&'申请项目　'+f.items,f.phone&&'客服电话　'+f.phone,f.short&&'商户简称　'+f.short,[f.acct,f.bank].filter(Boolean).join('　'),r.wxid&&'微信申请单编号　'+r.wxid,r.wx,r.note,r.sub&&'特约商户号　'+r.sub,r.merchant&&'已关联　'+r.merchant].filter(Boolean).join('\n'))
  if(r.approvedAt)el(p,'small','自动通过时间　'+new Date(r.approvedAt).toLocaleString('zh-CN'))
 }
 async function load(n,m=''){
