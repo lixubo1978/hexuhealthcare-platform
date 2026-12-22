@@ -248,7 +248,7 @@ body{background:var(--hexu-cream);color:#233633;-webkit-font-smoothing:antialias
 </aside>
 <main class="main">
 <div class="content-wrap">
-<button id="consultantAlert" class="consultant-alert" type="button" onclick="openConsultantModal()">
+<button id="consultantAlert" class="consultant-alert" type="button" onclick="window.location.href='merchant_join.html'">
 <div class="consultant-alert-icon">🩺</div>
 <div class="consultant-alert-content"><div class="consultant-alert-title">健康顾问申请及开户待处理</div><div id="consultantAlertDesc" class="consultant-alert-desc"></div></div>
 <div id="consultantAlertCount" class="consultant-alert-count">0</div>
@@ -276,7 +276,7 @@ body{background:var(--hexu-cream);color:#233633;-webkit-font-smoothing:antialias
 <a class="module-card platform-only" href="regions.html"><div class="module-top"><div class="module-icon">🗺️</div><div class="module-arrow">›</div></div><div class="module-name">开通服务区域(城市)</div><div class="module-desc">开通某个城市的服务。</div></a>
 <a class="module-card" href="technicians.html"><div class="module-top"><div class="module-icon">🛠️</div><div class="module-arrow">›</div></div><div class="module-name">技术人员培训授权</div><div class="module-desc">按城市管理技术服务人员、项目授权、门店关联及收入明细。</div></a>
 <a class="module-card" href="splitmanagement.html"><div class="module-top"><div class="module-icon">💰</div><div class="module-arrow">›</div></div><div class="module-name">分账管理</div><div class="module-desc">按城市查看订单分账参与方、待分账记录和执行结果。</div></a>
-<a class="module-card platform-only" href="referral_management.html"><div class="module-top"><div class="module-icon">🔗</div><div class="module-arrow">›</div></div><div class="module-name">裂变管理</div><div class="module-desc">全民推荐、二维码、授权分成、客户绑定、180天续期及退款分账管理。</div></a>
+<a class="module-card platform-only" href="referral_management.html"><div class="module-top"><div class="module-icon">🔗</div><div class="module-arrow">›</div></div><div class="module-name">裂变管理</div><div class="module-desc">全民推荐、微信小程序码、180天绑定、按门店产品现金分账及积分。</div></a>
 <a class="module-card platform-only" href="points.html"><div class="module-top"><div class="module-icon">⭐</div><div class="module-arrow">›</div></div><div class="module-name">积分管理</div><div class="module-desc">管理客户积分规则、积分变动、积分消费及兑换记录。</div></a>
 <a class="module-card platform-only" href="#homeBannerManager" onclick="openHomeBannerManager(event)"><div class="module-top"><div class="module-icon">🖼️</div><div class="module-arrow">›</div></div><div class="module-name">首页宣传图管理</div><div class="module-desc">按已开通城市分别预览和发布小程序首页的 5 张轮播宣传图。</div></a>
 <a class="module-card platform-only" href="learning_videos.html"><div class="module-top"><div class="module-icon">🎬</div><div class="module-arrow">›</div></div><div class="module-name">课程视频管理</div><div class="module-desc">按一级目录管理科普解读、居家跟练、专题讲座视频，上传、编辑、发布与删除。</div></a>
@@ -349,12 +349,7 @@ document.getElementById("consultantAlertDesc").textContent=`当前辖区有${par
 }
 
 async function loadConsultantAlert(profile){
-if(!["founder","platform_admin","province_admin","city_admin"].includes(profile.role)){consultantApplications=[];updateConsultantAlert();return}
-try{
-const data=await api("/api/admin/management/consultant-applications");
-consultantApplications=Array.isArray(data?.applications)?data.applications:[];
-updateConsultantAlert();
-}catch(error){console.warn("健康顾问待处理数据读取失败：",error);consultantApplications=[];updateConsultantAlert()}
+ consultantApplications=[];document.getElementById("consultantAlert").classList.remove("show");
 }
 
 function openConsultantModal(){document.getElementById("consultantModal").classList.add("show");document.body.style.overflow="hidden";renderConsultantList()}
@@ -524,17 +519,40 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(document
 document.addEventListener("DOMContentLoaded",initializePage);
 </script>
 
-<dialog id="homeBannerManager" aria-labelledby="homeBannerHeading" style="margin:auto;width:min(760px,94vw);max-height:88vh;padding:20px;border:1px solid #d3ddd7;background:#fffcf7;color:#103537">
-<form method="dialog" style="float:right"><button id="homeBannerClose">关闭</button></form>
-<h2 id="homeBannerHeading">首页宣传图管理</h2>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0;padding:12px;background:#e7f2ec;border:1px solid #aebfb7;border-radius:8px;clear:both">
-  <label for="homeBannerCity" style="font-weight:700">发布城市（必选）</label>
-  <select id="homeBannerCity" style="padding:8px;border:1px solid #aebfb7;border-radius:6px;min-width:180px" disabled><option value="">请选择已开通城市</option></select>
-  <button type="button" id="homeBannerImport" disabled style="padding:7px 10px">复制原5张宣传图至本市空位</button>
-</div>
-<p>发布后仅在所选城市显示。最多五张，图片自动转换并压缩至 2 MB 以内。</p>
-<p id="homeBannerStatus" role="status"></p>
-<div id="homeBannerSlots"></div>
+<style>
+#homeBannerManager{margin:auto;width:min(760px,94vw);max-height:88vh;overflow:auto;padding:22px;border:1px solid #d3ddd7;border-radius:12px;background:#fffcf7;color:#103537}
+#homeBannerManager::backdrop{background:rgba(16,53,55,.35)}
+#homeBannerManager [hidden]{display:none!important}
+#homeBannerManager .hb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#homeBannerManager .hb-head h2{font-size:20px;margin:0}
+#homeBannerManager .hb-picker{display:block!important;padding:16px;border:1px solid #b5cec4;border-radius:10px;background:#eef5f0}
+#homeBannerManager .hb-picker label{display:block!important;font-weight:700;margin-bottom:8px}
+#homeBannerManager .hb-row{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}
+#homeBannerManager select{display:block!important;flex:1 1 220px;min-width:0;width:100%;max-width:100%;height:44px;padding:8px 12px;border:1px solid #9ab6ac;border-radius:7px;color:#103537;background:#fff}
+#homeBannerManager button{min-height:38px;padding:7px 14px;border:1px solid #0b5051;border-radius:7px;background:#fff;color:#0b5051;font-weight:600}
+#homeBannerManager button.hb-primary{background:#0b5051;color:white}
+#homeBannerManager button:disabled{opacity:.5;cursor:not-allowed}
+#homeBannerManager #homeBannerStatus{margin:12px 0;color:#536b60;overflow-wrap:anywhere;min-height:24px}
+#homeBannerManager .hb-current{margin:14px 0 8px;font-weight:700;font-size:17px}
+#homeBannerManager #homeBannerSlots button{background:#0b5051;color:white}
+</style>
+<dialog id="homeBannerManager" aria-labelledby="homeBannerHeading">
+  <div class="hb-head"><h2 id="homeBannerHeading">首页宣传图管理 · 按城市</h2><form method="dialog"><button id="homeBannerClose">关闭</button></form></div>
+  <div class="hb-picker">
+    <label for="homeBannerCity">请选择已开通服务的城市</label>
+    <div class="hb-row">
+      <select id="homeBannerCity" disabled><option value="">正在读取已开通城市…</option></select>
+      <button type="button" class="hb-primary" id="homeBannerConfirm" disabled>确认城市</button>
+      <button type="button" id="homeBannerReload">刷新城市</button>
+    </div>
+  </div>
+  <p id="homeBannerStatus" role="status" aria-live="polite"></p>
+  <div id="homeBannerControls" hidden>
+    <p class="hb-current">当前管理城市：<span id="homeBannerSelectedName"></span></p>
+    <p>本市最多五张宣传图，发布时自动压缩至 2 MB 以内。</p>
+    <button type="button" id="homeBannerImport" disabled>导入旧图至本市空位</button>
+  </div>
+  <div id="homeBannerSlots" hidden></div>
 </dialog>
 <script>
 async function prepareHomeBannerImage(file) {
@@ -593,42 +611,82 @@ async function prepareHomeBannerImage(file) {
 }
 
 
-let homeBannerViewRun=0,homeBannerUploads=0,homeBannerCityReady=false;
+let homeBannerViewRun=0,homeBannerUploads=0,homeBannerCityReady=false,homeBannerConfirmedCity="",homeBannerCitiesLoading=false;
 const homeBannerEl=id=>document.getElementById(id);
 function homeBannerLock(delta){
   homeBannerUploads+=delta;
-  homeBannerEl("homeBannerCity").disabled=homeBannerUploads>0||!homeBannerCityReady;
-  homeBannerEl("homeBannerImport").disabled=homeBannerUploads>0||!homeBannerCityReady||!homeBannerEl("homeBannerCity").value;
+  const select=homeBannerEl("homeBannerCity");
+  select.disabled=homeBannerUploads>0||!homeBannerCityReady||homeBannerCitiesLoading;
+  homeBannerEl("homeBannerConfirm").disabled=select.disabled||!select.value;
+  homeBannerEl("homeBannerReload").disabled=homeBannerUploads>0||homeBannerCitiesLoading;
+  homeBannerEl("homeBannerImport").disabled=homeBannerUploads>0||!homeBannerConfirmedCity||homeBannerConfirmedCity!==select.value||homeBannerEl("homeBannerControls").hidden;
   homeBannerEl("homeBannerClose").disabled=homeBannerUploads>0;
   homeBannerEl("homeBannerSlots").querySelectorAll("button,input").forEach(el=>{el.disabled=homeBannerUploads>0});
 }
 homeBannerEl("homeBannerManager").addEventListener("cancel",event=>{if(homeBannerUploads>0)event.preventDefault()});
-homeBannerEl("homeBannerManager").addEventListener("close",()=>{homeBannerViewRun++;homeBannerCityReady=false;homeBannerLock(0)});
+function resetHomeBannerSlots(){
+  homeBannerConfirmedCity="";
+  homeBannerEl("homeBannerSelectedName").textContent="";
+  homeBannerEl("homeBannerControls").hidden=true;
+  homeBannerEl("homeBannerSlots").hidden=true;
+  homeBannerEl("homeBannerSlots").replaceChildren();
+}
+homeBannerEl("homeBannerManager").addEventListener("close",()=>{
+  homeBannerViewRun++;homeBannerCityReady=false;homeBannerCitiesLoading=false;resetHomeBannerSlots();homeBannerLock(0)
+});
 async function openHomeBannerManager(event) {
   event.preventDefault();
-  const modal=homeBannerEl("homeBannerManager"),status=homeBannerEl("homeBannerStatus"),slots=homeBannerEl("homeBannerSlots"),select=homeBannerEl("homeBannerCity");
+  const modal=homeBannerEl("homeBannerManager");
   if(modal.open)return;
+  modal.showModal();
+  await loadHomeBannerCities();
+}
+async function loadHomeBannerCities(){
+  const modal=homeBannerEl("homeBannerManager"),status=homeBannerEl("homeBannerStatus"),select=homeBannerEl("homeBannerCity");
+  if(!modal.open||homeBannerUploads>0||homeBannerCitiesLoading)return;
   const run=++homeBannerViewRun;
-  slots.replaceChildren(); select.replaceChildren(new Option("请选择已开通城市",""));
-  homeBannerCityReady=false;homeBannerLock(0);status.textContent="正在读取已开通城市…";modal.showModal();
+  resetHomeBannerSlots();
+  homeBannerCityReady=false;homeBannerCitiesLoading=true;
+  select.replaceChildren(new Option("正在读取已开通城市…",""));
+  homeBannerLock(0);status.textContent="正在读取已开通城市…";
   try{
     const result=await api("/api/admin/home-banners/cities");
     if(!modal.open||run!==homeBannerViewRun)return;
-    if(!Array.isArray(result?.cities))throw new Error("城市接口未返回列表，请确认已部署配套 Worker。");
-    for(const city of result.cities)select.add(new Option(city.province+" · "+city.name,city.id));
-    homeBannerCityReady=result.cities.length>0;
-    status.textContent=homeBannerCityReady?"请选择城市后管理宣传位。":"暂未开通服务城市。";
-    homeBannerLock(0);
-
-  }catch(e){if(modal.open&&run===homeBannerViewRun)status.textContent=e.message}
+    if(!Array.isArray(result?.cities))throw new Error("城市列表接口返回异常，请核对 Worker 版本。");
+    select.replaceChildren(new Option("请选择城市",""));
+    for(const city of result.cities){
+      if(city?.id==null||!city.name)continue;
+      select.add(new Option([city.province,city.name].filter(Boolean).join(" · "),String(city.id)));
+    }
+    select.value="";
+    homeBannerCityReady=select.options.length>1;
+    status.textContent=homeBannerCityReady?"请选择城市，再点击“确认城市”。":"暂无已开通服务的城市，请先在“开通服务区域（城市）”中开通。";
+  }catch(e){
+    if(modal.open&&run===homeBannerViewRun){select.replaceChildren(new Option("城市列表读取失败",""));status.textContent=(e?.message||"城市列表读取失败")+" · 点击“刷新城市”重试。"}
+  }finally{
+    if(modal.open&&run===homeBannerViewRun){homeBannerCitiesLoading=false;homeBannerLock(0)}
+  }
 }
-homeBannerEl("homeBannerCity").onchange=()=>loadHomeBannerCity();
+homeBannerEl("homeBannerReload").onclick=()=>loadHomeBannerCities();
+homeBannerEl("homeBannerCity").onchange=()=>{
+  if(homeBannerUploads>0)return;
+  homeBannerViewRun++;
+  resetHomeBannerSlots();
+  homeBannerEl("homeBannerStatus").textContent=homeBannerEl("homeBannerCity").value?"请点击“确认城市”后上传宣传图。":"请选择已开通服务的城市。";
+  homeBannerLock(0);
+};
+homeBannerEl("homeBannerConfirm").onclick=()=>{
+  const select=homeBannerEl("homeBannerCity");
+  if(select.disabled||!select.value||!homeBannerCityReady||homeBannerUploads>0)return;
+  homeBannerConfirmedCity=select.value;
+  return loadHomeBannerCity();
+};
 async function loadHomeBannerCity(){
   const modal=homeBannerEl("homeBannerManager"),status=homeBannerEl("homeBannerStatus"),slots=homeBannerEl("homeBannerSlots"),cityId=homeBannerEl("homeBannerCity").value;
   const run=++homeBannerViewRun;
-  const current=()=>modal.open&&run===homeBannerViewRun&&homeBannerEl("homeBannerCity").value===cityId;
-  slots.replaceChildren();homeBannerLock(0);
-  if(!cityId){status.textContent="请选择城市后管理宣传位。";return}
+  const current=()=>modal.open&&run===homeBannerViewRun&&homeBannerEl("homeBannerCity").value===cityId&&homeBannerConfirmedCity===cityId;
+  slots.replaceChildren();slots.hidden=true;homeBannerEl("homeBannerControls").hidden=true;homeBannerLock(0);
+  if(!cityId||homeBannerConfirmedCity!==cityId){status.textContent="请先选择并确认城市。";return}
   status.textContent="正在读取本市宣传图…";
   try{
     const result=await api("/api/home-banners?city_id="+encodeURIComponent(cityId));
@@ -663,13 +721,15 @@ async function loadHomeBannerCity(){
       };
       slots.append(section);
     }
+    homeBannerEl("homeBannerSelectedName").textContent=homeBannerEl("homeBannerCity").selectedOptions[0].text;
+    homeBannerEl("homeBannerControls").hidden=false;slots.hidden=false;
     homeBannerLock(0);return true;
   }catch(e){if(current())status.textContent=e.message;return false}
 }
 homeBannerEl("homeBannerImport").onclick=async()=>{
   if(homeBannerUploads>0)return;
   const select=homeBannerEl("homeBannerCity"),cityId=select.value,status=homeBannerEl("homeBannerStatus");
-  if(!cityId)return;
+  if(!cityId||homeBannerConfirmedCity!==cityId||homeBannerEl("homeBannerControls").hidden)return;
   if(!confirm("将原全局宣传图导入「"+select.selectedOptions[0].text+"」的空宣传位？已有本市图片不会覆盖。"))return;
   homeBannerLock(1);status.textContent="正在导入本市空宣传位…";
   try{
