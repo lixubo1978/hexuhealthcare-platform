@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户入驻记录 · 荷序健康</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商户／顾问入驻记录 · 荷序健康</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#143f3d;background:#f7f5ec;font:15px/1.7 system-ui}header{background:#074d4c;color:white}main,nav{max-width:980px;margin:auto;padding:18px}nav,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:white}article{margin:16px 0;background:white;border-radius:12px;padding:22px;border:1px solid #dee7df;overflow-wrap:anywhere}h2{margin:0;font-size:19px}span{background:#e4f5ed;color:#10634f;border-radius:14px;padding:3px 12px}small{color:#57706a}button,input{font:inherit;padding:8px 14px;border:1px solid #c9dad5;border-radius:7px;color:#074d4c;background:white;max-width:100%}button{cursor:pointer}button.primary{background:#075c58;color:white}button:disabled{opacity:.45}label{display:inline-grid;margin:8px 10px 12px 0;font-size:13px;max-width:100%}#msg{color:#a44a23}p{white-space:pre-line}h3{font-size:16px;margin:20px 0 6px;border-top:1px solid #dee7df;padding-top:14px}h3+p{margin-top:4px}.idrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.idrow button{font-size:13px;padding:4px 10px}.idvalue{font-weight:650;background:none;padding:0;color:inherit;border-radius:0}.idnotice{color:#a44a23;font-size:13px}</style>
-<header><nav><b>荷序健康　/　商户入驻记录</b><a href="./merchants.html">返回商户经营统计</a></nav></header>
-<main><section><b>特约商户申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。包含已保存草稿及已提交申请，不显示已撤销记录。图片仅展示上传状态；完整结算账号及身份证资料仅限已授权平台管理员核验，身份证号码默认脱敏，主动查看完整号码会留下访问日志，请勿外传。刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
+<header><nav><b>荷序健康　/　商户／顾问入驻记录</b><a href="./merchants.html">返回商户经营统计</a><a href="./cash_settlement.html">现金分账配置</a></nav></header>
+<main><section><b>特约商户及顾问申请</b><button id="refresh">刷新列表</button></section><small>按更新时间排序 · 每页 30 条。微信支付审核并签约完成后，荷序自动通过。包含已保存草稿及已提交申请，不显示已撤销记录。图片仅展示上传状态；完整结算账号及身份证资料仅限已授权平台管理员核验，身份证号码默认脱敏，主动查看完整号码会留下访问日志，请勿外传。刷新列表可读取最新同步结果。</small><div id="msg" role="status"></div><div id="rows"></div><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main>
 <script>
 const $=id=>document.getElementById(id)
 let offset=0,busy=false
@@ -54,7 +54,7 @@ function draw(r){
  const photos=Array.isArray(r.photos)?r.photos:[]
  const required=['lic','front','back','gate','inside']
  const count=required.filter(k=>photos.includes(k)).length
- el(h,'h2',r.store||'未填写商户名称');el(h,'span',r.status||r.stage)
+ el(h,'h2',(r.purpose==='advisor'?'顾问入驻 · ':'商户入驻 · ')+(r.store||'未填写名称'));el(h,'span',r.status||r.stage)
  el(p,'p','申请人微信昵称：'+(r.applicantNickname||'未获取')+'\n微信 ID（OpenID）：'+(r.applicantOpenid||'未获取'))
  const closed=['signed','linked'].includes(r.stage)
  const missing=closed?'未保留／不可用':'未填写'
