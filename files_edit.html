@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e6">
+<title>荷序健康｜制度文档管理</title>
+<style>
+:root{--green:#0b5051;--mid:#176968;--dark:#103537;--text:#233633;--muted:#64716a;--border:#d3ddd7;--paper:#fffcf7;--cream:#f4f0e6;--soft:#e4efea;--shadow:0 6px 24px rgba(35,54,51,.06)}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--cream);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #328984;outline-offset:3px}[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}.top{height:66px;background:var(--paper);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:14px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:42px;height:42px;object-fit:contain}.brand strong{display:block;font-size:19px;letter-spacing:1px;color:var(--dark)}.brand small,.muted{color:var(--muted);font-size:12px}
+.account{display:flex;align-items:center;gap:12px}.account span{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--border);background:var(--paper);color:var(--green);padding:8px 14px;border-radius:8px;font-weight:650;min-height:38px;white-space:nowrap}.btn:hover:not(:disabled){background:var(--soft)}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover:not(:disabled){background:var(--mid)}.btn.small{min-height:32px;padding:5px 9px;font-size:12px}.text-btn{background:transparent;border:0;color:var(--green);font-weight:600;padding:5px}
+.page{max-width:1550px;margin:auto;padding:21px 24px 36px}.crumb{color:var(--muted);font-size:12px;margin-bottom:12px}.crumb a{color:var(--green)}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.heading h1{font-size:26px;margin:0;color:var(--dark);line-height:1.3}.heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);margin-bottom:18px}.tab{background:none;border:0;color:var(--muted);font-weight:650;padding:12px 17px;border-bottom:3px solid transparent;text-align:left}.tab[aria-selected=true]{border-bottom-color:var(--mid);color:var(--green)}.tab small{font-size:10px;font-weight:500;display:inline;margin-left:6px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:255px minmax(0,1fr);align-items:start;gap:20px}.panel{background:var(--paper);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}.sidebar{padding:10px;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}.side-title{padding:7px 10px 10px;font-size:13px;font-weight:700;color:var(--dark);display:flex;justify-content:space-between;align-items:center}.side-title span{font-size:11px;color:var(--muted);font-weight:500}.topic{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;color:var(--text);padding:9px 10px;border-radius:7px;line-height:1.35;min-height:42px}.topic:hover{background:#f0f3ed}.topic[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--mid);color:var(--dark);font-weight:700}.topic .code{flex:0 0 39px;font-size:10px;letter-spacing:.3px;font-weight:700;color:var(--mid)}.topic .topicname{flex:1;font-size:13px;min-width:0}.count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.main{min-width:0}.topic-head{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.topic-head h2{margin:0 0 2px;font-size:21px;color:var(--dark);line-height:1.3}.topic-head p{margin:0;color:var(--muted);font-size:12px}.folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 20px 20px}.folder{border:1px solid var(--border);border-radius:9px;background:#fffefa;text-align:left;padding:13px 15px;display:flex;align-items:center;gap:10px;min-height:67px;color:var(--dark)}.folder:hover{background:#f1f5ef}.folder[aria-pressed=true]{border-color:var(--mid);background:var(--soft);box-shadow:0 0 0 1px var(--mid)}.folder .symbol{font-size:22px;color:#367b72}.folder strong{font-size:14px;display:block}.folder small{font-size:11px;color:var(--muted)}.folder .folder-count{margin-left:auto;font-size:12px;color:var(--green);font-weight:650}
+.list-panel{margin-top:16px;overflow:hidden}.list-head{padding:17px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.list-head h3{margin:0;font-size:17px;color:var(--dark)}.list-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}.tools{display:grid;grid-template-columns:minmax(0,1fr) 135px 135px auto;gap:9px;padding:0 20px 15px}.field,input,textarea,select{min-width:0}.tools input,.tools select,.form-field input,.form-field select,.form-field textarea{width:100%;background:#fffefa;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 10px;outline:none}.tools input:focus,.tools select:focus,.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--mid)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px;text-align:left}th{font-size:11px;color:var(--muted);font-weight:650;padding:10px;background:#f0f2eb;white-space:nowrap}td{padding:12px 10px;border-top:1px solid #e8e9df;vertical-align:middle;font-size:12px}th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}td .doc-title{font-size:14px;font-weight:700;color:var(--dark);word-break:break-word}td .doc-meta{color:var(--muted);font-size:11px;word-break:break-word}td .doc-desc{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:320px}td.actions{white-space:nowrap}td.actions button+button{margin-left:3px}.status{border-radius:5px;background:#e4efea;color:var(--green);padding:3px 7px;font-size:11px;white-space:nowrap}.status.archived{background:#ecebe5;color:#6b6c66}.state{padding:38px 20px;text-align:center;color:var(--muted);border-top:1px solid var(--border)}.state .empty-icon{font-size:34px;margin-bottom:5px}.state strong{display:block;font-size:16px;color:var(--dark);margin-bottom:3px}.state .btn{margin-top:12px}.notice{border-radius:8px;padding:11px 15px;margin-bottom:13px;background:#f8e9e5;color:#8f382e;border:1px solid #efd0c9}.product-panel{max-width:900px;padding:28px;display:flex;gap:16px;align-items:start}.product-panel h2{margin:0 0 8px;color:var(--dark);font-size:20px}.product-panel p{margin:0;color:var(--muted)}.product-icon{font-size:32px}
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--paper);padding:0;width:min(580px,calc(100% - 24px));max-height:calc(100vh - 24px);color:var(--text);box-shadow:0 22px 80px #173a3566}dialog::backdrop{background:#142c2baa}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;background:var(--soft);border-bottom:1px solid var(--border)}.modal-head h2{font-size:18px;color:var(--dark);margin:0}.close{background:none;border:0;color:var(--green);font-size:24px;padding:0 5px}.modal-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.form-field.full{grid-column:1/-1}.form-field small{font-size:11px;color:var(--muted);font-weight:400}.form-field textarea{min-height:85px;resize:vertical}.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:13px 20px;border-top:1px solid var(--border)}.form-error{color:#942e25;background:#f8e9e5;padding:8px;border-radius:5px;grid-column:1/-1;white-space:pre-wrap}.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:white;padding:13px 20px;border-radius:9px;z-index:10;max-width:min(420px,90vw);box-shadow:var(--shadow)}.loading-screen{min-height:60vh;display:grid;place-content:center;text-align:center;padding:20px}.mobile-select{display:none}
+@media(max-width:980px){.workspace{grid-template-columns:205px minmax(0,1fr);gap:12px}.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr) 115px 110px auto;padding:0 13px 12px}.page{padding:15px}.topic-head,.list-head{padding-left:13px;padding-right:13px}.folder-grid{padding-left:13px;padding-right:13px}}
+@media(max-width:680px){.top{height:60px;padding:0 12px}.brand img{width:34px;height:34px}.brand strong{font-size:16px}.brand small,.account span{display:none}.account{gap:5px}.account .btn{font-size:12px;padding:5px 8px;min-height:34px}.page{padding:13px 12px 25px}.heading h1{font-size:22px}.heading{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:10px}.tab{padding:10px 8px;font-size:13px}.tab small{display:none}.workspace{display:block}.sidebar{display:none}.mobile-select{display:block;margin-bottom:10px}.mobile-select select{width:100%;border:1px solid var(--border);background:var(--paper);color:var(--text);padding:10px;border-radius:8px}.folder-grid{gap:7px}.folder{min-height:61px;padding:8px 9px;gap:6px}.folder strong{font-size:12px}.folder .symbol{font-size:17px}.folder small{font-size:10px}.folder-count{font-size:11px}.topic-head h2{font-size:18px}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.tools .btn{grid-column:auto}.modal-body{gap:10px;padding:14px}.product-panel{padding:15px}.list-head .btn{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="wholemanagement.html"><img src="./logo.jpeg" alt="荷序健康"><div><strong>荷序健康</strong><small>全国业务管理平台</small></div></a>
+  <div class="account"><span id="userName"></span><a class="btn" href="wholemanagement.html">返回管理中心</a><button type="button" class="btn" id="logout">退出</button></div>
+</header>
+<div id="gate" class="loading-screen" role="status">正在核验登录权限…</div>
+<main id="app" class="page" hidden>
+  <div class="crumb"><a href="wholemanagement.html">管理中心</a> / 制度文档管理</div>
+  <div class="heading"><div><h1>制度文档管理</h1><p>荷序健康内部标准化文档库</p></div><div class="muted" id="overview">17 个管理主题 · 102 个子目录</div></div>
+  <div class="tabs" role="tablist" aria-label="文档体系"><button id="enterpriseTab" class="tab" type="button" role="tab" aria-selected="true" aria-controls="enterprisePanel">企业标准化经营管理系统</button><button id="productTab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="productPanel">产品标准化文档 <small>第二期</small></button></div>
+  <div id="enterprisePanel" role="tabpanel" aria-labelledby="enterpriseTab">
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <div class="workspace">
+      <aside class="panel sidebar"><div class="side-title">管理主题 <span>17 项</span></div><nav id="topics" aria-label="管理主题"></nav></aside>
+      <section class="main">
+        <label class="mobile-select"><span class="muted">管理主题</span><select id="mobileTopic" aria-label="选择管理主题"></select></label>
+        <div class="panel">
+          <div class="topic-head"><div><h2 id="topicHeading"></h2><p id="topicSummary"></p></div><button class="btn small" id="allLevels" type="button">全部层级</button></div>
+          <div class="folder-grid" id="folders"></div>
+        </div>
+        <div class="panel list-panel">
+          <div class="list-head"><div><h3 id="listTitle">文档列表</h3><p id="listSummary" aria-live="polite"></p></div><button type="button" class="btn primary" id="uploadBtn" disabled>＋ 上传文档</button></div>
+          <div class="tools"><input type="search" id="search" placeholder="搜索标题、编号、文件名、说明…" aria-label="搜索文档"><select id="searchScope" aria-label="搜索范围"><option value="folder">当前目录</option><option value="all">全体系</option></select><select id="statusFilter" aria-label="状态筛选"><option value="active">现行文档</option><option value="archived">归档文档</option><option value="all">全部状态</option></select><button class="btn" id="refresh" type="button">刷新</button></div>
+          <div class="table-wrap" id="tableWrap" hidden><table><thead><tr><th>文档名称 / 编号</th><th>分类</th><th>版本</th><th>状态</th><th>上传时间</th><th>操作</th></tr></thead><tbody id="docRows"></tbody></table></div>
+          <div id="empty" class="state" role="status">正在读取文档…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="productPanel" role="tabpanel" aria-labelledby="productTab" hidden>
+    <div class="panel product-panel"><div class="product-icon" aria-hidden="true">📁</div><div><h2>产品标准化文档</h2><p>已预留独立入口。第二期将与荷序现有标准服务项目目录关联，按每个产品建立独立文档体系。本期不开放产品文档上传，避免误归入企业制度目录。</p></div></div>
+  </section>
+</main>
+<dialog id="docDialog" aria-labelledby="dialogTitle">
+  <form id="docForm">
+    <div class="modal-head"><h2 id="dialogTitle">上传文档</h2><button class="close" type="button" id="closeDialog" aria-label="关闭">×</button></div>
+    <div class="modal-body">
+      <label class="form-field" id="topicField">管理主题<select id="formTopic" required></select></label>
+      <label class="form-field" id="levelField">文档层级<select id="formLevel" required></select></label>
+      <label class="form-field" id="numberField">文档编号（后缀）<input id="formNo" placeholder="例如 001" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,49}" required><small>完整编号：<span id="numberPreview"></span></small></label>
+      <label class="form-field" id="versionField">版本号<input id="formVersion" placeholder="例如 V1.0" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,29}" value="V1.0" required></label>
+      <label class="form-field full">文档标题<input id="formTitle" maxlength="200" required></label>
+      <label class="form-field full">文档说明（可选）<textarea id="formDesc" maxlength="2000"></textarea></label>
+      <label class="form-field full" id="fileField">原始文件<input id="formFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" required><small>PDF、Office、文本和常用图片；单文件不超过 20 MB。新版本单独上传，历史文件不覆盖。</small></label>
+      <div id="formError" class="form-error" role="alert" hidden></div>
+    </div>
+    <div class="modal-footer"><button class="btn" id="cancelDialog" type="button">取消</button><button id="saveDoc" class="btn primary" type="submit">上传并保存</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+const TOPICS=[["STR","战略与品牌管理"],["ORG","组织与权责管理"],["FRN","加盟与连锁管理"],["DEV","门店开发与建设"],["OPS","门店运营管理"],["PRD","产品与技术管理"],["QMS","质量与安全管理"],["SCM","采购与供应链管理"],["HRM","人力资源管理"],["TRN","培训与认证管理"],["FIN","财务与成本管理"],["MKT","市场营销管理"],["EQP","设备与资产管理"],["AUD","督导与稽核管理"],["IT","信息与数据管理"],["LEG","法务与风险管理"],["DOC","文档与知识管理"]];
+const LEVELS=["方针政策","制度手册","管理流程","标准作业程序","作业指导与标准","表单与记录"];
+const SESSION_KEY="sb-qbuqjwpkltbjhlfbyjyb-auth-token",API="/api/admin/internal-documents",MAX_FILE=20*1024*1024,LOGIN_PAGE="login.html";
+const $=id=>document.getElementById(id);
+let documents=[],topic="STR",level=0,ready=false,loading=false,editing=null,versionSource=null,saving=false,idleTimer,toastTimer,authorized=false;
+function token(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")?.access_token||""}catch{return ""}}
+function logout(){localStorage.removeItem(SESSION_KEY);location.href=LOGIN_PAGE}
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(logout,10*60*1000)}
+function esc(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
+function topicName(code){return TOPICS.find(x=>x[0]===code)?.[1]||code}
+function completeNo(d){return d.topic+"-L"+d.level+"-"+d.doc_no}
+function dateText(value){const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
+function fileSize(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+async function api(path,{method="GET",body=null,download=false}={}){
+  const accessToken=token();if(!accessToken){logout();throw new Error("请重新登录")}
+  const headers={Authorization:"Bearer "+accessToken,Accept:download?"application/octet-stream":"application/json"};
+  let payload=body;if(body&&!(body instanceof FormData)){headers["Content-Type"]="application/json";payload=JSON.stringify(body)}
+  let r;try{r=await fetch(path,{method,headers,body:payload===null?undefined:payload,cache:"no-store"})}catch{throw new Error("网络连接失败，请稍后重试")}
+  if(r.status===401){logout();throw new Error("登录状态失效")}
+  if(download&&r.ok)return r.blob();
+  let data;try{data=await r.json()}catch{data=null}
+  if(!r.ok||!data?.success)throw new Error(data?.error||("请求失败（"+r.status+"）"));
+  return data;
+}
+function notify(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
+function notice(message){$("notice").textContent=message||"";$("notice").hidden=!message}
+function setTab(which){const enterprise=which==="enterprise";$("enterpriseTab").setAttribute("aria-selected",enterprise);$("productTab").setAttribute("aria-selected",!enterprise);$("enterprisePanel").hidden=!enterprise;$("productPanel").hidden=enterprise}
+function countTopic(code,l=0){return documents.filter(d=>d.status==="active"&&d.topic===code&&(!l||Number(d.level)===l)).length}
+function renderNavigation(){
+  $("topics").innerHTML=TOPICS.map(([code,name],i)=>'<button type="button" class="topic" data-topic="'+code+'" aria-current="'+(topic===code)+'"><span class="code">'+String(i+1).padStart(2,"0")+' '+esc(code)+'</span><span class="topicname">'+esc(name)+'</span><span class="count">'+(ready?countTopic(code):"—")+'</span></button>').join("");
+  $("mobileTopic").value=topic;
+  $("topicHeading").textContent=TOPICS.findIndex(x=>x[0]===topic)+1+". "+topicName(topic)+" "+topic;
+  $("topicSummary").textContent=ready?"6 个文档层级 · "+countTopic(topic)+" 份现行文档":"6 个文档层级";
+  $("allLevels").setAttribute("aria-pressed",level===0);
+  $("folders").innerHTML=LEVELS.map((name,i)=>'<button class="folder" type="button" data-level="'+(i+1)+'" aria-pressed="'+(level===i+1)+'"><span class="symbol" aria-hidden="true">📁</span><span><strong>L'+(i+1)+' '+esc(name)+'</strong><small>'+topic+'-L'+(i+1)+'</small></span><span class="folder-count">'+(ready?countTopic(topic,i+1):"—")+'</span></button>').join("");
+  $("overview").textContent="17 个管理主题 · 102 个子目录"+(ready?" · "+documents.filter(d=>d.status==="active").length+" 份现行文档":"");
+}
+function filtered(){
+  const q=$("search").value.trim().toLocaleLowerCase(),all=$("searchScope").value==="all",s=$("statusFilter").value;
+  return documents.filter(d=>(all||(d.topic===topic&&(!level||Number(d.level)===level)))&&(s==="all"||d.status===s)&&(!q||[d.title,completeNo(d),d.file_name,d.description,d.version,topicName(d.topic),LEVELS[d.level-1]].some(v=>String(v||"").toLocaleLowerCase().includes(q))));
+}
+function renderList(){
+  const all=$("searchScope").value==="all",rows=filtered();
+  $("listTitle").textContent=all?"全体系文档":level?topicName(topic)+" / L"+level+" "+LEVELS[level-1]:topicName(topic)+" / 全部层级";
+  $("listSummary").textContent=ready?rows.length+" 份文档":"";
+  $("uploadBtn").disabled=!ready||loading;
+  $("refresh").disabled=loading;
+  $("tableWrap").hidden=!ready||!rows.length;
+  $("empty").hidden=ready&&!!rows.length;
+  if(!ready){$("empty").textContent=loading?"正在读取文档…":"文档尚未读取成功，请点击刷新。";return}
+  if(!rows.length){
+    $("empty").innerHTML='<div class="empty-icon" aria-hidden="true">📂</div><strong>暂无符合条件的文档</strong><div>可切换目录、调整筛选或上传文件。</div>';
+    return;
+  }
+  $("docRows").innerHTML=rows.map(d=>'<tr><td><div class="doc-title">'+esc(d.title)+'</div><div class="doc-meta">'+esc(completeNo(d))+' · '+esc(d.file_name)+' · '+esc(fileSize(d.file_size))+'</div>'+(d.description?'<div class="doc-desc">'+esc(d.description)+'</div>':'')+'</td><td>'+esc(d.topic)+'-L'+esc(d.level)+'<div class="doc-meta">'+esc(LEVELS[d.level-1])+'</div></td><td>'+esc(d.version)+'</td><td><span class="status '+(d.status==="archived"?"archived":"")+'">'+(d.status==="archived"?"已归档":"现行")+'</span></td><td>'+esc(dateText(d.created_at))+'<div class="doc-meta">'+esc(d.created_by_name)+'</div></td><td class="actions"><button type="button" class="btn small" data-action="download" data-id="'+esc(d.id)+'">下载</button><button type="button" class="btn small" data-action="edit" data-id="'+esc(d.id)+'">编辑</button><button type="button" class="btn small" data-action="version" data-id="'+esc(d.id)+'">新版本</button><button type="button" class="text-btn" data-action="status" data-id="'+esc(d.id)+'">'+(d.status==="archived"?"恢复":"归档")+'</button></td></tr>').join("");
+}
+function render(){renderNavigation();renderList()}
+function switchTopic(code){if(!TOPICS.some(x=>x[0]===code))return;topic=code;level=0;$("searchScope").value="folder";render()}
+function switchLevel(n){level=n;$("searchScope").value="folder";render()}
+async function refresh(){
+  if(!authorized||loading)return;
+  loading=true;notice("");renderList();
+  try{const result=await api(API);if(!Array.isArray(result.documents))throw new Error("返回数据格式异常");documents=result.documents;ready=true}
+  catch(e){notice("读取失败："+e.message);if(!ready)documents=[];}
+  finally{loading=false;render()}
+}
+function fillOptions(){
+  const t=TOPICS.map(([code,name])=>'<option value="'+code+'">'+code+' '+esc(name)+'</option>').join("");
+  $("mobileTopic").innerHTML=t;$("formTopic").innerHTML=t;
+  $("formLevel").innerHTML=LEVELS.map((n,i)=>'<option value="'+(i+1)+'">L'+(i+1)+' '+esc(n)+'</option>').join("");
+}
+function updatePreview(){$("numberPreview").textContent=$("formTopic").value+"-L"+$("formLevel").value+"-"+($("formNo").value.trim().toUpperCase()||"…")}
+function openDialog(kind,d=null){
+  if(!ready||saving)return;
+  editing=kind==="edit"?d:null;versionSource=kind==="version"?d:null;
+  $("docForm").reset();$("formError").hidden=true;
+  const isEdit=!!editing,immutable=isEdit||!!versionSource;
+  $("dialogTitle").textContent=isEdit?"编辑文档资料":versionSource?"上传新版本":"上传文档";
+  $("saveDoc").textContent=isEdit?"保存资料":"上传并保存";
+  $("formTopic").value=d?.topic||topic;$("formLevel").value=String(d?.level||level||1);
+  $("formNo").value=d?.doc_no||"";$("formVersion").value=isEdit?d.version:versionSource?"":"V1.0";
+  $("formTitle").value=d?.title||"";$("formDesc").value=d?.description||"";
+  for(const id of ["formTopic","formLevel","formNo"])$(id).disabled=immutable;
+  $("formVersion").disabled=isEdit;$("fileField").hidden=isEdit;$("formFile").required=!isEdit;$("formFile").disabled=isEdit;
+  updatePreview();$("docDialog").showModal();
+}
+function closeDialog(){if(!saving)$("docDialog").close()}
+function formError(message){$("formError").textContent=message;$("formError").hidden=false}
+async function submitDoc(event){
+  event.preventDefault();if(saving)return;
+  $("formError").hidden=true;
+  const d=editing,v=versionSource,body={topic:$("formTopic").value,level:Number($("formLevel").value),doc_no:$("formNo").value.trim().toUpperCase(),version:$("formVersion").value.trim(),title:$("formTitle").value.trim(),description:$("formDesc").value.trim()};
+  const file=$("formFile").files[0];
+  if(!d&&(!file||file.size<1||file.size>MAX_FILE)){formError("请选择 20 MB 以内的有效文件。");return}
+  if(v&&body.version===v.version){formError("请输入不同于原文档的新版本号。");return}
+  if(!body.title){formError("请输入有效标题。");return}
+  if(!d&&documents.some(x=>x.topic===body.topic&&Number(x.level)===body.level&&x.doc_no===body.doc_no&&x.version===body.version)){formError("该文档编号和版本已存在。");return}
+  if(v&&!confirm("新版本独立保存，原版本仍保持原状态。需要停用原版本时，请另行归档。继续上传？"))return;
+  saving=true;$("saveDoc").disabled=true;$("cancelDialog").disabled=true;$("closeDialog").disabled=true;$("saveDoc").textContent=d?"正在保存…":"正在上传…";
+  try{
+    if(d)await api(API+"/edit",{method:"POST",body:{id:d.id,updated_at:d.updated_at,title:body.title,description:body.description}});
+    else{const form=new FormData();for(const [k,val] of Object.entries(body))form.append(k,String(val));form.append("file",file,file.name);await api(API+"/upload",{method:"POST",body:form});topic=body.topic;level=body.level;$("searchScope").value="folder";$("statusFilter").value="active";$("search").value=""}
+    $("docDialog").close();notify(d?"文档资料已保存":"文档已上传");await refresh();
+  }catch(e){formError(e.message)}
+  finally{saving=false;$("saveDoc").disabled=false;$("cancelDialog").disabled=false;$("closeDialog").disabled=false;$("saveDoc").textContent=d?"保存资料":"上传并保存"}
+}
+async function action(button){
+  const d=documents.find(x=>x.id===button.dataset.id);if(!d)return;
+  const kind=button.dataset.action;
+  if(kind==="edit"||kind==="version"){openDialog(kind,d);return}
+  if(kind==="status"&&!confirm(d.status==="active"?"归档此版本？原文件保留，管理员仍可查询和恢复。":"恢复此版本为现行？"))return;
+  button.disabled=true;
+  try{
+    if(kind==="status"){await api(API+"/status",{method:"POST",body:{id:d.id,updated_at:d.updated_at,status:d.status==="active"?"archived":"active"}});notify(d.status==="active"?"文档已归档":"文档已恢复");await refresh()}
+    else if(kind==="download"){const blob=await api(API+"/download?id="+encodeURIComponent(d.id),{download:true});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=d.file_name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  }catch(e){notice("操作失败："+e.message)}
+  finally{button.disabled=false}
+}
+$("enterpriseTab").onclick=()=>setTab("enterprise");$("productTab").onclick=()=>setTab("product");$("logout").onclick=logout;
+$("topics").onclick=e=>{const b=e.target.closest("[data-topic]");if(b)switchTopic(b.dataset.topic)};$("mobileTopic").onchange=e=>switchTopic(e.target.value);
+$("folders").onclick=e=>{const b=e.target.closest("[data-level]");if(b)switchLevel(Number(b.dataset.level))};$("allLevels").onclick=()=>switchLevel(0);
+$("search").oninput=renderList;$("searchScope").onchange=renderList;$("statusFilter").onchange=renderList;$("refresh").onclick=refresh;$("uploadBtn").onclick=()=>openDialog("upload");
+$("docRows").onclick=e=>{const b=e.target.closest("[data-action]");if(b)action(b)};$("docForm").onsubmit=submitDoc;$("closeDialog").onclick=closeDialog;$("cancelDialog").onclick=closeDialog;
+$("docDialog").addEventListener("cancel",e=>{if(saving)e.preventDefault()});
+for(const id of ["formTopic","formLevel","formNo"])$(id).addEventListener("input",updatePreview);
+["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(name=>document.addEventListener(name,resetIdle,{passive:true}));
+async function initialize(){
+  resetIdle();if(!token()){logout();return}
+  try{
+    const info=await api("/api/auth/business-identity");
+    if(!info.user||!info.profile||info.profile.status!=="active"||!["founder","platform_admin"].includes(info.profile.role)){
+      $("gate").innerHTML='<strong>当前账号没有内部文档管理权限。</strong><a class="btn" href="wholemanagement.html">返回管理中心</a>';return;
+    }
+    authorized=true;$("userName").textContent=info.profile.full_name||info.user.email||"平台管理员";
+    fillOptions();render();$("gate").hidden=true;$("app").hidden=false;await refresh();
+  }catch(e){$("gate").innerHTML='<strong></strong><a class="btn" href="wholemanagement.html">返回管理中心</a>';$("gate").querySelector("strong").textContent="登录核验失败："+e.message}
+}
+initialize();
+</script>
+</body>
+</html>
