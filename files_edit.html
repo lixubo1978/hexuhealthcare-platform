@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f0e6">
-<title>荷序健康｜制度文档管理</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f0e6">
+<title>荷序健康｜标准化管理中心</title>
 <style>
+
 :root{--green:#0b5051;--mid:#176968;--dark:#103537;--text:#233633;--muted:#64716a;--border:#d3ddd7;--paper:#fffcf7;--cream:#f4f0e6;--soft:#e4efea;--shadow:0 6px 24px rgba(35,54,51,.06)}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--cream);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
 button,input,textarea,select{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #328984;outline-offset:3px}[hidden]{display:none!important}
@@ -24,6 +23,11 @@ dialog{border:1px solid var(--border);border-radius:14px;background:var(--paper)
 .product-summary{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:12px;margin-bottom:15px}.product-summary h2{margin:0;color:var(--dark);font-size:20px}.product-summary p{margin:3px 0 0;color:var(--muted);font-size:12px}.product-workspace{display:grid;grid-template-columns: minmax(265px,300px) minmax(0,1fr);align-items:start;gap:18px}.product-sidebar{padding:10px;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}.product-filters{display:grid;gap:8px;padding:4px 8px 12px}.product-filters label{display:grid;gap:3px;font-size:12px;color:var(--muted);font-weight:600}.product-filters select,.product-filters input,.product-doc-tools select,.product-doc-tools input{width:100%;min-width:0;background:#fffefa;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}.product-picker{border-top:1px solid var(--border);padding-top:6px}.product-item{display:flex;align-items:start;width:100%;gap:8px;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--text);padding:10px 8px;line-height:1.45}.product-item:hover{background:#f0f3ed}.product-item[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--mid)}.product-item-main{flex:1;min-width:0}.product-item-main strong{display:block;color:var(--dark);font-size:13px;overflow-wrap:anywhere}.product-item-main small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.product-item-progress{font-size:12px;font-weight:700;color:var(--green);white-space:nowrap}.product-progress{min-width:140px;text-align:right}.product-progress strong{display:block;color:var(--green);font-size:19px}.product-progress progress{width:140px;height:7px;display:block;margin:4px 0 1px auto;accent-color:var(--mid)}.product-progress small{font-size:11px;color:var(--muted)}.product-heading{align-items:flex-start}.product-heading h2{overflow-wrap:anywhere}.product-instruction{margin:0 20px 10px;padding:8px 10px;border-radius:7px;background:#f0f3ed;color:var(--muted);font-size:12px}.product-folder-toolbar{padding:0 20px 9px;display:flex;justify-content:end}.product-folders .folder{align-items:start;min-height:77px;gap:8px}.product-folders .folder>span:nth-child(2){min-width:0;flex:1}.product-folders .folder strong{font-size:13px;overflow-wrap:anywhere}.product-folders .folder small{display:block;line-height:1.4;margin-top:3px}.product-folders .folder-count{margin:0;white-space:nowrap}.product-folders .folder.is-complete{border-color:#86b39b}.product-folders .folder.is-pending{border-color:#e4c28a}.product-folders .folder[aria-pressed=true]{border-color:var(--mid)}.product-folders .flag-complete{color:#1b6b46}.product-folders .flag-pending{color:#966113}.product-folders .flag-empty{color:var(--muted)}.product-doc-tools{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:9px;padding:0 20px 15px}.product-doc-status.pending{background:#fff0d6;color:#80520e}.product-doc-status.confirmed{background:#e3f0e5;color:#1b6b46}.product-doc-status.archived{background:#ecebe5;color:#6b6c66}.product-item-progress.inactive{color:var(--muted)}
 @media(max-width:980px){.product-workspace{grid-template-columns:245px minmax(0,1fr);gap:10px}.product-instruction,.product-folder-toolbar{margin-left:0;margin-right:0;padding-left:13px;padding-right:13px}.product-doc-tools{padding-left:13px;padding-right:13px}}
 @media(max-width:680px){.product-workspace{display:block}.product-sidebar{position:static;max-height:none;margin-bottom:12px}.product-filters{grid-template-columns:1fr 1fr}.product-picker{max-height:220px;overflow:auto}.product-item{padding:8px}.product-summary{padding:11px 12px}.product-summary h2{font-size:17px}.product-summary .btn{font-size:12px;padding:7px 8px}.product-heading{gap:7px}.product-progress{min-width:90px}.product-progress strong{font-size:16px}.product-progress progress{width:85px}.product-folders .folder{min-height:65px}.product-folders .folder strong{font-size:11px}.product-folders .folder small{font-size:10px}.product-folders .folder-count{font-size:10px}.product-doc-tools{grid-template-columns:minmax(0,1fr) 120px;padding:0 12px 12px}.product-instruction{margin:0 12px 9px}}
+
+:root{--surface:#fffefa;--line:#d5dcd5;--green:#185c53;--accent:#21816f}
+body{background:#f1f0e7}.page{max-width:1800px;padding:24px 28px 36px}.heading h1{font-size:30px;font-weight:750}.heading p{font-size:13px}.tabs{gap:16px;margin-bottom:20px}.tab{font-size:18px;padding:12px 19px}.workspace{grid-template-columns: minmax(245px,320px) minmax(0,1fr);gap:18px}.sidebar{padding:10px 12px}.side-title{font-size:16px;font-weight:700;gap:12px;padding:9px 10px 13px}.topic{min-height:60px;padding:10px 12px;gap:13px}.topic .code{flex:0 0 42px;font-size:12px;color:#367d6b;line-height:1.3;font-weight:600;display:grid;gap:3px}.topic .code b{font-size:19px}.topic .topicname{font-size:15px;line-height:1.4}.topic[aria-current=true]{background:#e2eee7;box-shadow:inset 4px 0 #208675}.topic .chev{color:#87968a}.panel{border:1px solid var(--line);border-radius:11px;box-shadow:none;background:var(--surface)}.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.folder{min-height:76px;padding:13px 15px;background:#f8faf6;gap:11px}.folder .symbol{font-size:26px}.folder strong{font-size:14px;overflow-wrap:anywhere;line-height:1.4}.folder .folder-count{margin-left:auto;font-size:17px;font-weight:700}.folder small{font-size:12px;display:block;margin-top:3px}.folder>span:nth-child(2){min-width:0;flex:1}.folder .folder-count{flex-shrink:0}.topic-head h2{font-size:22px}.list-head h3{font-size:21px}.tools{grid-template-columns:minmax(160px,1fr) minmax(110px,160px) minmax(100px,140px) minmax(115px,165px) auto}.tools input,.tools select{min-width:0}.status.draft,.status.archived{background:#edeee9;color:#626e64}.status.review{background:#f8edcf;color:#8f652c}.status.approved{background:#e2efe4;color:#216b46}.permission-note{font-size:12px;line-height:1.65;color:#5e7266;padding:13px 17px;margin-top:15px;border:1px solid #d5dfd1;background:#edf2e8;border-radius:8px;display:flex;gap:18px}.permission-note strong{color:var(--green);white-space:nowrap}.pagination{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;font-size:11px;color:var(--muted);border-top:1px solid #e8e9df}.pagination .btn{min-height:27px;font-size:12px;padding:3px 8px}.role-area{border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:grid;gap:6px}.role-line{display:grid;grid-template-columns:1fr 85px 85px;gap:6px;align-items:center;font-size:12px}.role-line input{width:auto;margin:0;accent-color:var(--green)}.role-line label{font-weight:400;display:flex;align-items:center;gap:5px}.form-hint{font-size:12px;color:var(--muted);font-weight:400}.role-line.head{color:var(--muted);font-weight:500}.status-label{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}.preview-meta{display:grid;grid-template-columns:1fr 1fr;gap:13px}.preview-meta strong{font-size:12px;color:var(--muted);display:block}.preview-meta span{font-size:13px;overflow-wrap:anywhere}.preview-meta .full{grid-column:1/-1}.preview-content{width:100%;height:420px;object-fit:contain;background:#f4f5f0;border:1px solid var(--line);border-radius:8px}.preview-dialog{width:min(900px,calc(100% - 24px))}.legacy-dialog{width:min(1050px,calc(100% - 24px))}.legacy-body{padding:16px;max-height:70vh;overflow:auto}.legacy-body p{color:var(--muted);font-size:12px}.list-head .btn,.topic-head .btn{flex-shrink:0}.product-sidebar{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto;padding:10px}.product-filters{display:grid;gap:8px;padding:5px 8px 13px}.product-filters label{display:grid;gap:3px;color:var(--muted);font-size:12px}.product-filters input,.product-filters select{width:100%;min-width:0;background:#fffefa;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px}.product-item{display:flex;align-items:start;gap:10px;padding:10px 8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;color:var(--text)}.product-item[aria-current=true]{background:#e2eee7;box-shadow:inset 3px 0 #208675}.product-item:hover{background:#edf1e8}.product-item strong{display:block;font-size:14px;overflow-wrap:anywhere}.product-item small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.product-item .item-main{flex:1;min-width:0}.product-item .count{color:var(--green);font-weight:700;white-space:nowrap}.product-progress{color:var(--green);font-size:15px;font-weight:700;text-align:right}.product-progress small{font-size:11px;color:var(--muted);display:block;font-weight:400}.product-progress progress{width:95px;display:block;margin:4px 0 3px auto;accent-color:var(--green);height:7px}.list-panel{margin-top:16px}.heading-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.folder-selected{outline:2px solid var(--accent);outline-offset:-2px}.list-panel table{min-width:880px}.document-form .modal-body{gap:11px 15px}.document-form{width:min(660px,calc(100% - 24px))}.footer-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+@media(max-width:1100px){.workspace{grid-template-columns:230px minmax(0,1fr);gap:12px}.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:1fr 1fr 1fr auto}.tools input{grid-column:1/-1}.heading h1{font-size:26px}.tab{font-size:16px}.topic .topicname{font-size:13px}.topic{gap:8px;min-height:53px}}
+@media(max-width:680px){.page{padding:12px}.workspace{display:block}.sidebar{display:block;position:static;height:auto;max-height:230px;margin-bottom:12px;overflow:auto}.topic{min-height:46px;padding:7px 10px}.side-title{font-size:14px}.topic .code b{font-size:15px}.tab{font-size:13px;padding:10px 8px}.tabs{gap:6px}.heading h1{font-size:23px}.heading-actions{gap:7px}.heading-actions .btn{font-size:11px}.topic-head h2{font-size:17px}.list-head h3{font-size:16px}.folder-grid{gap:7px}.folder{min-height:66px;padding:8px}.folder strong{font-size:12px}.folder .symbol{font-size:19px}.folder .folder-count{font-size:13px}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.permission-note{display:block}.permission-note strong{display:block}.product-sidebar{position:static;max-height:350px;margin-bottom:12px}.product-filters{grid-template-columns:1fr 1fr}.preview-meta{grid-template-columns:1fr}.preview-content{height:320px}}
 </style>
 </head>
 <body>
@@ -34,385 +38,220 @@ dialog{border:1px solid var(--border);border-radius:14px;background:var(--paper)
 <div id="gate" class="loading-screen" role="status">正在核验登录权限…</div>
 <main id="app" class="page" hidden>
   <div class="crumb"><a href="wholemanagement.html">管理中心</a> / 制度文档管理</div>
-  <div class="heading"><div><h1>制度文档管理</h1><p>荷序健康内部标准化文档库</p></div><div class="muted" id="overview">17 个管理主题 · 102 个子目录</div></div>
-  <div class="tabs" role="tablist" aria-label="文档体系"><button id="enterpriseTab" class="tab" type="button" role="tab" aria-selected="true" aria-controls="enterprisePanel">企业标准化经营管理系统</button><button id="productTab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="productPanel">产品标准化文档</button></div>
-  <div id="enterprisePanel" role="tabpanel" aria-labelledby="enterpriseTab">
-    <div id="notice" class="notice" role="alert" hidden></div>
-    <div class="workspace">
-      <aside class="panel sidebar"><div class="side-title">管理主题 <span>17 项</span></div><nav id="topics" aria-label="管理主题"></nav></aside>
-      <section class="main">
-        <label class="mobile-select"><span class="muted">管理主题</span><select id="mobileTopic" aria-label="选择管理主题"></select></label>
+  <div class="heading"><div><h1>标准化管理中心</h1><p>荷序健康内部标准、合作流程及项目服务文档</p></div><div class="heading-actions"><div class="muted" id="overview"></div><button id="legacyOpen" type="button" class="btn small" hidden>历史文档</button></div></div>
+  <div class="tabs" role="tablist" aria-label="标准化体系"><button id="opsTab" class="tab" type="button" role="tab" aria-selected="true">合作与运营标准化体系</button><button id="projectsTab" class="tab" type="button" role="tab" aria-selected="false">项目与服务标准化体系</button></div>
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <div class="workspace">
+    <aside id="opsSide" class="panel sidebar"><div class="side-title">管理主题 <span>9 项</span></div><nav id="topics" aria-label="管理主题"></nav></aside>
+    <aside id="projectSide" class="panel product-sidebar" hidden><div class="side-title">服务项目 <span id="productCount"></span></div><div class="product-filters">
+      <label>第一大类<select id="rootFilter"></select></label><label>第二大类<select id="childFilter"></select></label><label>项目状态<select id="projectStatus"><option value="all">全部项目</option><option value="active">启用项目</option><option value="inactive">停用及历史项目</option></select></label><label>搜索项目<input type="search" id="productSearch" placeholder="名称、编号或分类"></label>
+    </div><div id="projectPicker" aria-label="服务项目列表"></div></aside>
+    <section class="main">
+      <div id="emptyProject" class="panel state" hidden><div>没有符合条件的服务项目。</div><button id="emptyProjectRefresh" class="btn" type="button">刷新项目目录</button></div>
+      <div id="contentPanel">
         <div class="panel">
-          <div class="topic-head"><div><h2 id="topicHeading"></h2><p id="topicSummary"></p></div><button class="btn small" id="allLevels" type="button">全部层级</button></div>
+          <div class="topic-head"><div><h2 id="topicHeading"></h2><p id="topicSummary"></p></div><button class="btn" type="button" id="newFolder">＋ 新建子目录</button><div class="product-progress" id="projectProgress" hidden><strong id="projectProgressText"></strong><progress id="progressBar" value="0" max="6"></progress><small id="projectProgressSub"></small></div></div>
           <div class="folder-grid" id="folders"></div>
         </div>
         <div class="panel list-panel">
-          <div class="list-head"><div><h3 id="listTitle">文档列表</h3><p id="listSummary" aria-live="polite"></p></div><button type="button" class="btn primary" id="uploadBtn" disabled>＋ 上传文档</button></div>
-          <div class="tools"><input type="search" id="search" placeholder="搜索标题、编号、文件名、说明…" aria-label="搜索文档"><select id="searchScope" aria-label="搜索范围"><option value="folder">当前目录</option><option value="all">全体系</option></select><select id="statusFilter" aria-label="状态筛选"><option value="active">现行文档</option><option value="archived">归档文档</option><option value="all">全部状态</option></select><button class="btn" id="refresh" type="button">刷新</button></div>
-          <div class="table-wrap" id="tableWrap" hidden><table><thead><tr><th>文档名称 / 编号</th><th>分类</th><th>版本</th><th>状态</th><th>上传时间</th><th>操作</th></tr></thead><tbody id="docRows"></tbody></table></div>
+          <div class="list-head"><div><h3 id="listTitle"></h3><p id="listSummary" aria-live="polite"></p></div><button class="btn primary" type="button" id="uploadBtn">＋ 上传文档</button></div>
+          <div class="tools"><input type="search" id="search" placeholder="搜索文档名称、编号、说明…" aria-label="搜索文档"><select id="folderFilter" aria-label="所属子目录"></select><select id="statusFilter" aria-label="文档状态"><option value="all">全部状态</option><option value="draft">草稿</option><option value="review">审核中</option><option value="approved">已批准</option><option value="archived">已归档</option></select><select id="typeFilter" aria-label="文档类型"></select><button class="btn" id="refresh" type="button">刷新</button></div>
+          <div class="table-wrap" id="tableWrap" hidden><table><thead><tr><th>文档名称 / 编号</th><th>所属子目录</th><th>版本</th><th>状态</th><th>可见权限</th><th>操作</th></tr></thead><tbody id="docRows"></tbody></table></div>
           <div id="empty" class="state" role="status">正在读取文档…</div>
+          <div class="pagination" id="pagination" hidden><span id="pageInfo"></span><div><button class="btn small" type="button" id="prevPage">‹ 上一页</button> <button class="btn small" type="button" id="nextPage">下一页 ›</button></div></div>
         </div>
-      </section>
-    </div>
-  </div>
-  <section id="productPanel" role="tabpanel" aria-labelledby="productTab" hidden>
-    <div id="productNotice" class="notice" role="alert" hidden></div>
-    <div class="product-summary panel">
-      <div><h2>产品标准化文档</h2><p id="productOverview" aria-live="polite">正在读取现有标准服务产品…</p></div>
-      <button id="productRefresh" type="button" class="btn">刷新产品目录</button>
-    </div>
-    <div class="product-workspace">
-      <aside class="panel product-sidebar">
-        <div class="side-title">服务产品 <span id="productCount"></span></div>
-        <div class="product-filters">
-          <label>第一大类<select id="productRoot" aria-label="第一大类"></select></label>
-          <label>第二大类<select id="productChild" aria-label="第二大类"></select></label>
-          <label>产品状态<select id="productStatus"><option value="all">全部产品</option><option value="active">启用产品</option><option value="inactive">停用及历史产品</option></select></label>
-          <label>搜索产品<input type="search" id="productSearch" placeholder="名称、编号或分类"></label>
-        </div>
-        <div id="productPicker" class="product-picker" aria-label="产品列表"></div>
-      </aside>
-      <div class="main">
-        <div id="productEmpty" class="panel state">请选择服务产品。</div>
-        <div id="productDetail" hidden>
-          <div class="panel">
-            <div class="topic-head product-heading">
-              <div><h2 id="productHeading"></h2><p id="productPath"></p></div>
-              <div class="product-progress"><strong id="productProgressText"></strong><progress id="productProgress" max="12" value="0" aria-label="标准文档完善进度"></progress><small id="productCoverage"></small></div>
-            </div>
-            <div class="product-instruction">每个产品需完善12类文档。目录有现行文件且所有现行文件均经管理员确认后，计为已完善；此进度不是医疗合规认证。</div>
-            <div class="product-folder-toolbar"><button id="productAllFolders" class="btn small" type="button">全部文档</button></div>
-            <div class="folder-grid product-folders" id="productFolders"></div>
-          </div>
-          <div class="panel list-panel">
-            <div class="list-head"><div><h3 id="productListTitle"></h3><p id="productListSummary" aria-live="polite"></p></div><button id="productUpload" type="button" class="btn primary">＋ 上传文档</button></div>
-            <div class="product-doc-tools"><input id="productDocSearch" type="search" placeholder="搜索标题、文件名、说明、版本" aria-label="搜索当前产品文档"><select id="productDocStatus" aria-label="文档状态"><option value="active">现行文档</option><option value="pending">待确认</option><option value="confirmed">已确认</option><option value="archived">归档文档</option><option value="all">全部状态</option></select></div>
-            <div id="productTable" class="table-wrap" hidden><table><thead><tr><th>文档名称 / 编号</th><th>目录</th><th>版本</th><th>完善状态</th><th>上传人 / 时间</th><th>操作</th></tr></thead><tbody id="productDocRows"></tbody></table></div>
-            <div id="productDocEmpty" class="state"></div>
-          </div>
-        </div>
+        <div class="permission-note"><strong>文档状态与权限</strong><span>草稿及审核稿仅总部可见；批准并生效后按角色授权查看或下载。已填写的合同、问卷与事件记录不得共享。</span></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
-<dialog id="docDialog" aria-labelledby="dialogTitle">
+<dialog id="folderDialog">
+  <form id="folderForm"><div class="modal-head"><h2>新建业务子目录</h2><button class="close" type="button" data-close="folderDialog" aria-label="关闭">×</button></div><div class="modal-body"><label class="form-field full">所属管理主题<input id="folderTopic" readonly></label><label class="form-field full">子目录名称<input id="folderName" required maxlength="100"></label><div id="folderError" class="form-error" hidden></div></div><div class="modal-footer"><button class="btn" type="button" data-close="folderDialog">取消</button><button class="btn primary" type="submit" id="folderSave">保存</button></div></form>
+</dialog>
+<dialog id="docDialog" class="document-form" aria-labelledby="dialogTitle">
   <form id="docForm">
-    <div class="modal-head"><h2 id="dialogTitle">上传文档</h2><button class="close" type="button" id="closeDialog" aria-label="关闭">×</button></div>
+    <div class="modal-head"><h2 id="dialogTitle">上传文档</h2><button class="close" type="button" data-close="docDialog" aria-label="关闭">×</button></div>
     <div class="modal-body">
-      <label class="form-field" id="topicField">管理主题<select id="formTopic" required></select></label>
-      <label class="form-field" id="levelField">文档层级<select id="formLevel" required></select></label>
-      <label class="form-field" id="numberField">文档编号（后缀）<input id="formNo" placeholder="例如 001" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,49}" required><small>完整编号：<span id="numberPreview"></span></small></label>
-      <label class="form-field" id="versionField">版本号<input id="formVersion" placeholder="例如 V1.0" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,29}" value="V1.0" required></label>
-      <label class="form-field full">文档标题<input id="formTitle" maxlength="200" required></label>
-      <label class="form-field full">文档说明（可选）<textarea id="formDesc" maxlength="2000"></textarea></label>
-      <label class="form-field full" id="fileField">原始文件<input id="formFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" required><small>PDF、Office、文本和常用图片；单文件不超过 20 MB。新版本单独上传，历史文件不覆盖。</small></label>
+      <label class="form-field full">所属管理主题 / 服务项目<input id="formScope" readonly></label>
+      <label class="form-field full">所属子目录<select id="formFolder" required></select></label>
+      <label class="form-field full">文档名称<input id="formTitle" maxlength="200" required></label>
+      <label class="form-field">文档编号<input id="formNo" placeholder="例如 HX-AGR-A" maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,79}" required></label>
+      <label class="form-field">版本<input id="formVersion" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,29}" value="V1.0" required></label>
+      <label class="form-field">文档类型（标签）<select id="formType" required></select></label>
+      <label class="form-field">状态<select id="formStatus"><option value="draft">草稿</option><option value="review">审核中</option></select></label>
+      <label class="form-field full">生效日期<input id="formDate" type="date"><small>审批前必须填写。未来生效的批准文档仍仅总部可见。</small></label>
+      <div class="form-field full" id="permissions"><span>可见角色与下载权限</span><div class="role-area" id="roleArea"></div><small id="permissionHint"></small></div>
+      <label class="form-field full">说明<textarea id="formDesc" maxlength="2000"></textarea></label>
+      <label class="form-field full" id="fileField">原始文件<input id="formFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" required><small>单文件不超过20 MB。新版本独立保存，原文件不覆盖。</small></label>
       <div id="formError" class="form-error" role="alert" hidden></div>
-    </div>
-    <div class="modal-footer"><button class="btn" id="cancelDialog" type="button">取消</button><button id="saveDoc" class="btn primary" type="submit">上传并保存</button></div>
+    </div><div class="modal-footer"><button type="button" class="btn" data-close="docDialog">取消</button><button class="btn primary" type="submit" id="saveDoc">上传并保存</button></div>
   </form>
 </dialog>
-<dialog id="productDialog" aria-labelledby="pDialogTitle">
-  <form id="productForm">
-    <div class="modal-head"><h2 id="pDialogTitle">上传产品文档</h2><button class="close" type="button" id="pClose" aria-label="关闭">×</button></div>
-    <div class="modal-body">
-      <label class="form-field full">所属产品<input id="pFormProduct" readonly></label>
-      <label class="form-field full">标准文档目录<select id="pFormCategory" required></select></label>
-      <label class="form-field">文档编号（后缀）<input id="pFormNo" placeholder="例如 001" maxlength="50" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,49}" required><small id="pNumberPreview"></small></label>
-      <label class="form-field">版本号<input id="pFormVersion" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,29}" value="V1.0" required></label>
-      <label class="form-field full">文档标题<input id="pFormTitle" maxlength="200" required></label>
-      <label class="form-field full">文档说明（可选）<textarea id="pFormDesc" maxlength="2000"></textarea></label>
-      <label class="form-field full" id="pFileField">原始文件<input id="pFormFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" required><small>PDF、Office、文本和常用图片；单文件不超过20 MB。上传后须人工确认完善。历史版本不覆盖。</small></label>
-      <div id="pFormError" class="form-error" role="alert" hidden></div>
-    </div>
-    <div class="modal-footer"><button id="pCancel" type="button" class="btn">取消</button><button id="pSave" type="submit" class="btn primary">上传并保存</button></div>
-  </form>
-</dialog>
+<dialog id="previewDialog" class="preview-dialog"><div class="modal-head"><h2>文档预览</h2><button type="button" class="close" data-close="previewDialog" aria-label="关闭">×</button></div><div class="modal-body" style="display:block"><div class="preview-meta" id="previewMeta"></div><div id="previewContent" style="margin-top:15px"></div></div><div class="modal-footer"><button class="btn" type="button" data-close="previewDialog">关闭</button><button id="previewDownload" class="btn primary" type="button">下载原文件</button></div></dialog>
+<dialog id="legacyDialog" class="legacy-dialog"><div class="modal-head"><h2>原结构历史文档</h2><button class="close" type="button" data-close="legacyDialog" aria-label="关闭">×</button></div><div class="legacy-body"><p>原企业17主题及产品12类档案保留在原表和R2中，只在总部查阅，不计入现行目录进度。需要作为现行标准时，下载原文档并归入新目录。</p><div id="legacyWarnings" class="notice" hidden></div><div id="legacyList"></div></div><div class="modal-footer"><button class="btn" type="button" data-close="legacyDialog">关闭</button></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 "use strict";
-const TOPICS=[["STR","战略与品牌管理"],["ORG","组织与权责管理"],["FRN","加盟与连锁管理"],["DEV","门店开发与建设"],["OPS","门店运营管理"],["PRD","产品与技术管理"],["QMS","质量与安全管理"],["SCM","采购与供应链管理"],["HRM","人力资源管理"],["TRN","培训与认证管理"],["FIN","财务与成本管理"],["MKT","市场营销管理"],["EQP","设备与资产管理"],["AUD","督导与稽核管理"],["IT","信息与数据管理"],["LEG","法务与风险管理"],["DOC","文档与知识管理"]];
-const LEVELS=["方针政策","制度手册","管理流程","标准作业程序","作业指导与标准","表单与记录"];
-const SESSION_KEY="sb-qbuqjwpkltbjhlfbyjyb-auth-token",API="/api/admin/internal-documents",MAX_FILE=20*1024*1024,LOGIN_PAGE="login.html";
+const CONFIG={"topics":[["SYS","平台管理总纲",["平台发展理念与经营模式","标准化运营总手册","总部与区域负责人权责","平台管理制度"]],["MKT","区域市场调研",["地区人群需求调查","市场及竞品调查","区域市场分析报告"]],["PRD","区域品项规划与立项",["品项筛选标准","项目适配及可行性评估","区域项目立项审批"]],["ADM","合作商家筛选与准入",["合作门店筛选标准","预合作商家调查问卷","主理人经营理念调查","商家资质审核与准入评估"]],["AGR","合作模式与协议管理",["数字化工具入驻协议","数字门店共建协议","项目分账与结算协议","居间推广合作协议","客户服务协议"]],["TRN","标准化培训与认证",["七门标准化课程","专业技术培训","培训考核","合作认证与证书管理"]],["DIG","数字化入驻与支付管理",["商家端入驻指南","技师端入驻指南","微信支付商户接入","门店与项目后台配置","积分及二维码配置"]],["LCH","门店上线与首单验收",["门店上线审核标准","首单成交闭环操作流程","首单验收记录"]],["OPS","经营陪跑与质量管理",["门店经营陪跑","客户维护与业绩增长","月度事件反馈","客户投诉及售后处理","质量改进与复盘"]]],"sections":[["BAS","基本信息与准入资质"],["CST","价格与成本"],["SOP","服务SOP"],["TRN","培训考核"],["RSK","客户告知及风险"],["EVA","效果评估与随访"]],"types":[["policy","方针政策"],["manual","制度手册"],["flow","管理流程"],["sop","标准作业程序"],["guide","作业指导与标准"],["form_template","空白表单模板"],["agreement_template","空白协议模板"],["questionnaire_template","空白调查问卷模板"],["filled_agreement","已填写合同/协议"],["filled_questionnaire","已填写问卷"],["event_record","事件记录"],["record","其他已填写记录"],["other","其他文档"]],"roles":[["platform_staff","平台员工"],["province_admin","省管理员"],["city_admin","市管理员"],["citypartner","城市合伙人"]]};
+const TOPICS=CONFIG.topics,SECTIONS=CONFIG.sections,TYPES=CONFIG.types,ROLES=CONFIG.roles;
+const RESTRICTED=new Set(["filled_agreement","filled_questionnaire","event_record","record","other"]);
+const SESSION_KEY="sb-qbuqjwpkltbjhlfbyjyb-auth-token",API="/api/admin/standard-center",LOGIN_PAGE="login.html",MAX_FILE=20*1024*1024,PAGE_SIZE=12;
 const $=id=>document.getElementById(id);
-let documents=[],topic="STR",level=0,ready=false,loading=false,editing=null,versionSource=null,saving=false,idleTimer,toastTimer,authorized=false;
+let scope="operations",topic="SYS",folder="",pid="",projectSection="",categories=[],products=[],folders=[],docs=[],categoryMap=new Map(),ready=false,loading=false,canManage=false,userRole="",serverDate="",page=1,editing=null,versionSource=null,saving=false,folderSaving=false,previewDoc=null,previewUrl="",legacyRows=[],idleTimer,toastTimer,authorized=false,lastRefresh=0;
 function token(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")?.access_token||""}catch{return ""}}
 function logout(){localStorage.removeItem(SESSION_KEY);location.href=LOGIN_PAGE}
 function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(logout,10*60*1000)}
-function esc(value){return String(value??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
-function topicName(code){return TOPICS.find(x=>x[0]===code)?.[1]||code}
-function completeNo(d){return d.topic+"-L"+d.level+"-"+d.doc_no}
-function dateText(value){const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
-function fileSize(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB"}
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
+function label(list,code){return list.find(x=>x[0]===code)?.[1]||code}
+function statusName(s){return {draft:"草稿",review:"审核中",approved:"已批准",archived:"已归档"}[s]||s}
+function roleName(r){return label(ROLES,r)}
+function dateText(x){if(!x)return "—";const d=new Date(x);return Number.isNaN(d.getTime())?"—":d.toLocaleString("zh-CN",{hour12:false})}
 async function api(path,{method="GET",body=null,download=false}={}){
-  const accessToken=token();if(!accessToken){logout();throw new Error("请重新登录")}
-  const headers={Authorization:"Bearer "+accessToken,Accept:download?"application/octet-stream":"application/json"};
-  let payload=body;if(body&&!(body instanceof FormData)){headers["Content-Type"]="application/json";payload=JSON.stringify(body)}
-  let r;try{r=await fetch(path,{method,headers,body:payload===null?undefined:payload,cache:"no-store"})}catch{throw new Error("网络连接失败，请稍后重试")}
-  if(r.status===401){logout();throw new Error("登录状态失效")}
-  if(download&&r.ok)return r.blob();
-  let data;try{data=await r.json()}catch{data=null}
-  if(!r.ok||!data?.success)throw new Error(data?.error||("请求失败（"+r.status+"）"));
-  return data;
+ const accessToken=token();if(!accessToken){logout();throw Error("请重新登录")}
+ const headers={Authorization:"Bearer "+accessToken,Accept:download?"application/octet-stream":"application/json"};let payload=body;
+ if(body&&!(body instanceof FormData)){headers["Content-Type"]="application/json";payload=JSON.stringify(body)}
+ let r;try{r=await fetch(path,{method,headers,body:payload===null?undefined:payload,cache:"no-store"})}catch{throw Error("网络连接失败，请稍后重试")}
+ if(r.status===401){logout();throw Error("登录状态失效")}
+ if(download&&r.ok)return r.blob();
+ let data;try{data=await r.json()}catch{data=null}
+ if(!r.ok||!data?.success)throw Error(data?.error||("请求失败（"+r.status+"）"));return data;
 }
-function notify(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
-function notice(message){$("notice").textContent=message||"";$("notice").hidden=!message}
-function setTab(which){const enterprise=which==="enterprise";$("enterpriseTab").setAttribute("aria-selected",enterprise);$("productTab").setAttribute("aria-selected",!enterprise);$("enterprisePanel").hidden=!enterprise;$("productPanel").hidden=enterprise;if(enterprise)renderNavigation();else{pOptions();pRender();pRefresh()}}
-function countTopic(code,l=0){return documents.filter(d=>d.status==="active"&&d.topic===code&&(!l||Number(d.level)===l)).length}
-function renderNavigation(){
-  $("topics").innerHTML=TOPICS.map(([code,name],i)=>'<button type="button" class="topic" data-topic="'+code+'" aria-current="'+(topic===code)+'"><span class="code">'+String(i+1).padStart(2,"0")+' '+esc(code)+'</span><span class="topicname">'+esc(name)+'</span><span class="count">'+(ready?countTopic(code):"—")+'</span></button>').join("");
-  $("mobileTopic").value=topic;
-  $("topicHeading").textContent=TOPICS.findIndex(x=>x[0]===topic)+1+". "+topicName(topic)+" "+topic;
-  $("topicSummary").textContent=ready?"6 个文档层级 · "+countTopic(topic)+" 份现行文档":"6 个文档层级";
-  $("allLevels").setAttribute("aria-pressed",level===0);
-  $("folders").innerHTML=LEVELS.map((name,i)=>'<button class="folder" type="button" data-level="'+(i+1)+'" aria-pressed="'+(level===i+1)+'"><span class="symbol" aria-hidden="true">📁</span><span><strong>L'+(i+1)+' '+esc(name)+'</strong><small>'+topic+'-L'+(i+1)+'</small></span><span class="folder-count">'+(ready?countTopic(topic,i+1):"—")+'</span></button>').join("");
-  if($("enterpriseTab").getAttribute("aria-selected")==="true")$("overview").textContent="17 个管理主题 · 102 个子目录"+(ready?" · "+documents.filter(d=>d.status==="active").length+" 份现行文档":"");
+function notify(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
+function notice(msg){$("notice").textContent=msg||"";$("notice").hidden=!msg}
+function activeRows(){return docs.filter(d=>d.status!=="archived")}
+function topicFolders(){return folders.filter(f=>f.topic===topic).sort((a,b)=>a.sort_order-b.sort_order||String(a.code).localeCompare(String(b.code)))}
+function pCurrent(){return products.find(p=>String(p.id)===pid)}
+function pCode(p){return String(p?.product_code||("P"+(p?.id||"")))}
+function pPath(p){if(!p)return "";if(p.missing)return "原项目已不在现行目录";const path=[],seen=new Set();let id=String(p.category_id??"");while(id&&categoryMap.has(id)&&!seen.has(id)){seen.add(id);const c=categoryMap.get(id);path.unshift(c);id=String(c.parent_category_id??"")}return path}
+function pPathText(p){const path=pPath(p);return Array.isArray(path)?path.map(c=>c.category_name).join(" / ")||"未分类":path}
+function pApproved(d){return d.status==="approved"&&d.effective_date&&(!serverDate||d.effective_date<=serverDate)}
+function pProgress(id){return SECTIONS.filter(([s])=>docs.some(d=>d.scope==="project"&&String(d.product_id)===String(id)&&d.project_section===s&&pApproved(d))).length}
+function pUploaded(id){return SECTIONS.filter(([s])=>docs.some(d=>d.scope==="project"&&String(d.product_id)===String(id)&&d.project_section===s&&d.status!=="archived")).length}
+function contextRows(){return docs.filter(d=>scope==="operations"?d.scope===scope&&topicFolders().some(f=>String(f.id)===String(d.folder_id)):d.scope===scope&&String(d.product_id)===pid)}
+function contextFolders(){return scope==="operations"?topicFolders().map(f=>[String(f.id),f.name,f.code]):SECTIONS.map(([code,name])=>[code,name,code])}
+function currentFolder(){return scope==="operations"?folder:projectSection}
+function setFolder(v){if(scope==="operations")folder=v;else projectSection=v;page=1;render()}
+function rowFolder(d){return d.scope==="operations"?folders.find(f=>String(f.id)===String(d.folder_id))?.name||"原子目录":label(SECTIONS,d.project_section)}
+function rowFolderCode(d){return d.scope==="operations"?folders.find(f=>String(f.id)===String(d.folder_id))?.code||"":d.project_section}
+function permissionText(d){if(!canManage)return d.can_download?"可下载":"仅查看";if(d.status!=="approved"||!d.effective_date||d.effective_date>serverDate||!d.visible_roles?.length)return "总部";return "总部、"+d.visible_roles.map(roleName).join("、")}
+function opts(list,first){return (first?'<option value="">'+esc(first)+'</option>':"")+list.map(([id,n])=>'<option value="'+esc(id)+'">'+esc(n)+'</option>').join("")}
+function pOptions(){
+ const root=$("rootFilter").value,child=$("childFilter").value,roots=categories.filter(c=>c.parent_category_id==null);
+ $("rootFilter").innerHTML=opts(roots.map(c=>[c.id,c.category_name]),"全部第一大类")+(canManage?'<option value="@unclassified">未分类 / 历史项目</option>':"");
+ if([...$("rootFilter").options].some(o=>o.value===root))$("rootFilter").value=root;
+ const r=$("rootFilter").value,sub=categories.filter(c=>c.parent_category_id!=null&&(r===""?roots.some(v=>String(v.id)===String(c.parent_category_id)):String(c.parent_category_id)===r));
+ $("childFilter").innerHTML=opts(sub.map(c=>[c.id,r===""?(categoryMap.get(String(c.parent_category_id))?.category_name||"")+" / "+c.category_name:c.category_name]),"全部第二大类");
+ if([...$("childFilter").options].some(o=>o.value===child))$("childFilter").value=child;$("childFilter").disabled=r==="@unclassified";
 }
-function filtered(){
-  const q=$("search").value.trim().toLocaleLowerCase(),all=$("searchScope").value==="all",s=$("statusFilter").value;
-  return documents.filter(d=>(all||(d.topic===topic&&(!level||Number(d.level)===level)))&&(s==="all"||d.status===s)&&(!q||[d.title,completeNo(d),d.file_name,d.description,d.version,topicName(d.topic),LEVELS[d.level-1]].some(v=>String(v||"").toLocaleLowerCase().includes(q))));
+function pVisible(){const r=$("rootFilter").value,c=$("childFilter").value,s=$("projectStatus").value,q=$("productSearch").value.trim().toLowerCase();return products.filter(p=>{const path=pPath(p),arr=Array.isArray(path)?path:[];return (!r||(r==="@unclassified"?p.missing||!arr.length:String(arr[0]?.id)===r))&&(!c||arr.some(a=>String(a.id)===c))&&(s==="all"||(s==="active"?p.status==="active":p.status!=="active"))&&(!q||[p.product_name,p.product_code,pPathText(p)].some(v=>String(v||"").toLowerCase().includes(q)))})}
+function renderProjects(){const list=pVisible();if(!list.some(p=>String(p.id)===pid)){pid=String((list.find(p=>p.status==="active")||list[0])?.id||"");projectSection="";page=1;}$("productCount").textContent=list.length+" 项";
+ $("projectPicker").innerHTML=list.length?list.map(p=>'<button type="button" class="product-item" data-product="'+esc(p.id)+'" aria-current="'+(String(p.id)===pid)+'"><span class="item-main"><strong>'+esc(p.product_name||("项目 "+p.id))+'</strong><small>'+esc(pCode(p))+' · '+esc(pPathText(p))+'</small><small>'+(p.status==="active"?"启用":"停用 / 历史")+'</small></span><span class="count">'+pProgress(p.id)+'/6</span></button>').join(""):'<div class="state">暂无匹配项目</div>';
+}
+function setTab(s){scope=s;folder="";projectSection="";page=1;$("search").value="";$("typeFilter").value="";$("statusFilter").value="all";$("opsTab").setAttribute("aria-selected",s==="operations");$("projectsTab").setAttribute("aria-selected",s==="project");$("opsSide").hidden=s!=="operations";$("projectSide").hidden=s!=="project";render();if(authorized)refresh()}
+function render(){
+ $("topics").innerHTML=TOPICS.map(([code,name],i)=>'<button type="button" class="topic" data-topic="'+code+'" aria-current="'+(topic===code)+'"><span class="code"><b>'+String(i).padStart(2,"0")+'</b>'+code+'</span><span class="topicname">'+esc(name)+'</span><span class="chev">›</span></button>').join("");
+ $("legacyOpen").hidden=!canManage;$("newFolder").hidden=!canManage||scope!=="operations";$("newFolder").disabled=!ready||loading;
+ $("projectProgress").hidden=scope!=="project";
+ if(scope==="project")renderProjects();
+ const p=pCurrent(),show=scope==="operations"||!!p;
+ $("emptyProject").hidden=show;$("contentPanel").hidden=!show;
+ $("overview").textContent=scope==="operations"?"9 个管理主题 · "+(ready?folders.length+" 个业务子目录":"按业务流程组织"):(ready?products.filter(p=>p.status==="active").length+" 个启用服务项目 · 每项目6类标准档案":"自动读取服务项目");
+ if(!show)return;
+ const cf=contextFolders(),cr=contextRows(),checked=currentFolder();
+ if(checked&&!cf.some(x=>x[0]===checked)){if(scope==="operations")folder="";else projectSection=""}
+ $("topicHeading").textContent=scope==="operations"?String(TOPICS.findIndex(x=>x[0]===topic)).padStart(2,"0")+" "+label(TOPICS,topic):p.product_name;
+ $("topicSummary").textContent=scope==="operations"?cf.length+" 个业务子目录":pPathText(p)+" · "+pCode(p);
+ if(scope==="project"){$("projectProgressText").textContent=pProgress(pid)+"/6 已批准生效";$("progressBar").value=pProgress(pid);$("projectProgressSub").textContent=pUploaded(pid)+"/6 已上传";}
+ $("folders").innerHTML=cf.map(([id,name,code])=>{const rows=cr.filter(d=>d.status!=="archived"&&(scope==="operations"?String(d.folder_id)===id:d.project_section===id)),n=rows.length;return '<button type="button" class="folder" data-folder="'+esc(id)+'" aria-pressed="'+(currentFolder()===id)+'"><span class="symbol" aria-hidden="true">📁</span><span><strong>'+esc(name)+'</strong><small>'+esc(code)+'</small></span><span class="folder-count">'+n+'</span></button>'}).join("");
+ $("folderFilter").innerHTML=opts(cf.map(x=>[x[0],x[1]]),"全部子目录");$("folderFilter").value=currentFolder();
+ $("typeFilter").disabled=!ready;$("uploadBtn").hidden=!canManage;$("uploadBtn").disabled=!ready||loading||!cf.length||(scope==="project"&&p.status!=="active");$("refresh").disabled=loading;
+ renderList();
 }
 function renderList(){
-  const all=$("searchScope").value==="all",rows=filtered();
-  $("listTitle").textContent=all?"全体系文档":level?topicName(topic)+" / L"+level+" "+LEVELS[level-1]:topicName(topic)+" / 全部层级";
-  $("listSummary").textContent=ready?rows.length+" 份文档":"";
-  $("uploadBtn").disabled=!ready||loading;
-  $("refresh").disabled=loading;
-  $("tableWrap").hidden=!ready||!rows.length;
-  $("empty").hidden=ready&&!!rows.length;
-  if(!ready){$("empty").textContent=loading?"正在读取文档…":"文档尚未读取成功，请点击刷新。";return}
-  if(!rows.length){
-    $("empty").innerHTML='<div class="empty-icon" aria-hidden="true">📂</div><strong>暂无符合条件的文档</strong><div>可切换目录、调整筛选或上传文件。</div>';
-    return;
-  }
-  $("docRows").innerHTML=rows.map(d=>'<tr><td><div class="doc-title">'+esc(d.title)+'</div><div class="doc-meta">'+esc(completeNo(d))+' · '+esc(d.file_name)+' · '+esc(fileSize(d.file_size))+'</div>'+(d.description?'<div class="doc-desc">'+esc(d.description)+'</div>':'')+'</td><td>'+esc(d.topic)+'-L'+esc(d.level)+'<div class="doc-meta">'+esc(LEVELS[d.level-1])+'</div></td><td>'+esc(d.version)+'</td><td><span class="status '+(d.status==="archived"?"archived":"")+'">'+(d.status==="archived"?"已归档":"现行")+'</span></td><td>'+esc(dateText(d.created_at))+'<div class="doc-meta">'+esc(d.created_by_name)+'</div></td><td class="actions"><button type="button" class="btn small" data-action="download" data-id="'+esc(d.id)+'">下载</button><button type="button" class="btn small" data-action="edit" data-id="'+esc(d.id)+'">编辑</button><button type="button" class="btn small" data-action="version" data-id="'+esc(d.id)+'">新版本</button><button type="button" class="text-btn" data-action="status" data-id="'+esc(d.id)+'">'+(d.status==="archived"?"恢复":"归档")+'</button></td></tr>').join("");
+ const q=$("search").value.trim().toLowerCase(),s=$("statusFilter").value,type=$("typeFilter").value,selected=currentFolder();
+ const all=contextRows().filter(d=>(!selected||(d.scope==="operations"?String(d.folder_id)===selected:d.project_section===selected))&&(s==="all"||d.status===s)&&(!type||d.doc_type===type)&&(!q||[d.title,d.doc_no,d.description,d.file_name,rowFolder(d)].some(v=>String(v||"").toLowerCase().includes(q))));
+ const name=scope==="operations"?label(TOPICS,topic):pCurrent()?.product_name||"项目";
+ $("listTitle").textContent=name+" / "+(selected?contextFolders().find(x=>x[0]===selected)?.[1]||"子目录":"全部子目录");
+ $("listSummary").textContent=ready?all.length+" 份文档":"";
+ const total=Math.max(1,Math.ceil(all.length/PAGE_SIZE));page=Math.max(1,Math.min(page,total));const list=all.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ $("tableWrap").hidden=!ready||!list.length;$("pagination").hidden=!ready||!list.length;$("empty").hidden=ready&&!!list.length;
+ if(!list.length){$("empty").textContent=!ready?(loading?"正在读取文档…":"文档尚未读取成功，请刷新。"):"当前筛选条件下暂无文档";return}
+ $("pageInfo").textContent="第 "+page+" 页 / "+total+" 页 · 共 "+all.length+" 条";$("prevPage").disabled=page===1;$("nextPage").disabled=page>=total;
+ const button=(d,action,text)=>'<button class="text-btn" type="button" data-action="'+action+'" data-id="'+esc(d.id)+'">'+text+'</button>';
+ $("docRows").innerHTML=list.map(d=>'<tr><td><div class="doc-title">'+esc(d.title)+'</div><div class="doc-meta">'+esc(d.doc_no)+' · '+esc(label(TYPES,d.doc_type))+'</div></td><td>'+esc(rowFolder(d))+'<div class="doc-meta">'+esc(rowFolderCode(d))+'</div></td><td>'+esc(d.version)+'</td><td><span class="status '+esc(d.status)+'">'+esc(statusName(d.status))+'</span>'+(d.status==="approved"&&d.effective_date?'<div class="doc-meta">'+(d.effective_date>serverDate?"待生效 ":"生效 ")+esc(d.effective_date)+'</div>':"")+'</td><td>'+esc(permissionText(d))+'</td><td class="actions">'+button(d,"preview","预览")+(canManage?(d.status!=="archived"?button(d,"edit","编辑"):"")+(d.scope==="operations"||pCurrent()?.status==="active"?button(d,"version","新版本"):"")+(d.status==="draft"?button(d,"submit","提交审核"):d.status==="review"?button(d,"approve","批准")+button(d,"return","退回"):d.status==="archived"?button(d,"restore","恢复"):"")+(d.status!=="archived"?button(d,"archive","归档"):""):"")+'</td></tr>').join("");
 }
-function render(){renderNavigation();renderList()}
-function switchTopic(code){if(!TOPICS.some(x=>x[0]===code))return;topic=code;level=0;$("searchScope").value="folder";render()}
-function switchLevel(n){level=n;$("searchScope").value="folder";render()}
-async function refresh(){
-  if(!authorized||loading)return;
-  loading=true;notice("");renderList();
-  try{const result=await api(API);if(!Array.isArray(result.documents))throw new Error("返回数据格式异常");documents=result.documents;ready=true}
-  catch(e){notice("读取失败："+e.message);if(!ready)documents=[];}
-  finally{loading=false;render()}
+async function refresh(){if(!authorized||loading)return;loading=true;lastRefresh=Date.now();notice("");render();
+ try{const r=await api(API);if(!Array.isArray(r.documents)||!Array.isArray(r.folders)||!Array.isArray(r.categories)||!Array.isArray(r.products))throw Error("数据格式异常");
+ canManage=r.can_manage===true;userRole=r.role;serverDate=r.today||"";folders=r.folders;categories=r.categories;products=r.products.map(p=>({...p,id:String(p.id)}));docs=r.documents;categoryMap=new Map(categories.map(c=>[String(c.id),c]));const present=new Set(products.map(p=>p.id));if(canManage)for(const d of docs)if(d.scope==="project"&&!present.has(String(d.product_id))){present.add(String(d.product_id));products.push({id:String(d.product_id),product_name:d.product_name_snapshot||"历史项目 "+d.product_id,product_code:d.product_code_snapshot,status:"historical",missing:true})}
+ ready=true;pOptions();
+ }catch(e){notice("读取失败："+e.message)}finally{loading=false;render()}
 }
-function fillOptions(){
-  const t=TOPICS.map(([code,name])=>'<option value="'+code+'">'+code+' '+esc(name)+'</option>').join("");
-  $("mobileTopic").innerHTML=t;$("formTopic").innerHTML=t;
-  $("formLevel").innerHTML=LEVELS.map((n,i)=>'<option value="'+(i+1)+'">L'+(i+1)+' '+esc(n)+'</option>').join("");
+function roleControls(visible=[],download=[]){$("roleArea").innerHTML='<div class="role-line head"><span>角色</span><span>可查看</span><span>可下载</span></div><div class="role-line"><span>总部管理员（固定）</span><span>✓</span><span>✓</span></div>'+ROLES.map(([r,n])=>'<div class="role-line"><span>'+esc(n)+'</span><label><input type="checkbox" data-visible-role="'+r+'" '+(visible.includes(r)?"checked":"")+'>查看</label><label><input type="checkbox" data-download-role="'+r+'" '+(download.includes(r)?"checked":"")+'>下载</label></div>').join("");syncRoles()}
+function syncRoles(){const restricted=RESTRICTED.has($("formType").value);for(const [r] of ROLES){const v=$("roleArea").querySelector('[data-visible-role="'+r+'"]'),d=$("roleArea").querySelector('[data-download-role="'+r+'"]');if(!v||!d)continue;if(restricted)v.checked=false;if(!v.checked)d.checked=false;v.disabled=restricted;d.disabled=restricted||!v.checked}
+ $("permissionHint").textContent=restricted?"受限记录或其他未分类资料仅总部可见，不得共享。":"草稿、审核中及未生效文档实际仅总部可见。批准生效后，选中的角色才获得授权；只勾选查看仅展示文档资料。";
 }
-function updatePreview(){$("numberPreview").textContent=$("formTopic").value+"-L"+$("formLevel").value+"-"+($("formNo").value.trim().toUpperCase()||"…")}
-function openDialog(kind,d=null){
-  if(!ready||saving)return;
-  editing=kind==="edit"?d:null;versionSource=kind==="version"?d:null;
-  $("docForm").reset();$("formError").hidden=true;
-  const isEdit=!!editing,immutable=isEdit||!!versionSource;
-  $("dialogTitle").textContent=isEdit?"编辑文档资料":versionSource?"上传新版本":"上传文档";
-  $("saveDoc").textContent=isEdit?"保存资料":"上传并保存";
-  $("formTopic").value=d?.topic||topic;$("formLevel").value=String(d?.level||level||1);
-  $("formNo").value=d?.doc_no||"";$("formVersion").value=isEdit?d.version:versionSource?"":"V1.0";
-  $("formTitle").value=d?.title||"";$("formDesc").value=d?.description||"";
-  for(const id of ["formTopic","formLevel","formNo"])$(id).disabled=immutable;
-  $("formVersion").disabled=isEdit;$("fileField").hidden=isEdit;$("formFile").required=!isEdit;$("formFile").disabled=isEdit;
-  updatePreview();$("docDialog").showModal();
+function chosenRoles(attr){return [...$("roleArea").querySelectorAll('input['+attr+']:checked')].map(e=>e.getAttribute(attr))}
+function openDoc(kind,d=null){if(!canManage||!ready||loading||saving)return;editing=kind==="edit"?d:null;versionSource=kind==="version"?d:null;
+ $("docForm").reset();$("formError").hidden=true;const immutable=!!editing||!!versionSource;
+ $("dialogTitle").textContent=editing?"编辑文档":versionSource?"上传新版本":"上传文档";$("saveDoc").textContent=editing?"保存资料":"上传并保存";
+ $("formScope").value=scope==="operations"?label(TOPICS,topic):pCurrent()?.product_name||"";
+ $("formFolder").innerHTML=opts(contextFolders().map(x=>[x[0],x[2]+" "+x[1]]));$("formFolder").value=d?(d.scope==="operations"?String(d.folder_id):d.project_section):currentFolder()||contextFolders()[0]?.[0]||"";$("formFolder").disabled=immutable;
+ $("formTitle").value=d?.title||"";$("formNo").value=d?.doc_no||"";$("formNo").disabled=immutable;$("formVersion").value=editing?d.version:versionSource?"":"V1.0";$("formVersion").disabled=!!editing;
+ $("formType").value=d?.doc_type||"policy";$("formStatus").value=editing&&d.status==="review"?"review":"draft";$("formDate").value=d?.effective_date||"";$("formDesc").value=d?.description||"";
+ $("fileField").hidden=!!editing;$("formFile").required=!editing;$("formFile").disabled=!!editing;
+ roleControls(d?.visible_roles||[],d?.download_roles||[]);$("docDialog").showModal();
 }
-function closeDialog(){if(!saving)$("docDialog").close()}
-function formError(message){$("formError").textContent=message;$("formError").hidden=false}
-async function submitDoc(event){
-  event.preventDefault();if(saving)return;
-  $("formError").hidden=true;
-  const d=editing,v=versionSource,body={topic:$("formTopic").value,level:Number($("formLevel").value),doc_no:$("formNo").value.trim().toUpperCase(),version:$("formVersion").value.trim(),title:$("formTitle").value.trim(),description:$("formDesc").value.trim()};
-  const file=$("formFile").files[0];
-  if(!d&&(!file||file.size<1||file.size>MAX_FILE)){formError("请选择 20 MB 以内的有效文件。");return}
-  if(v&&body.version===v.version){formError("请输入不同于原文档的新版本号。");return}
-  if(!body.title){formError("请输入有效标题。");return}
-  if(!d&&documents.some(x=>x.topic===body.topic&&Number(x.level)===body.level&&x.doc_no===body.doc_no&&x.version===body.version)){formError("该文档编号和版本已存在。");return}
-  if(v&&!confirm("新版本独立保存，原版本仍保持原状态。需要停用原版本时，请另行归档。继续上传？"))return;
-  saving=true;$("saveDoc").disabled=true;$("cancelDialog").disabled=true;$("closeDialog").disabled=true;$("saveDoc").textContent=d?"正在保存…":"正在上传…";
-  try{
-    if(d)await api(API+"/edit",{method:"POST",body:{id:d.id,updated_at:d.updated_at,title:body.title,description:body.description}});
-    else{const form=new FormData();for(const [k,val] of Object.entries(body))form.append(k,String(val));form.append("file",file,file.name);await api(API+"/upload",{method:"POST",body:form});topic=body.topic;level=body.level;$("searchScope").value="folder";$("statusFilter").value="active";$("search").value=""}
-    $("docDialog").close();notify(d?"文档资料已保存":"文档已上传");await refresh();
-  }catch(e){formError(e.message)}
-  finally{saving=false;$("saveDoc").disabled=false;$("cancelDialog").disabled=false;$("closeDialog").disabled=false;$("saveDoc").textContent=d?"保存资料":"上传并保存"}
+async function saveDoc(e){e.preventDefault();if(saving)return;const d=editing,v=versionSource,body={title:$("formTitle").value.trim(),description:$("formDesc").value.trim(),doc_type:$("formType").value,version:$("formVersion").value.trim(),doc_no:$("formNo").value.trim().toUpperCase(),status:$("formStatus").value,effective_date:$("formDate").value,visible_roles:chosenRoles("data-visible-role"),download_roles:chosenRoles("data-download-role"),scope},file=$("formFile").files[0];
+ $("formError").hidden=true;const error=m=>{$("formError").textContent=m;$("formError").hidden=false};
+ if(!body.title){error("请填写文档名称");return}if(!d&&(!file||file.size<1||file.size>MAX_FILE)){error("请选择20 MB以内的有效文件");return}
+ if(v&&body.version===v.version){error("新版本号必须与原版本不同");return}
+ if(d&&d.status==="approved"&&!confirm("修改已批准文档将使本版本重新进入审核流程，原审批失效。继续？"))return;
+ saving=true;$("saveDoc").disabled=true;$("saveDoc").textContent="正在保存…";
+ try{if(d)await api(API+"/edit",{method:"POST",body:{...body,id:d.id,updated_at:d.updated_at}});
+ else{if(scope==="operations")body.folder_id=$("formFolder").value;else{body.product_id=pid;body.project_section=$("formFolder").value}const form=new FormData();for(const [k,val] of Object.entries(body))form.append(k,Array.isArray(val)?JSON.stringify(val):String(val));form.append("file",file,file.name);await api(API+"/upload",{method:"POST",body:form});if(scope==="operations")folder=body.folder_id;else projectSection=body.project_section;$("statusFilter").value="all";$("search").value="";$("typeFilter").value="";}
+ $("docDialog").close();notify("文档已保存");await refresh();
+ }catch(e){error(e.message)}finally{saving=false;$("saveDoc").disabled=false;$("saveDoc").textContent=d?"保存资料":"上传并保存"}
 }
-async function action(button){
-  const d=documents.find(x=>x.id===button.dataset.id);if(!d)return;
-  const kind=button.dataset.action;
-  if(kind==="edit"||kind==="version"){openDialog(kind,d);return}
-  if(kind==="status"&&!confirm(d.status==="active"?"归档此版本？原文件保留，管理员仍可查询和恢复。":"恢复此版本为现行？"))return;
-  button.disabled=true;
-  try{
-    if(kind==="status"){await api(API+"/status",{method:"POST",body:{id:d.id,updated_at:d.updated_at,status:d.status==="active"?"archived":"active"}});notify(d.status==="active"?"文档已归档":"文档已恢复");await refresh()}
-    else if(kind==="download"){const blob=await api(API+"/download?id="+encodeURIComponent(d.id),{download:true});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=d.file_name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-  }catch(e){notice("操作失败："+e.message)}
-  finally{button.disabled=false}
+function actionStatus(act){return {submit:"review",approve:"approved",return:"draft",archive:"archived",restore:"draft"}[act]}
+async function action(button){if(loading||saving)return;const d=docs.find(x=>x.id===button.dataset.id);if(!d)return;const a=button.dataset.action;if(a==="preview"){openPreview(d);return}if(a==="edit"||a==="version"){openDoc(a,d);return}const next=actionStatus(a);if(!canManage||!next)return;
+ const messages={review:"提交审核？草稿仍仅总部可见。",approved:"请确认已实际审查文档内容、版本、适用范围及共享权限。批准后将按授权在生效日起开放，内部批准不代表医疗或外部合规认证。",draft:"将此文档退回或恢复为草稿？",archived:"归档当前版本？原文件保留，不再对授权角色开放。"};
+ if(!confirm(messages[next]))return;button.disabled=true;try{await api(API+"/status",{method:"POST",body:{id:d.id,updated_at:d.updated_at,status:next}});notify("状态已更新");await refresh()}catch(e){notice("操作失败："+e.message)}finally{button.disabled=false}
 }
-$("enterpriseTab").onclick=()=>setTab("enterprise");$("productTab").onclick=()=>setTab("product");$("logout").onclick=logout;
-$("topics").onclick=e=>{const b=e.target.closest("[data-topic]");if(b)switchTopic(b.dataset.topic)};$("mobileTopic").onchange=e=>switchTopic(e.target.value);
-$("folders").onclick=e=>{const b=e.target.closest("[data-level]");if(b)switchLevel(Number(b.dataset.level))};$("allLevels").onclick=()=>switchLevel(0);
-$("search").oninput=renderList;$("searchScope").onchange=renderList;$("statusFilter").onchange=renderList;$("refresh").onclick=refresh;$("uploadBtn").onclick=()=>openDialog("upload");
-$("docRows").onclick=e=>{const b=e.target.closest("[data-action]");if(b)action(b)};$("docForm").onsubmit=submitDoc;$("closeDialog").onclick=closeDialog;$("cancelDialog").onclick=closeDialog;
-$("docDialog").addEventListener("cancel",e=>{if(saving)e.preventDefault()});
-for(const id of ["formTopic","formLevel","formNo"])$(id).addEventListener("input",updatePreview);
-["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(name=>document.addEventListener(name,resetIdle,{passive:true}));
-async function initialize(){
-  resetIdle();if(!token()){logout();return}
-  try{
-    const info=await api("/api/auth/business-identity");
-    if(!info.user||!info.profile||info.profile.status!=="active"||!["founder","platform_admin"].includes(info.profile.role)){
-      $("gate").innerHTML='<strong>当前账号没有内部文档管理权限。</strong><a class="btn" href="wholemanagement.html">返回管理中心</a>';return;
-    }
-    authorized=true;$("userName").textContent=info.profile.full_name||info.user.email||"平台管理员";
-    fillOptions();render();$("gate").hidden=true;$("app").hidden=false;await refresh();
-  }catch(e){$("gate").innerHTML='<strong></strong><a class="btn" href="wholemanagement.html">返回管理中心</a>';$("gate").querySelector("strong").textContent="登录核验失败："+e.message}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function downloadDoc(d,path=API+"/download?id="){try{const blob=await api(path+encodeURIComponent(d.id),{download:true});saveBlob(blob,d.file_name)}catch(e){notify("下载失败："+e.message)}}
+function closePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=""}$("previewContent").replaceChildren();previewDoc=null}
+function openPreview(d){closePreview();previewDoc=d;
+ const fields=[["文档名称",d.title],["文档编号",d.doc_no],["所属目录",rowFolder(d)],["类型",label(TYPES,d.doc_type)],["版本",d.version],["状态",statusName(d.status)],["生效日期",d.effective_date||"—"],["可见权限",permissionText(d)],["原始文件",d.file_name],["批准人",d.approved_by_name||"—"],["说明",d.description||"—"]];
+ $("previewMeta").innerHTML=fields.map(([n,v])=>'<div '+(n==="说明"?'class="full"':"")+'><strong>'+esc(n)+'</strong><span>'+esc(v)+'</span></div>').join("");
+ $("previewDownload").hidden=!d.can_download;$("previewContent").innerHTML="";
+ const ext=String(d.file_name).toLowerCase().split(".").pop(),mime={pdf:"application/pdf",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",txt:"text/plain",md:"text/plain",csv:"text/plain"}[ext];
+ if(d.can_download&&mime){const b=document.createElement("button");b.className="btn";b.type="button";b.textContent="预览原文件";$("previewContent").append(b);b.onclick=async()=>{b.disabled=true;try{const blob=await api(API+"/download?id="+encodeURIComponent(d.id),{download:true});if(previewDoc?.id!==d.id)return;previewUrl=URL.createObjectURL(new Blob([blob],{type:mime}));const el=document.createElement(mime.startsWith("image/")?"img":"iframe");el.className="preview-content";if(el.tagName==="IFRAME")el.setAttribute("sandbox","");el.setAttribute("title","文档原文件预览");el.src=previewUrl;$("previewContent").replaceChildren(el)}catch(e){notify("预览失败："+e.message);b.disabled=false}}}
+ else $("previewContent").textContent=d.can_download?"此格式请下载后查看原件。":"当前角色仅可查看文件资料，不能下载或预览原件。";
+ $("previewDialog").showModal();
 }
-// 产品标准化第二期：动态目录、独立数据与产品级完善进度。
-const P_API="/api/admin/product-documents";
-const P_TYPES=[["DEF","产品定义"],["COM","合规与科学依据"],["SAF","适用性与安全管理"],["FLW","标准服务流程"],["SOP","技术操作标准"],["EQP","设备与耗材标准"],["TRN","培训与认证"],["QMS","质量控制标准"],["CRM","客户沟通与服务"],["BUS","商业运营标准"],["EMG","风险与应急处理"],["REC","表单与记录"]];
-let pProducts=[],pCategories=[],pDocuments=[],pCategoryMap=new Map(),pStatMap=new Map(),pId="",pCategory="",pReady=false,pLoading=false,pEditing=null,pVersion=null,pSaving=false,pFormId="",pLastRefresh=0;
-function pTypeName(code){return P_TYPES.find(x=>x[0]===code)?.[1]||code}
-function pCurrent(){return pProducts.find(x=>String(x.id)===pId)}
-function pCategoryPath(categoryId){
-  const map=pCategoryMap;const path=[],seen=new Set();let id=String(categoryId??"");
-  while(id&&map.has(id)&&!seen.has(id)){seen.add(id);const c=map.get(id);path.unshift(c);id=String(c.parent_category_id??"")}
-  return path;
+async function openLegacy(){if(!canManage)return;$("legacyList").textContent="正在读取原结构文档…";$("legacyWarnings").hidden=true;$("legacyDialog").showModal();
+ try{const r=await api(API+"/legacy");legacyRows=r.documents||[];$("legacyWarnings").textContent=(r.warnings||[]).join("；");$("legacyWarnings").hidden=!(r.warnings||[]).length;
+ $("legacyList").innerHTML=legacyRows.length?'<div class="table-wrap"><table><thead><tr><th>来源</th><th>文档名称</th><th>原目录</th><th>版本</th><th>操作</th></tr></thead><tbody>'+legacyRows.map(d=>'<tr><td>'+(d.legacy_scope==="enterprise"?"原企业体系":"原产品体系")+'</td><td>'+esc(d.title)+'</td><td>'+esc(d.legacy_scope==="enterprise"?d.topic+"-L"+d.level:(d.product_name_snapshot||d.product_id)+" / "+d.doc_category)+'</td><td>'+esc(d.version)+'</td><td><button class="btn small" type="button" data-legacy="'+esc(d.id)+'" data-source="'+d.legacy_scope+'">下载原件</button></td></tr>').join("")+'</tbody></table></div>':"暂无历史文档";
+ }catch(e){$("legacyList").textContent="读取失败："+e.message}
 }
-function pPath(p){if(!p)return "";if(p.missing)return "原产品已不在现行目录（保留历史文档）";const path=pCategoryPath(p.category_id);return path.length?path.map(c=>String(c.category_name||"未命名")+(c.status==="inactive"?"（停用）":"")).join(" / "):"未分类"}
-function pBuildIndexes(){
-  pCategoryMap=new Map(pCategories.map(c=>[String(c.id),c]));pStatMap=new Map();
-  for(const d of pDocuments)if(d.status==="active"){const key=String(d.product_id)+"|"+d.doc_category,v=pStatMap.get(key)||{count:0,confirmed:0,complete:false};v.count++;if(d.review_status==="confirmed")v.confirmed++;v.complete=v.count===v.confirmed;pStatMap.set(key,v)}
-}
-function pFolderStats(id,code){return pStatMap.get(String(id)+"|"+code)||{count:0,confirmed:0,complete:false}}
-function pProgress(id){const stats=P_TYPES.map(([code])=>pFolderStats(id,code));return {uploaded:stats.filter(x=>x.count>0).length,complete:stats.filter(x=>x.complete).length}}
-function pStatus(p){return p.missing?"历史产品":p.status==="active"?"启用":"停用"}
-function pCode(p,d){return String(p?.product_code||d?.product_code_snapshot||("P"+(p?.id||d?.product_id||"")))}
-function pFullNo(d){return pCode(pProducts.find(p=>String(p.id)===String(d.product_id)),d)+"-"+d.doc_category+"-"+d.doc_no}
-function pNotice(msg){$("productNotice").textContent=msg||"";$("productNotice").hidden=!msg}
-function pOptions(){
-  const root=$("productRoot").value,child=$("productChild").value;
-  const roots=pCategories.filter(c=>c.parent_category_id==null);
-  $("productRoot").innerHTML='<option value="">全部第一大类</option>'+roots.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.category_name)+(c.status==="inactive"?"（停用）":"")+'</option>').join("")+'<option value="@unclassified">未分类 / 历史产品</option>';
-  if([...$("productRoot").options].some(o=>o.value===root))$("productRoot").value=root;
-  const r=$("productRoot").value,children=pCategories.filter(c=>c.parent_category_id!=null&&(r===""?roots.some(v=>String(v.id)===String(c.parent_category_id)):String(c.parent_category_id)===r));
-  $("productChild").innerHTML='<option value="">全部第二大类</option>'+children.map(c=>'<option value="'+esc(c.id)+'">'+esc(r===""?pCategoryPath(c.id).map(a=>a.category_name).join(" / "):c.category_name)+(c.status==="inactive"?"（停用）":"")+'</option>').join("");
-  if([...$("productChild").options].some(o=>o.value===child))$("productChild").value=child;
-  $("productChild").disabled=r==="@unclassified";
-}
-function pVisible(){
-  const root=$("productRoot").value,child=$("productChild").value,status=$("productStatus").value,q=$("productSearch").value.trim().toLocaleLowerCase();
-  return pProducts.filter(p=>{const path=pCategoryPath(p.category_id);return (root===""||(root==="@unclassified"?(p.missing||!path.length):String(path[0]?.id)===root))&&(!child||path.some(c=>String(c.id)===child))&&(status==="all"||(status==="active"?p.status==="active":p.status!=="active"))&&(!q||[p.product_name,p.product_code,pPath(p)].some(v=>String(v||"").toLocaleLowerCase().includes(q)))});
-}
-function pRenderPicker(){
-  const shown=pVisible();if(!shown.some(p=>String(p.id)===pId)){pId=String((shown.find(p=>p.status==="active")||shown[0])?.id||"");pCategory="";}
-  $("productCount").textContent=shown.length+" 项";
-  $("productPicker").innerHTML=shown.length?shown.map(p=>{const v=pProgress(p.id);return '<button type="button" class="product-item" data-product-id="'+esc(p.id)+'" aria-current="'+(String(p.id)===pId)+'"><span class="product-item-main"><strong>'+esc(p.product_name||("产品 "+p.id))+'</strong><small>'+esc(pCode(p))+' · '+esc(pPath(p))+'</small><small>'+pStatus(p)+' · 已上传 '+v.uploaded+'/12</small></span><span class="product-item-progress '+(p.status==="active"?"":"inactive")+'">'+v.complete+'/12</span></button>'}).join(""):'<div class="state">暂无匹配产品</div>';
-}
-function pRenderDocs(){
-  const p=pCurrent(),q=$("productDocSearch").value.trim().toLocaleLowerCase(),s=$("productDocStatus").value;
-  const rows=pDocuments.filter(d=>String(d.product_id)===pId&&(!pCategory||d.doc_category===pCategory)&&(s==="all"||(s==="pending"||s==="confirmed"?d.status==="active"&&d.review_status===s:d.status===s))&&(!q||[d.title,d.file_name,d.description,d.version,pFullNo(d)].some(v=>String(v||"").toLocaleLowerCase().includes(q))));
-  $("productListTitle").textContent=pCategory?pTypeName(pCategory)+" · "+pCategory:"全部产品文档";
-  $("productListSummary").textContent=rows.length+" 份文档";
-  $("productUpload").disabled=!pReady||pLoading||p?.status!=="active";
-  $("productTable").hidden=!rows.length;$("productDocEmpty").hidden=!!rows.length;
-  if(!rows.length){$("productDocEmpty").innerHTML='<div class="empty-icon" aria-hidden="true">📂</div><strong>暂无符合条件的文档</strong><div>'+(p?.status==="active"?"请选择标准目录上传原始文档。":"历史产品可查询既有资料，不开放新上传。")+'</div>';return}
-  $("productDocRows").innerHTML=rows.map(d=>{
-    const archived=d.status==="archived",confirmed=d.review_status==="confirmed",id=esc(d.id),status=archived?"已归档":confirmed?"已确认完善":"待确认完善";
-    const button=(act,txt,cls="btn small")=>'<button type="button" class="'+cls+'" data-p-action="'+act+'" data-id="'+id+'">'+txt+'</button>';
-    return '<tr><td><div class="doc-title">'+esc(d.title)+'</div><div class="doc-meta">'+esc(pFullNo(d))+' · '+esc(d.file_name)+' · '+esc(fileSize(d.file_size))+'</div>'+(d.description?'<div class="doc-desc">'+esc(d.description)+'</div>':'')+'</td><td>'+esc(d.doc_category)+'<div class="doc-meta">'+esc(pTypeName(d.doc_category))+'</div></td><td>'+esc(d.version)+'</td><td><span class="status product-doc-status '+(archived?"archived":confirmed?"confirmed":"pending")+'">'+status+'</span>'+(confirmed&&d.reviewed_at?'<div class="doc-meta">'+esc(d.reviewed_by_name)+' · '+esc(dateText(d.reviewed_at))+'</div>':'')+'</td><td>'+esc(d.created_by_name)+'<div class="doc-meta">'+esc(dateText(d.created_at))+'</div></td><td class="actions">'+button("download","下载")+button("edit","编辑")+(p?.status==="active"?button("version","新版本"):"")+(!archived?button("review",confirmed?"撤销确认":"确认完善"):"")+button("status",archived?"恢复":"归档","text-btn")+'</td></tr>';
-  }).join("");
-}
-function pRender(){
-  pRenderPicker();
-  const active=pProducts.filter(p=>p.status==="active"),complete=active.filter(p=>pProgress(p.id).complete===12).length;
-  $("productOverview").textContent=pReady?active.length+" 个启用服务产品 · "+(active.length*12)+" 个必需标准目录 · "+complete+" 个产品已全部确认完善 · "+(active.length-complete)+" 个待完善":pLoading?"正在读取产品目录…":"尚未读取产品目录";
-  if($("productTab").getAttribute("aria-selected")==="true")$("overview").textContent=$("productOverview").textContent;
-  $("productRefresh").disabled=pLoading;
-  const p=pCurrent();$("productEmpty").hidden=!!p;$("productDetail").hidden=!p;if(!p){$("productEmpty").textContent=pLoading?"正在读取产品目录…":"没有符合条件的服务产品，请调整筛选或刷新目录。";return;}
-  const progress=pProgress(p.id);
-  $("productHeading").textContent=p.product_name||("产品 "+p.id);$("productPath").textContent=pPath(p)+" · "+pCode(p)+" · "+pStatus(p);
-  $("productProgressText").textContent=progress.complete+"/12 已完善";$("productProgress").value=progress.complete;$("productCoverage").textContent=progress.uploaded+"/12 已上传";
-  $("productAllFolders").setAttribute("aria-pressed",String(!pCategory));
-  $("productFolders").innerHTML=P_TYPES.map(([code,name],i)=>{
-    const v=pFolderStats(p.id,code),cls=v.complete?"complete":v.count?"pending":"empty",state=v.complete?"已完善":v.count?"待确认":"待上传";
-    return '<button type="button" class="folder is-'+cls+'" data-p-category="'+code+'" aria-pressed="'+(pCategory===code)+'"><span class="symbol" aria-hidden="true">📁</span><span><strong>'+String(i+1).padStart(2,"0")+' '+esc(name)+'</strong><small>'+code+' · <span class="flag-'+cls+'">'+state+'</span></small></span><span class="folder-count">'+v.confirmed+'/'+v.count+'</span></button>';
-  }).join("");pRenderDocs();
-}
-async function pRefresh(){
-  if(!authorized||pLoading)return;pLoading=true;pNotice("");pLastRefresh=Date.now();pRender();
-  try{
-    const r=await api(P_API);
-    if(!Array.isArray(r.categories)||!Array.isArray(r.products)||!Array.isArray(r.documents))throw new Error("目录返回格式异常");
-    pCategories=r.categories;pProducts=r.products.map(p=>({...p,id:String(p.id)}));pDocuments=r.documents;
-    const existing=new Set(pProducts.map(p=>String(p.id)));
-    for(const d of pDocuments){const id=String(d.product_id);if(!existing.has(id)){existing.add(id);pProducts.push({id,product_name:d.product_name_snapshot||("历史产品 "+id),product_code:d.product_code_snapshot||"",status:"historical",category_id:null,missing:true})}}
-    pBuildIndexes();pReady=true;pOptions();
-  }catch(e){pNotice("读取失败："+e.message);if(!pReady){pCategories=[];pProducts=[];pDocuments=[];pBuildIndexes();pOptions()}}
-  finally{pLoading=false;pRender()}
-}
-function pSelect(id){if(pProducts.some(p=>String(p.id)===id)){pId=id;pCategory="";$("productDocSearch").value="";$("productDocStatus").value="active";pRender()}}
-function pSelectCategory(code){pCategory=code;$("productDocSearch").value="";$("productDocStatus").value="active";pRender()}
-function pNextNo(id,code){const used=new Set(pDocuments.filter(d=>String(d.product_id)===id&&d.doc_category===code).map(d=>d.doc_no));for(let i=1;i<=99999;i++){const value=String(i).padStart(3,"0");if(!used.has(value))return value}return ""}
-function pPreview(){$("pNumberPreview").textContent="完整编号："+pCode(pProducts.find(p=>String(p.id)===pFormId))+"-"+$("pFormCategory").value+"-"+($("pFormNo").value.trim().toUpperCase()||"…")}
-function pOpen(kind,d=null){
-  if(!pReady||pSaving||pLoading)return;
-  pEditing=kind==="edit"?d:null;pVersion=kind==="version"?d:null;pFormId=String(d?.product_id||pId);
-  const p=pProducts.find(v=>String(v.id)===pFormId);if(!p||(!pEditing&&p.status!=="active"))return;
-  $("productForm").reset();$("pFormError").hidden=true;
-  const edit=!!pEditing,immutable=edit||!!pVersion;
-  $("pDialogTitle").textContent=edit?"编辑产品文档":pVersion?"上传产品文档新版本":"上传产品标准文档";
-  $("pSave").textContent=edit?"保存资料":"上传并保存";$("pFormProduct").value=(p.product_name||"")+" · "+pCode(p);
-  $("pFormCategory").innerHTML=P_TYPES.map(([code,name])=>'<option value="'+code+'">'+code+' '+esc(name)+'</option>').join("");
-  $("pFormCategory").value=d?.doc_category||pCategory||P_TYPES[0][0];$("pFormCategory").disabled=immutable;
-  $("pFormNo").value=d?.doc_no||pNextNo(pFormId,$("pFormCategory").value);$("pFormNo").disabled=immutable;
-  $("pFormVersion").value=edit?d.version:pVersion?"":"V1.0";$("pFormVersion").disabled=edit;
-  $("pFormTitle").value=d?.title||"";$("pFormDesc").value=d?.description||"";
-  $("pFileField").hidden=edit;$("pFormFile").disabled=edit;$("pFormFile").required=!edit;pPreview();$("productDialog").showModal();
-}
-function pFormError(msg){$("pFormError").textContent=msg;$("pFormError").hidden=false}
-function pClose(){if(!pSaving)$("productDialog").close()}
-async function pSubmit(event){
-  event.preventDefault();if(pSaving)return;$("pFormError").hidden=true;
-  const d=pEditing,v=pVersion,body={product_id:pFormId,doc_category:$("pFormCategory").value,doc_no:$("pFormNo").value.trim().toUpperCase(),title:$("pFormTitle").value.trim(),version:$("pFormVersion").value.trim(),description:$("pFormDesc").value.trim()},file=$("pFormFile").files[0];
-  if(!body.title){pFormError("请输入有效标题");return}
-  if(!d&&(!file||file.size<1||file.size>MAX_FILE)){pFormError("请选择20 MB以内的有效文件");return}
-  if(!d&&pDocuments.some(x=>String(x.product_id)===body.product_id&&x.doc_category===body.doc_category&&x.doc_no===body.doc_no&&x.version===body.version)){pFormError("该产品目录下文档编号及版本已存在");return}
-  if(v&&!confirm("新版本独立保存，确认状态为待确认。旧版本如已失效，请手动归档。继续上传？"))return;
-  pSaving=true;for(const id of ["pSave","pCancel","pClose"])$(id).disabled=true;$("pSave").textContent=d?"正在保存…":"正在上传…";
-  try{
-    if(d)await api(P_API+"/edit",{method:"POST",body:{id:d.id,updated_at:d.updated_at,title:body.title,description:body.description}});
-    else{const form=new FormData();for(const [k,val] of Object.entries(body))form.append(k,String(val));form.append("file",file,file.name);await api(P_API+"/upload",{method:"POST",body:form});pId=body.product_id;pCategory=body.doc_category;$("productDocStatus").value="active";$("productDocSearch").value=""}
-    $("productDialog").close();notify(d?"已保存，需重新确认完善":"已上传，请审核文档后确认完善");await pRefresh();
-  }catch(e){pFormError(e.message)}
-  finally{pSaving=false;for(const id of ["pSave","pCancel","pClose"])$(id).disabled=false;$("pSave").textContent=d?"保存资料":"上传并保存"}
-}
-async function pAction(button){
-  if(pLoading||pSaving)return;
-  const d=pDocuments.find(x=>String(x.id)===button.dataset.id);if(!d)return;const act=button.dataset.pAction;
-  if(act==="edit"||act==="version"){pOpen(act,d);return}
-  if(act==="status"&&!confirm(d.status==="active"?"归档此版本？原文件保留，不计入现行文档完善进度。":"恢复此版本为现行？需重新确认完善。"))return;
-  if(act==="review"&&!confirm(d.review_status==="confirmed"?"撤销该文档完善确认？":"请确认已实际核对该文档的内容、版本和适用范围。对于安全或技术文件应先由相应专业人员审核。本确认仅记录内部文档完善状态，并非医疗资质或合规认证。"))return;
-  button.disabled=true;
-  try{
-    if(act==="download"){const blob=await api(P_API+"/download?id="+encodeURIComponent(d.id),{download:true});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=d.file_name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-    else if(act==="status"||act==="review"){const body={id:d.id,updated_at:d.updated_at};if(act==="status")body.status=d.status==="active"?"archived":"active";else body.review_status=d.review_status==="confirmed"?"pending":"confirmed";await api(P_API+"/"+act,{method:"POST",body});notify("文档状态已更新");await pRefresh()}
-  }catch(e){pNotice("操作失败："+e.message)}
-  finally{button.disabled=false}
-}
-$("productRoot").onchange=()=>{$("productChild").value="";pOptions();pRender()};
-for(const id of ["productChild","productStatus"])$(id).onchange=pRender;
-$("productSearch").oninput=pRender;$("productRefresh").onclick=pRefresh;
-$("productPicker").onclick=e=>{const b=e.target.closest("[data-product-id]");if(b)pSelect(b.dataset.productId)};
-$("productFolders").onclick=e=>{const b=e.target.closest("[data-p-category]");if(b)pSelectCategory(b.dataset.pCategory)};
-$("productAllFolders").onclick=()=>pSelectCategory("");$("productUpload").onclick=()=>pOpen("upload");
-$("productDocSearch").oninput=pRenderDocs;$("productDocStatus").onchange=pRenderDocs;
-$("productDocRows").onclick=e=>{const b=e.target.closest("[data-p-action]");if(b)pAction(b)};
-$("pFormCategory").onchange=()=>{if(!pEditing&&!pVersion)$("pFormNo").value=pNextNo(pFormId,$("pFormCategory").value);pPreview()};
-$("pFormNo").oninput=pPreview;$("productForm").onsubmit=pSubmit;$("pClose").onclick=pClose;$("pCancel").onclick=pClose;
-$("productDialog").addEventListener("cancel",e=>{if(pSaving)e.preventDefault()});
-window.addEventListener("focus",()=>{if(authorized&&$("productTab").getAttribute("aria-selected")==="true"&&!$("productDialog").open&&Date.now()-pLastRefresh>10000)pRefresh()});
-
+$("opsTab").onclick=()=>setTab("operations");$("projectsTab").onclick=()=>setTab("project");$("logout").onclick=logout;
+$("topics").onclick=e=>{const b=e.target.closest("[data-topic]");if(b){topic=b.dataset.topic;folder="";page=1;$("search").value="";render()}};
+$("folders").onclick=e=>{const b=e.target.closest("[data-folder]");if(b)setFolder(currentFolder()===b.dataset.folder?"":b.dataset.folder)};
+$("folderFilter").onchange=e=>setFolder(e.target.value);
+$("rootFilter").onchange=()=>{$("childFilter").value="";pOptions();render()};for(const id of ["childFilter","projectStatus"])$(id).onchange=render;$("productSearch").oninput=render;
+$("projectPicker").onclick=e=>{const b=e.target.closest("[data-product]");if(b){pid=b.dataset.product;projectSection="";page=1;$("search").value="";render()}};
+for(const id of ["search","statusFilter","typeFilter"])$(id).addEventListener(id==="search"?"input":"change",()=>{page=1;renderList()});
+$("prevPage").onclick=()=>{page--;renderList()};$("nextPage").onclick=()=>{page++;renderList()};$("refresh").onclick=refresh;$("emptyProjectRefresh").onclick=refresh;
+$("uploadBtn").onclick=()=>openDoc("upload");$("docRows").onclick=e=>{const b=e.target.closest("[data-action]");if(b)action(b)};
+$("formType").onchange=syncRoles;$("roleArea").onchange=syncRoles;$("docForm").onsubmit=saveDoc;
+$("newFolder").onclick=()=>{if(!canManage)return;$("folderForm").reset();$("folderTopic").value=label(TOPICS,topic);$("folderError").hidden=true;$("folderDialog").showModal()};
+$("folderForm").onsubmit=async e=>{e.preventDefault();if(folderSaving)return;folderSaving=true;$("folderSave").disabled=true;$("folderError").hidden=true;try{const r=await api(API+"/folders",{method:"POST",body:{topic,name:$("folderName").value.trim()}});folder=String(r.folder.id);$("folderDialog").close();notify("业务子目录已创建");await refresh()}catch(e){$("folderError").textContent=e.message;$("folderError").hidden=false}finally{folderSaving=false;$("folderSave").disabled=false}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-close]");if(b){const id=b.dataset.close;if((id==="docDialog"&&saving)||(id==="folderDialog"&&folderSaving))return;$(id).close()}});
+$("docDialog").addEventListener("cancel",e=>{if(saving)e.preventDefault()});$("folderDialog").addEventListener("cancel",e=>{if(folderSaving)e.preventDefault()});$("previewDialog").addEventListener("close",closePreview);$("previewDownload").onclick=()=>{if(previewDoc)downloadDoc(previewDoc)};$("legacyOpen").onclick=openLegacy;
+$("legacyList").onclick=e=>{const b=e.target.closest("[data-legacy]");if(!b)return;const d=legacyRows.find(x=>x.id===b.dataset.legacy&&x.legacy_scope===b.dataset.source);if(d)downloadDoc(d,d.legacy_scope==="enterprise"?"/api/admin/internal-documents/download?id=":"/api/admin/product-documents/download?id=")};
+["mousemove","mousedown","keydown","touchstart","scroll","click"].forEach(n=>document.addEventListener(n,resetIdle,{passive:true}));
+window.addEventListener("focus",()=>{if(authorized&&!$("docDialog").open&&!$("folderDialog").open&&Date.now()-lastRefresh>10000)refresh()});
+async function initialize(){resetIdle();if(!token()){logout();return}try{const info=await api("/api/auth/business-identity");if(!info.user||!info.profile||info.profile.status!=="active"||!["founder","platform_admin",...ROLES.map(x=>x[0])].includes(info.profile.role))throw Error("当前账号没有标准化文档访问权限");authorized=true;canManage=["founder","platform_admin"].includes(info.profile.role);$("userName").textContent=info.profile.full_name||info.user.email||"管理人员";$("typeFilter").innerHTML=opts(TYPES,"全部文档类型");$("formType").innerHTML=opts(TYPES);pOptions();$("gate").hidden=true;$("app").hidden=false;await refresh()}catch(e){$("gate").innerHTML='<strong></strong><a class="btn" href="wholemanagement.html">返回管理中心</a>';$("gate").querySelector("strong").textContent="登录核验失败："+e.message}}
 initialize();
-</script>
-</body>
-</html>
+
+</script></body></html>
