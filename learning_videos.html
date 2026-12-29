@@ -18,7 +18,7 @@
 </div><p id="error" class="message error" role="alert"></p><div class="footer"><button type="button" class="secondary" id="cancel">取消</button><button id="save" type="submit">上传并发布</button></div></form></dialog>
 <dialog id="preview"><div class="dialog-head"><h2 id="previewTitle">视频预览</h2><button type="button" class="secondary small" id="closePreview">关闭</button></div><video id="player" controls playsinline></video></dialog>
 <script>
-const $=id=>document.getElementById(id),apiBase='/api/admin/learning-videos',sessionKey='sb-qbuqjwpkltbjhlfbyjyb-auth-token';
+const $=id=>document.getElementById(id),apiBase='https://api.hexuhealthcare.com/api/admin/learning-videos',sessionKey='sb-qbuqjwpkltbjhlfbyjyb-auth-token';
 const types={science:'科普解读',practice:'居家跟练',lecture:'专题讲座'};
 let categories=[],courses=[],editing=null,busy=false,uploadReady=false;
 function token(){try{return JSON.parse(localStorage.getItem(sessionKey)||'null')?.access_token||''}catch{return ''}}
