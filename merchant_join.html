@@ -12,7 +12,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hideIdentit
 async function call(body){
  const t=JSON.parse(localStorage.getItem('sb-qbuqjwpkltbjhlfbyjyb-auth-token')||'{}')?.access_token
  if(!t)throw Error('请先在本站管理后台登录')
- const r=await fetch('/api/admin/merchant-join',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+ const r=await fetch('https://api.hexuhealthcare.com/api/admin/merchant-join',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
  const d=await r.json()
  if(!r.ok)throw Error(d.error||'请重新登录')
  return d
