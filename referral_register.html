@@ -139,7 +139,7 @@ async function api(path, body, token) {
   if (body !== undefined) h['Content-Type'] = 'application/json';
   if (token) h.Authorization = 'Bearer ' + token;
 
-  const r = await fetch(path, {
+  const r = await fetch("https://api.hexuhealthcare.com"+path, {
     method: body === undefined ? 'GET' : 'POST',
     headers: h,
     body: body === undefined ? undefined : JSON.stringify(body),
