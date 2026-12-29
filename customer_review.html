@@ -1105,7 +1105,7 @@ function accessToken(){return apiSession?.access_token||""}
 async function api(path,{method="GET",body,auth=true}={}){
  const headers={Accept:"application/json"};if(body!==undefined)headers["Content-Type"]="application/json";
  if(auth){const token=accessToken();if(!token)throw new Error("请先登录");headers.Authorization="Bearer "+token}
- let response;try{response=await fetch(path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"})}catch{throw new Error("网络连接失败，请稍后重试")}
+ let response;try{response=await fetch("https://api.hexuhealthcare.com"+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"})}catch{throw new Error("网络连接失败，请稍后重试")}
  const raw=await response.text();let data=null;try{data=raw?JSON.parse(raw):null}catch{data=raw}
  if(!response.ok){const message=data?.message||data?.msg||data?.error_description||data?.error||"请求失败";throw new Error(typeof message==="string"?message:"请求失败")}
  return data
