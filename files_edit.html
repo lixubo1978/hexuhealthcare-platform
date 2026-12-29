@@ -137,7 +137,7 @@ async function api(path,{method="GET",body=null,download=false}={}){
  const accessToken=token();if(!accessToken){logout();throw Error("请重新登录")}
  const headers={Authorization:"Bearer "+accessToken,Accept:download?"application/octet-stream":"application/json"};let payload=body;
  if(body&&!(body instanceof FormData)){headers["Content-Type"]="application/json";payload=JSON.stringify(body)}
- let r;try{r=await fetch(path,{method,headers,body:payload===null?undefined:payload,cache:"no-store"})}catch{throw Error("网络连接失败，请稍后重试")}
+ let r;try{r=await fetch("https://api.hexuhealthcare.com"+path,{method,headers,body:payload===null?undefined:payload,cache:"no-store"})}catch{throw Error("网络连接失败，请稍后重试")}
  if(r.status===401){logout();throw Error("登录状态失效")}
  if(download&&r.ok)return r.blob();
  let data;try{data=await r.json()}catch{data=null}
