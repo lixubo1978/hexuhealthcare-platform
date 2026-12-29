@@ -153,7 +153,7 @@ let wizardStep=0,wizardReady=false,manualCityChoice=false,techniciansLoading=fal
 const wizardScroll=Array(10).fill(0);
 const wizardPrompts=[["先确认您所在的位置","在这里享受服务，对吗？","定位成功后，直接点下一步就好。","📍"],["从您需要的类型开始","今天想获得哪一类关怀？","点选一个图标，再继续下一步。","🌷"],["再了解一下您的需要","您需要哪一种具体服务？","选择分类后，为您展示对应项目。","🌸"],["找到适合您的服务","这次选择哪个服务项目？","可以先查看详情，再点选项目。","🌸"],["选一家安心的门店","您想去哪家门店？","看看距离、地址和评价，再做选择。","🏡"],["为您安排细致的服务","有想选择的服务人员吗？","也可以交给系统自动轮换。","♡"],["按您的需要安排","这次想购买几份？","可消费次数与优惠金额会自动更新。","✧"],["谢谢您的信任","您是怎么找到我们的？","如有推荐人，请选择类型和名称。","🌷"],["一起核对这份安排","这些服务信息都对吗？","可点“修改”；下一步选择预约时间。","♡"],["最后，留一个合适的时间","您希望什么时候到店？","先选日期，再点选预约时间。","🗓️"]];
 let dialogAccessReady=false,dialogReturnFocus=null;
-const API_BASE="";
+const API_BASE="https://api.hexuhealthcare.com";
 const SESSION_KEY="hexu_customer_session_v1";
 let apiSession=loadApiSession();
 function loadApiSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{return null}}
