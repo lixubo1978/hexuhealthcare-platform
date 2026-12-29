@@ -846,6 +846,7 @@ tbody tr:hover{background:#f2f6ef}
 <div id="citypartnerModal" class="modal-mask"><div class="modal"><div class="modal-head"><div id="citypartnerModalTitle" class="modal-title">创建城市合伙人</div><button class="modal-close" onclick="closeModal('citypartnerModal')">×</button></div><div class="modal-body"><div class="form-group"><label class="form-label">姓名 *</label><input id="citypartnerName" class="form-control"></div><div id="citypartnerEmailGroup" class="form-group"><label class="form-label">登录邮箱 *</label><input id="citypartnerEmail" class="form-control" type="email"></div><div class="consultant-preview">初始密码：12345678；未修改前每次登录提醒修改密码。</div><div class="form-section-title">授权已开通服务城市</div><div id="citypartnerCityChecks" class="cp-checks"></div></div><div class="modal-footer"><button class="cancel-button" onclick="closeModal('citypartnerModal')">取消</button><button id="saveCitypartnerButton" class="save-button" onclick="saveCitypartner()">创建账号</button></div></div></div><div id="toast" class="toast"></div>
 
 <script>
+const API_BASE="https://api.hexuhealthcare.com";
 const BUSINESS_SESSION_KEY="sb-qbuqjwpkltbjhlfbyjyb-auth-token";
 let currentUser=null,currentProfile=null,profiles=[],merchants=[],consultants=[],assignments=[],provinces=[],cities=[],districts=[],serviceAreas=[];
 let editingStaffId=null,editingMerchantId=null,editingConsultantId=null,inactivityTimer=null;
@@ -859,7 +860,7 @@ async function api(path,{method="GET",body}={}){
     const headers={Accept:"application/json",Authorization:"Bearer "+token};
     if(body!==undefined)headers["Content-Type"]="application/json";
     let response;
-    try{response=await fetch(path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"})}
+    try{response=await fetch(API_BASE+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",credentials:"omit",redirect:"error"})}
     catch{throw new Error("网络连接失败，请稍后重试。")}
     const raw=await response.text();let data=null;
     try{data=raw?JSON.parse(raw):null}catch{data=raw}
